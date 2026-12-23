@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 21 · Ideias e inovação</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="deck.css?v=2">
+<style>
+:root {
+  --papel: #F5F4F0; --acento: #D3161D; --acento2: #FBE3E1; --azul: #1D5C9E; --azul2: #DDE9F4;
+  --couro: #C68A4E; --couro2: #F1DFC8; --verde: #1B8A4F; --verde2: #D3EDDD; --ink: #1A1A1A; --giz: #E9E7E0;
+  --borda: 3px solid var(--ink); --grade: rgba(29, 92, 158, .07);
+}
+.slide > h1, .slide > h2, .slide > h3, .slide > p { margin: 0; }
+.slide p { text-wrap: balance; }
+.marca { position: absolute; right: 96px; top: 26px; width: 122px; z-index: 25; pointer-events: none; }
+.stage.geral .marca { display: none; }
+.hud .d { right: 240px; } .hud .e i, .hud .mk.b { display: none; }
+
+.tt { left: 96px; top: 92px; width: 1408px; font: 400 76px/1.18 var(--tit); text-transform: uppercase; color: var(--ink); }
+.tt.curto { width: 1150px; }
+.tt em, .pg em, .ato-t em { font-style: normal; color: var(--acento); }
+.sub { left: 96px; width: 1408px; font: 600 32px/1.35 var(--txt); color: var(--tinta2); }
+.sub b { color: var(--ink); font-weight: 800; }
+.cen { text-align: center; }
+.nb { background: #fff; border: var(--borda); border-radius: 10px; }
+.pg { left: 96px; top: 250px; width: 1408px; font: 400 116px/1.16 var(--tit); text-transform: uppercase; text-align: center; }
+.din { right: 96px; top: 104px; display: flex; gap: 10px; align-items: center; padding: 10px 16px; background: var(--ink); color: #fff; border-radius: 999px; font: 700 18px/1 var(--mono); letter-spacing: .1em; }
+.din b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #fff; color: var(--ink); }
+.fic { right: 96px; bottom: 58px; font: 600 20px/1 var(--txt); color: #5A5E66; }
+
+.ato-n { left: 96px; top: 170px; font: 400 420px/.95 var(--tit); color: var(--acento); }
+.ato-t { left: 480px; top: 200px; width: 1024px; font: 400 150px/1.2 var(--tit); text-transform: uppercase; }
+.ato-s { left: 486px; top: 570px; width: 1000px; font: 600 34px/1.35 var(--txt); color: var(--tinta2); }
+.ato-f { left: 96px; top: 730px; width: 1408px; display: flex; gap: 14px; flex-wrap: wrap; }
+.ato-f span { padding: 14px 22px; background: #fff; border: 2px solid var(--ink); border-radius: 8px; font: 700 26px/1 var(--txt); }
+
+/* cartao com titulo e texto */
+.e-c { padding: 30px 32px; display: flex; flex-direction: column; gap: 16px; }
+.e-c h3 { margin: 0; font: 400 46px/1.15 var(--tit); text-transform: uppercase; }
+.e-c p { margin: 0; font: 600 30px/1.35 var(--txt); color: var(--tinta2); }
+.e-c small { font: 700 22px/1 var(--mono); color: var(--acento); }
+.v { background: var(--acento2); } .a { background: var(--azul2); } .c { background: var(--couro2); } .g { background: var(--verde2); }
+
+/* linha de tabela */
+.e-l { left: 96px; width: 1408px; display: grid; align-items: center; padding: 0 34px; font: 600 30px/1.3 var(--txt); }
+.e-l b { font: 400 44px/1.15 var(--tit); text-transform: uppercase; }
+
+/* quiz */
+.e-op { left: 96px; width: 1408px; height: 122px; display: flex; align-items: center; gap: 28px; padding: 0 30px; font: 700 34px/1.25 var(--txt); transition: background .4s, opacity .4s; }
+.e-op b { display: grid; place-items: center; width: 70px; height: 70px; flex: none; border-radius: 10px; background: var(--ink); color: #fff; font: 400 42px/1 var(--tit); }
+.slide[data-p="1"] .e-op.certa { background: var(--verde2); } .slide[data-p="1"] .e-op.certa b { background: var(--verde); }
+.slide[data-p="1"] .e-op:not(.certa) { opacity: .4; }
+
+/* pergunta e resposta */
+.e-q { left: 96px; width: 1408px; height: 106px; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 0 30px; font: 700 34px/1.2 var(--txt); }
+.e-q span { flex: none; padding: 14px 22px; background: var(--verde2); border: 2px solid var(--ink); border-radius: 8px; font: 800 30px/1.1 var(--txt); }
+
+/* numero grande */
+.e-n { font: 400 120px/1.1 var(--tit); color: var(--ink); white-space: nowrap; }
+.e-n.r { color: var(--acento); } .e-n.ok { color: var(--verde); }
+.sap { display: block; overflow: visible; }
+
+
+/* Parte A */
+.a-capa { left: 96px; top: 170px; width: 760px; font: 400 142px/1.24 var(--tit); text-transform: uppercase; }
+.a-capa em, .a-def em { font-style: normal; color: var(--acento); }
+.a-dec { width: 260px; height: 60px; display: grid; place-items: center; background: var(--azul2); border: 2px solid var(--azul); border-radius: 8px; font: 700 32px/1 var(--txt); }
+.a-def { left: 96px; width: 1408px; height: 124px; display: flex; align-items: center; gap: 34px; padding: 0 36px; font: 700 42px/1.2 var(--txt); }
+.a-def b { font: 400 72px/1 var(--tit); width: 44px; }
+.a-pares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; height: 200px; }
+.a-pares svg { width: 190px; height: 95px; overflow: visible; }
+.a-lin { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 6px 0; }
+.a-lin svg { width: 176px; height: 84px; overflow: visible; }
+.a-col { display: flex; flex-direction: column; gap: 14px; margin: 24px 0; }
+.a-col i { font: 700 30px/1 var(--txt); background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 19px 24px; }
+.a-fat { top: 230px; width: 448px; height: 590px; padding: 26px; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; gap: 14px; }
+.a-fat h3 { margin: 0 0 8px; font: 400 48px/1.15 var(--tit); text-transform: uppercase; }
+.a-fat i { font: 700 30px/1.15 var(--txt); background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 17px 20px; }
+.a-ped { padding: 16px 40px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.a-ped p { margin: 0; display: grid; grid-template-columns: 220px 1fr; align-items: center; font: 700 34px/1.25 var(--txt); padding: 12px 0; border-bottom: 2px solid var(--giz); }
+.a-ped p:last-child { border: 0; }
+.a-ped small { font: 700 22px/1.2 var(--mono); color: var(--acento); }
+.a-gh { background: none !important; border: 3px dashed rgba(26, 26, 26, .16) !important; }
+
+
+/* Parte B */
+.b-vaga { width: 210px; height: 210px; border-radius: 50%; border: 5px dashed var(--acento); display: grid; place-items: center; text-align: center; font: 800 30px/1.2 var(--txt); color: var(--acento); }
+.b-t { left: 96px; width: 1408px; height: 170px; display: grid; grid-template-columns: 370px 1fr; row-gap: 16px; align-items: center; }
+.b-t b { font: 400 50px/1.1 var(--tit); text-transform: uppercase; }
+.b-t i { width: var(--w); height: 72px; display: flex; align-items: center; padding: 0 24px; border-radius: 8px; color: #fff; font: 800 30px/1 var(--txt); transform-origin: left; animation: b-abre .9s var(--ease) both; animation-delay: calc(var(--d) * 1ms); }
+.b-t span { grid-column: 2; font: 600 30px/1.3 var(--txt); color: var(--tinta2); }
+@keyframes b-abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.b-tr { grid-template-columns: 520px 110px 1fr; height: 118px; font-weight: 700; font-size: 34px; }
+.b-tr b { color: var(--acento); font-family: var(--txt); font-weight: 800; }
+.b-polo { font: 600 30px/1.2 var(--txt); display: grid; grid-template-columns: 170px 1fr; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 12px 20px; }
+.b-polo b { font: 400 38px/1.1 var(--tit); }
+
+
+/* Parte C */
+.c-peca { transition: translate 1s var(--ease); overflow: visible; translate: 0 60px; }
+.slide[data-p="1"] .c-peca { translate: -234px -10px; }
+.slide[data-p="1"] .c-peca.p2 { translate: -234px 110px; }
+.slide[data-p="1"] .c-peca.p3 { translate: -234px 210px; }
+.c-leg { left: 800px; width: 704px; height: 110px; padding: 0 26px; border-left: 8px solid var(--acento); background: #fff; display: grid; grid-template-columns: 220px 1fr; align-items: center; font: 600 30px/1.25 var(--txt); }
+.c-leg b { font: 400 46px/1.1 var(--tit); text-transform: uppercase; }
+.c-mat { grid-template-columns: 420px 440px 1fr; column-gap: 24px; height: 140px; }
+.c-mat b { display: flex; align-items: center; gap: 22px; font-size: 38px; line-height: 1.3; }
+.c-mat span, .c-leg { text-wrap: balance; }
+.c-mat i { width: 84px; height: 84px; flex: none; border: 3px solid var(--ink); border-radius: 8px; }
+.c-mat i.tec { background: repeating-linear-gradient(0deg, #4F6F8F 0 6px, transparent 6px 12px), repeating-linear-gradient(90deg, #86A2BD 0 6px, #C9D8E6 6px 12px); }
+.c-amo { width: 400px; height: 510px; background: #fff; border: var(--borda); padding: 26px; display: flex; flex-direction: column; gap: 20px; rotate: -2deg; }
+.c-amo i { flex: 1; background: radial-gradient(circle at 30% 30%, #D9A066, #A96E37); border: 3px solid var(--ink); clip-path: polygon(0 3%, 4% 0, 8% 3%, 12% 0, 16% 3%, 20% 0, 24% 3%, 28% 0, 32% 3%, 36% 0, 40% 3%, 44% 0, 48% 3%, 52% 0, 56% 3%, 60% 0, 64% 3%, 68% 0, 72% 3%, 76% 0, 80% 3%, 84% 0, 88% 3%, 92% 0, 96% 3%, 100% 0, 100% 100%, 0 100%); }
+.c-amo b { font: 700 28px/1 var(--mono); text-align: center; }
+.c-for { left: 550px; width: 954px; height: 116px; grid-template-columns: 330px 1fr; }
+.c-et { width: 316px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; font: 800 34px/1.1 var(--txt); }
+.c-et small { font: 600 22px/1.1 var(--txt); color: var(--tinta2); }
+.c-fab { top: 240px; width: 328px; height: 490px; padding: 26px; }
+.c-fab svg { width: 270px; height: 180px; }
+.c-ino { width: 688px; height: 235px; justify-content: center; }
+
+
+/* Parte D */
+.d-conta { left: 96px; width: 1408px; height: 220px; display: flex; align-items: center; justify-content: space-between; }
+.d-conta div { flex: 0 1 auto; min-width: 190px; max-width: 460px; padding: 0 24px; text-align: center; text-wrap: balance; height: 210px; background: #fff; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 700 30px/1.12 var(--txt); }
+.d-conta b { white-space: nowrap; font: 400 var(--n, 110px)/1.1 var(--tit); }
+.d-conta i { font: 800 60px/1 var(--txt); }
+.d-conta .a { background: var(--azul2); } .d-conta .c { background: var(--couro2); } .d-conta .g { background: var(--verde2); } .d-conta .v { background: var(--acento2); }
+.d-conta .r { background: var(--acento2); } .d-conta .r b { color: var(--acento); } .d-conta .ok { background: var(--verde2); } .d-conta .ok b { color: var(--verde); }
+.d-bar { left: 96px; width: 1408px; height: 104px; display: flex; align-items: center; gap: 24px; }
+.d-bar span { width: 220px; font: 800 38px/1 var(--txt); }
+.d-bar i { width: var(--w); height: 90px; background: var(--azul); border-radius: 8px; animation: d-abre .9s var(--ease) both; animation-delay: calc(var(--d) * 1ms); }
+.d-bar.r i { background: var(--acento); }
+.d-bar b { font: 800 30px/1.15 var(--txt); white-space: nowrap; }
+@keyframes d-abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.d-lin { grid-template-columns: 1fr 320px; height: 108px; font-weight: 700; font-size: 36px; }
+.d-lin > b { font-size: 68px; line-height: 1; text-align: right; white-space: nowrap; }
+.d-pilha { width: 390px; }
+.d-pilha div { border: var(--borda); display: grid; align-items: center; padding-left: 44px; font: 400 60px/1 var(--tit); margin-top: -3px; }
+.d-meta { height: 0; border-top: 6px dashed var(--verde); }
+.d-mt { font: 800 34px/1.3 var(--txt); color: var(--verde); }
+.d-cus { left: 760px; width: 744px; height: 106px; grid-template-columns: 170px 1fr; padding: 0 26px; font-size: 28px; }
+.d-mat { left: 730px; width: 774px; height: 150px; grid-template-columns: 1fr 380px; font-weight: 700; font-size: 32px; }
+.d-mat b { text-align: right; font-size: 54px; } .d-mat b.r { color: var(--acento); }
+.d-etq { width: 430px; height: 480px; padding: 34px; background: #fff; border: var(--borda); border-radius: 24px 24px 6px 6px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.d-etq b { font: 700 32px/1 var(--mono); text-align: center; }
+.d-etq p { margin: 0; display: flex; justify-content: space-between; font: 700 32px/1 var(--txt); border-top: 2px solid var(--ink); padding-top: 24px; }
+.d-etq span { color: var(--acento); }
+.d-op { left: 96px; width: 700px; height: 138px; display: flex; align-items: center; gap: 24px; padding: 0 26px; text-align: left; cursor: pointer; font: 700 34px/1.2 var(--txt); transition: background .3s; }
+.d-op b { display: grid; place-items: center; width: 68px; height: 68px; flex: none; border-radius: 10px; background: var(--ink); color: #fff; font: 400 40px/1 var(--tit); }
+.d-op small { display: block; margin-top: 8px; font: 600 25px/1.2 var(--txt); color: var(--tinta2); }
+.d-op.lig { background: var(--azul2); } .d-op.lig b { background: var(--azul); }
+.d-med { left: 830px; width: 674px; height: 108px; display: grid; grid-template-columns: 1fr 200px; align-items: center; padding: 8px 26px; font: 700 30px/1.15 var(--txt); transition: background .4s; background: var(--acento2); }
+.d-med b { grid-row: 1 / 3; grid-column: 2; text-align: right; font: 400 60px/1 var(--tit); color: var(--acento); }
+.d-med small { font: 600 24px/1.1 var(--txt); color: var(--tinta2); }
+.d-med.ok { background: var(--verde2); } .d-med.ok b { color: var(--verde); }
+.d-res { left: 790px; width: 714px; height: 160px; display: grid; grid-template-columns: 290px 1fr; gap: 20px; align-items: center; padding: 0 32px; font: 700 30px/1.3 var(--txt); }
+.d-res b { font: 400 76px/1.1 var(--tit); white-space: nowrap; } .d-cus span, .d-res span { text-wrap: balance; }
+.d-res:last-child b { font-size: 46px; }
+.d-no { width: 400px; height: 120px; display: grid; place-items: center; font: 800 38px/1 var(--txt); }
+.d-no.r { background: var(--acento); color: #fff; border-radius: 10px; }
+
+
+/* Parte E */
+.e-tempo { top: 260px; height: 370px; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font: 700 34px/1.2 var(--txt); }
+.e-tempo b { font: 400 100px/1.1 var(--tit); }
+.e-vir { grid-template-columns: 90px 1fr; height: 104px; font-weight: 700; font-size: 36px; }
+.e-vir b { font-size: 62px; color: var(--acento); }
+.e-fala { width: 800px; height: 510px; padding: 0 44px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.e-fala p { margin: 0; font: 700 40px/1.25 var(--txt); }
+.e-fala u { text-decoration: none; background: var(--acento2); padding: 4px 14px; border-radius: 6px; }
+.e-pt { left: 930px; width: 574px; height: 150px; display: flex; align-items: center; gap: 28px; padding: 0 28px; font: 700 32px/1.25 var(--txt); }
+.e-pt b { font: 400 80px/1 var(--tit); color: var(--acento); }
+.e-tri { top: 250px; width: 448px; height: 250px; border: var(--borda); border-radius: 10px; display: grid; place-items: center; font: 400 64px/1.15 var(--tit); text-transform: uppercase; }
+
+/* ajustes do kit */
+.e-c p { font-size: var(--fp, 30px); }
+.e-c p b { color: var(--ink); font-weight: 800; }
+.e-l span { text-wrap: balance; }
+.d-bar i { min-width: 6px; }
+.x-g text, .sap text { font-family: var(--txt); font-weight: 700; fill: var(--ink); }
+
+/* cenas prontas, 2a leva */
+.x-bt { left: 96px; width: 480px; display: flex; align-items: center; gap: 22px; padding: 0 24px; text-align: left; cursor: pointer; font: 700 32px/1.15 var(--txt); color: var(--ink); transition: background .3s, translate .3s; }
+.x-bt b { font: 400 44px/1 var(--tit); color: var(--acento); width: 34px; flex: none; } .x-bt.lig { background: var(--ink); color: #fff; translate: 14px 0; } .x-bt.lig b { color: #fff; }
+.x-pn { left: 640px; top: 235px; width: 864px; height: 560px; padding: 44px 48px; justify-content: center; gap: 24px; --fp: 38px; opacity: 0; translate: 30px 0; transition: opacity .35s, translate .45s var(--ease); pointer-events: none; } .x-pn.lig { opacity: 1; translate: 0; }
+.x-pn h3 { font-size: 64px; } .x-pn:not(.lig) { visibility: hidden; }
+.x-ct { left: 96px; width: 760px; padding: 14px 30px; display: flex; flex-direction: column; justify-content: space-evenly; font: 700 30px/1.2 var(--txt); } .x-ct span { display: flex; justify-content: space-between; align-items: center; } .x-ct b { font: 400 50px/1 var(--tit); color: var(--azul); white-space: nowrap; }
+.x-ct input { width: 100%; height: 34px; accent-color: var(--acento); cursor: pointer; margin: 0; }
+.x-rs { left: 890px; width: 614px; padding: 10px 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px; font: 700 30px/1.2 var(--txt); transition: background .3s; } .x-rs b { font: 400 58px/1 var(--tit); white-space: nowrap; } .x-rs.ok { background: var(--verde2); } .x-rs.ruim { background: var(--acento2); } .x-rs.ruim b { color: var(--acento); }
+.x-br { left: 96px; width: 1408px; display: flex; align-items: center; gap: 24px; } .x-br span { width: 300px; flex: none; font: 700 32px/1.15 var(--txt); } .x-br i { height: 100%; border-radius: 8px; flex: none; animation: d-abre .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); } .x-br b { font: 800 30px/1.15 var(--txt); white-space: nowrap; }
+.x-sq { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 14px; padding: 12px; font: 600 27px/1.25 var(--txt); color: var(--tinta2); text-wrap: balance; } .x-sq b { font: 400 42px/1.1 var(--tit); text-transform: uppercase; color: var(--ink); }
+.x-dc { background: #fff; border: var(--borda); border-top: 18px solid var(--cd); padding: 24px 40px; display: flex; flex-direction: column; justify-content: space-evenly; } .x-dc h3 { margin: 0; font: 400 42px/1.15 var(--tit); text-transform: uppercase; } .x-dc p { margin: 0; font: 700 30px/1.3 var(--txt); border-bottom: 2px solid var(--giz); padding-bottom: 10px; } .x-dc small { display: block; font: 700 20px/1.3 var(--mono); color: var(--acento); }
+.x-bl { padding: 30px 38px; font-weight: 700; line-height: 1.3; font-family: var(--txt); text-wrap: balance; } .x-bl.e { border-radius: 30px 30px 30px 0; } .x-bl.d { border-radius: 30px 30px 0 30px; } .x-bl em { font-style: normal; color: var(--acento); }
+.x-ex { background: #fff; border: var(--borda); border-radius: 10px; } .x-ex i, .x-ex u { position: absolute; background: var(--ink); } .x-ex i { left: 0; right: 0; top: 50%; height: 3px; } .x-ex u { top: 0; bottom: 0; left: 50%; width: 3px; } .x-ex span { position: absolute; font: 700 26px/1.1 var(--txt); color: var(--tinta2); }
+.x-pt { width: 180px; display: flex; flex-direction: column; align-items: center; gap: 6px; font: 700 26px/1.1 var(--txt); text-align: center; } .x-pt i { width: 34px; height: 34px; border: 3px solid var(--ink); border-radius: 50%; }
+.x-gr { background-image: linear-gradient(90deg, #cfcdc6 2px, transparent 2px); border-right: 2px solid #cfcdc6; } .x-gl { left: 96px; display: flex; align-items: center; font: 700 30px/1.1 var(--txt); } .x-gb { display: grid; place-items: center; border: var(--borda); border-radius: 8px; font: 800 26px/1 var(--txt); color: #fff; white-space: nowrap; } .x-gt { text-align: center; font: 700 22px/1 var(--mono); }
+.ato-w { left: 480px; top: 200px; width: 1024px; display: flex; flex-direction: column; gap: 34px; } .ato-w > * { position: static !important; margin: 0; width: auto; } .ato-w .ato-s { padding-left: 6px; max-width: 1000px; text-wrap: balance; }
+.a-def b { font-size: 62px; }
+
+
+/* Aula 21 · mesa de criacao */
+.tr2 { animation: i-in .45s var(--ease) both; animation-delay: calc(var(--d) * 1ms); } @keyframes i-in { from { opacity: 0; } }
+.cv { stroke-dasharray: 100; animation: i-cv 1.8s linear .4s both; } @keyframes i-cv { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+#forca .e-c small { font-size: 34px; } #forca .e-c p { font-weight: 700; color: var(--ink); }
+
+</style>
+</head>
+<body data-titulo="Projetos · Aula 21" data-tema="papel">
+<div id="stage">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cabedal" viewBox="0 0 640 320" overflow="visible">
+    <path d="M244 100 L286 62 L304 78 L276 126 Z" fill="var(--forro,#F1DFC8)" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M70 232 C56 190 58 138 76 104 C84 90 104 88 116 100 C142 126 194 128 226 112 L268 84 C306 126 366 148 430 160 C512 174 566 192 572 232 Z" fill="var(--cab,#C68A4E)" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M430 160 C512 174 566 192 572 232 H452 C436 208 428 184 430 160 Z" fill="var(--bico,#A96E37)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M70 232 C58 196 58 160 66 128 C104 142 130 184 132 232 Z" fill="var(--bico,#A96E37)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+    <g style="opacity:var(--rec,1)"><path d="M238 106 L268 84 C284 102 304 116 326 126 L338 232 H226 Z" fill="var(--sela,#7C4A22)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><path d="M248 114 L268 98 C282 112 298 124 316 132 L326 222 H238 Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/></g>
+    <path d="M442 172 C442 190 448 208 460 224 M78 140 C106 156 120 190 122 224" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <path d="M262 124 L306 92 M288 144 L334 112 M320 158 L364 130" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M262 124 L306 92 M288 144 L334 112 M320 158 L364 130" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0" opacity=".85"/>
+  </symbol>
+  <symbol id="sola" viewBox="0 0 640 320" overflow="visible">
+    <path d="M58 232 H584 C594 232 596 246 590 258 C582 276 566 282 540 282 H94 C66 282 50 262 58 232 Z" fill="#fff" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M56 258 H590 C582 276 566 282 540 282 H94 C74 282 60 272 56 258 Z" fill="#8B8F96" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="par" viewBox="0 0 640 320" overflow="visible"><use href="#cabedal" width="640" height="320"/><use href="#sola" width="640" height="320"/></symbol>
+</svg>
+
+<section class="slide" id="capa" data-nome="Capa" data-sem-hud>
+<h1 class="a-capa en">Ideias<br><em>e inovação</em></h1>
+<p class="sub en" style="--d:300;top:610px;width:640px"><b>A mesa de criação</b><br>Projetos · Aula 21<br>Técnico em Design de Calçados</p>
+<svg class="sap en" style="--d:100;left:790px;top:220px;width:720px;height:480px;" viewBox="0 0 720 480"><g class="tr2" style="--d:200"><rect x="6" y="6" width="228" height="148" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><svg x="20" y="16" width="200" height="128" viewBox="0 0 640 320"><use href="#par" width="640" height="320" style="--cab:#C68A4E;--bico:#A86E38;--sela:#7A4A22"/></svg></g><g class="tr2" style="--d:310"><rect x="246" y="6" width="228" height="148" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><svg x="260" y="16" width="200" height="128" viewBox="0 0 640 320"><use href="#par" width="640" height="320" style="--cab:#1D5C9E;--bico:#174A80;--sela:#0F3358"/></svg></g><g class="tr2" style="--d:420"><rect x="486" y="6" width="228" height="148" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><svg x="500" y="16" width="200" height="128" viewBox="0 0 640 320"><use href="#par" width="640" height="320" style="--cab:#8B8F96;--bico:#6E737B;--sela:#4A4E55"/></svg></g><g class="tr2" style="--d:530"><rect x="6" y="166" width="228" height="148" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><svg x="20" y="176" width="200" height="128" viewBox="0 0 640 320"><use href="#par" width="640" height="320" style="--cab:#D3161D;--bico:#A81117;--sela:#740B10"/></svg></g><g class="tr2" style="--d:640"><rect x="246" y="166" width="228" height="148" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><svg x="260" y="176" width="200" height="128" viewBox="0 0 640 320"><use href="#par" width="640" height="320" style="--cab:#1B8A4F;--bico:#146C3C;--sela:#0D4727"/></svg></g><g class="tr2" style="--d:750"><rect x="486" y="166" width="228" height="148" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><svg x="500" y="176" width="200" height="128" viewBox="0 0 640 320"><use href="#par" width="640" height="320" style="--cab:#E8E4DA;--bico:#CFC9BB;--sela:#A39C8B"/></svg></g><g class="tr2" style="--d:860"><rect x="6" y="326" width="228" height="148" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><text x="120" y="416" text-anchor="middle" font-size="46">7</text></g><g class="tr2" style="--d:970"><rect x="246" y="326" width="228" height="148" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><text x="360" y="416" text-anchor="middle" font-size="46">8</text></g><g class="tr2" style="--d:1080"><rect x="486" y="326" width="228" height="148" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><text x="600" y="416" text-anchor="middle" font-size="46">9</text></g></svg>
+</section>
+<section class="slide" id="retomada" data-nome="Retomada">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">Do comitê <em>para a mesa</em></h2>
+<div class="nb e-q en" style="--d:100;top:225px">Qual requisito não pode falhar?<span data-s="1">Está no briefing</span></div>
+<div class="nb e-q en" style="--d:200;top:365px">Quanto o par pode custar?<span data-s="2">O custo-alvo</span></div>
+<div class="nb e-q en" style="--d:300;top:505px">Qual fala do público marcou vocês?<span data-s="3">Leiam a nota</span></div>
+</section>
+<section class="slide" id="primeira" data-nome="A primeira ideia">
+<h2 class="tt en">A primeira ideia <em>é a de todo mundo</em></h2>
+<div class="x-br en" style="--d:200;top:240px;height:110px"><span>Ideia 1</span><i style="width:640px;background:#8B8F96"></i><b>9 de 10 equipes já pensaram</b></div><div class="x-br" data-s="1" style="top:384px;height:110px"><span>Ideia 5</span><i style="width:284px;background:var(--couro)"></i><b>4 de 10</b></div><div class="x-br" data-s="2" style="top:528px;height:110px"><span>Ideia 12</span><i style="width:71px;background:var(--acento)"></i><b>só a de vocês</b></div>
+<p class="sub cen" data-s="2" style="left:96px;top:700px;width:1408px;">O óbvio sai primeiro. <b>O novo aparece quando ele acaba.</b></p>
+</section>
+<section class="slide" id="futuro" data-nome="O calçado do futuro">
+<h2 class="tt en">Vocês já <em>imaginaram o futuro</em></h2>
+<div class="nb e-c a en" style="--d:200;left:96px;top:240px;width:688px;height:330px;--fp:38px;"><small>ANTES</small><h3>O calçado do futuro</h3><p>Livre: podia voar.</p></div>
+<div class="nb e-c g" data-s="1" style="left:816px;top:240px;width:688px;height:330px;--fp:38px;"><small>AGORA</small><h3>O calçado da próxima estação</h3><p>Livre no começo. No fim, cabe no briefing.</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:650px;width:1408px;">A mesma imaginação, <b>com um endereço para entregar.</b></p>
+</section>
+<section class="slide" id="ato1" data-nome="Parte 1">
+<div class="ato-n pop">1</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">Gerar antes<br>de <em>julgar</em></h2><p class="ato-s en" style="--d:400">Quem cria e corrige ao mesmo tempo para na terceira ideia.</p></div>
+<div class="ato-f en" style="--d:600"><span>Quantidade</span><span>Sem crítica</span><span>Combinar</span></div>
+</section>
+<section class="slide" id="duas" data-nome="Duas horas diferentes">
+<h2 class="tt en">Dois momentos <em>que não se misturam</em></h2>
+<div class="nb e-c a en" style="--d:200;left:96px;top:240px;width:688px;height:370px;--fp:40px;"><small>ABRIR</small><h3>Gerar</h3><p>Muitas, rápidas, até ruins.</p><p>Proibido dizer “não dá”.</p></div>
+<div class="nb e-c v" data-s="1" style="left:816px;top:240px;width:688px;height:370px;--fp:40px;"><small>FECHAR</small><h3>Escolher</h3><p>Poucas, com critério.</p><p>Obrigatório dizer por quê.</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:690px;width:1408px;"><b>Geração de ideias:</b> a etapa em que só conta a quantidade e a variedade.</p>
+</section>
+<section class="slide" id="frases" data-nome="Frases que matam">
+<h2 class="tt en">Frases que <em>fecham a boca</em></h2>
+<div class="nb e-l  " data-s="1" style="left:96px;width:1408px;top:245px;height:145px;grid-template-columns:1fr 70px 1.3fr;column-gap:26px;font-size:40px;font-weight:700"><span>“Isso já existe.”</span><span>→</span><span>“O que ainda não existe nele?”</span></div>
+<div class="nb e-l  " data-s="2" style="left:96px;width:1408px;top:416px;height:145px;grid-template-columns:1fr 70px 1.3fr;column-gap:26px;font-size:40px;font-weight:700"><span>“É caro.”</span><span>→</span><span>“Que parte dele é barata?”</span></div>
+<div class="nb e-l  " data-s="3" style="left:96px;width:1408px;top:587px;height:145px;grid-template-columns:1fr 70px 1.3fr;column-gap:26px;font-size:40px;font-weight:700"><span>“Não sei desenhar.”</span><span>→</span><span>“Mostra com a mão. Eu risco.”</span></div>
+</section>
+<section class="slide" id="desenho" data-nome="Desenho que pensa">
+<h2 class="tt en">Desenho feio <em>também pensa</em></h2>
+<svg class="sap en" style="--d:100;left:110px;top:250px;width:640px;height:340px;" viewBox="0 0 640 340"><path class="cv" pathLength="100" d="M40 250 C30 170 60 110 130 130 C190 146 230 80 270 60 L300 90 C360 150 470 170 560 200 C610 216 612 250 600 256 M36 262 H604 M36 262 V292 H596 L604 262" fill="none" stroke="#1A1A1A" stroke-width="9" stroke-linecap="round"/><path class="cv" style="animation-delay:1.6s" pathLength="100" d="M250 90 C290 130 330 120 350 160 M420 60 L330 130" fill="none" stroke="#D3161D" stroke-width="9" stroke-linecap="round"/><text x="430" y="66" font-size="34" class="tr2" style="--d:2600">abre aqui</text></svg>
+<div class="nb e-c g en" style="--d:900;left:816px;top:250px;width:688px;height:340px;--fp:38px"><h3>O suficiente</h3><p>Contorno, sola e a parte nova.</p><p>Uma seta e três palavras.</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:680px;width:1408px;">Trinta segundos bastam para guardar uma ideia. <b>A boa volta amanhã, melhor.</b></p>
+</section>
+<section class="slide" id="quiz1" data-nome="Quiz 1">
+<div class="din"><b>V</b>votação</div><h2 class="tt curto en">Colega diz: <em>“sola transparente”</em></h2>
+<div class="nb e-op enx" style="--d:200;top:250px"><b>A</b>“Vai amarelar.”</div>
+<div class="nb e-op certa enx" style="--d:350;top:395px"><b>B</b>“E se desse para ver a palmilha trocada?”</div>
+<div class="nb e-op enx" style="--d:500;top:540px"><b>C</b>“Nada a ver com o tema.”</div>
+<p class="sub" data-s="1" style="top:705px"><b>B.</b> Nesta hora, soma-se. O amarelado entra na conversa quando chegar a vez de fechar.</p>
+</section>
+<section class="slide" id="ato2" data-nome="Parte 2">
+<div class="ato-n pop">2</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">O que é<br><em>inovar</em></h2><p class="ato-s en" style="--d:400">Novo para o cliente, possível para a fábrica e útil para os dois.</p></div>
+<div class="ato-f en" style="--d:600"><span>Quatro lugares</span><span>Incremental</span><span>Radical</span></div>
+</section>
+<section class="slide" id="lugares" data-nome="Quatro lugares">
+<h2 class="tt en">Onde dá <em>para inovar</em></h2>
+<button class="nb x-bt lig" data-x="0" style="top:235px;height:110px"><b>1</b>Material</button><button class="nb x-bt" data-x="1" style="top:359px;height:110px"><b>2</b>Construção</button><button class="nb x-bt" data-x="2" style="top:483px;height:110px"><b>3</b>Uso</button><button class="nb x-bt" data-x="3" style="top:607px;height:110px"><b>4</b>Serviço</button>
+<div class="nb e-c x-pn c lig" data-y="0"><h3>De que é feito</h3><p>Forro que seca na noite.</p><p>Cabedal com sobra de corte prensada.</p></div><div class="nb e-c x-pn a" data-y="1"><h3>Como se junta</h3><p>Cabedal em uma peça só, com menos costura.</p><p>Palmilha que sai sem descolar.</p></div><div class="nb e-c x-pn g" data-y="2"><h3>Como se veste</h3><p>Fecho que ajusta com uma mão.</p><p>Contraforte que dobra e volta.</p></div><div class="nb e-c x-pn v" data-y="3"><h3>O que vem junto</h3><p>Venda da sola nova, sem trocar o par.</p><p>Troca de palmilha na loja.</p></div>
+<p class="sub en" style="--d:900;top:805px;font-size:26px">Clique em cada lugar. A maioria das equipes só olha a cor. Olhem os quatro.</p>
+</section>
+<section class="slide" id="tamanho" data-nome="Passo ou salto">
+<h2 class="tt en">Um passo <em>ou um salto</em></h2>
+<div class="nb e-c g en" style="--d:200;left:96px;top:240px;width:688px;height:370px;--fp:38px;"><small>INCREMENTAL</small><h3>Melhora o que existe</h3><p>Lingueta presa, que não desliza.</p><p>Mesma máquina, pouco risco.</p></div>
+<div class="nb e-c v" data-s="1" style="left:816px;top:240px;width:688px;height:370px;--fp:38px;"><small>RADICAL</small><h3>Muda o jeito de fazer</h3><p>Cabedal tricotado já no formato.</p><p>Outra máquina, outro treino.</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:690px;width:1408px;">As duas são inovação. <b>Muda o quanto a fábrica precisa mudar junto.</b></p>
+</section>
+<section class="slide" id="escada" data-nome="Escada do possível">
+<h2 class="tt en">A mesma ideia, <em>três tamanhos</em></h2>
+<div class="nb e-l   en" style="--d:200;left:96px;width:1408px;top:250px;height:150px;grid-template-columns:280px 1fr;column-gap:26px;font-size:42px;font-weight:700"><b>Sonho</b><span>O calçado se ajusta sozinho ao pé</span></div>
+<div class="nb e-l  " data-s="1" style="left:96px;width:1408px;top:428px;height:150px;grid-template-columns:280px 1fr;column-gap:26px;font-size:42px;font-weight:700"><b>Próximo</b><span>Um botão puxa um cabo e ajusta</span></div>
+<div class="nb e-l  " data-s="2" style="left:96px;width:1408px;top:606px;height:150px;grid-template-columns:280px 1fr;column-gap:26px;font-size:42px;font-weight:700"><b>Agora</b><span>Elástico lateral e um fecho regulável</span></div>
+<p class="sub cen" data-s="2" style="left:96px;top:780px;width:1408px;">Não joguem o sonho fora. <b>Perguntem qual pedaço dele cabe em R$ 78.</b></p>
+</section>
+<section class="slide" id="teste" data-nome="Novidade útil">
+<h2 class="tt en">Novo <em>para quê?</em></h2>
+<div class="nb e-c v en" style="--d:200;left:96px;top:240px;width:688px;height:340px;--fp:40px;"><small>ENFEITE</small><h3>“Luz no salto.”</h3><p>Que problema de Dani isso resolve?</p></div>
+<div class="nb e-c g" data-s="1" style="left:816px;top:240px;width:688px;height:340px;--fp:40px;"><small>INOVAÇÃO</small><h3>“Solta 8 mm com uma mão.”</h3><p>Responde ao requisito número um.</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:670px;width:1408px;">Se tirar a novidade e nada piorar, <b>ela era enfeite.</b></p>
+</section>
+<section class="slide" id="quiz2" data-nome="Quiz 2">
+<div class="din"><b>V</b>votação</div><h2 class="tt curto en">Fecho lateral <em>no lugar do cadarço</em></h2>
+<div class="nb e-op enx" style="--d:200;top:250px"><b>A</b>Radical: muda tudo.</div>
+<div class="nb e-op certa enx" style="--d:350;top:395px"><b>B</b>Incremental: a mesma fábrica faz.</div>
+<div class="nb e-op enx" style="--d:500;top:540px"><b>C</b>Não é inovação.</div>
+<p class="sub" data-s="1" style="top:705px"><b>B.</b> Muda uma peça e o jeito de calçar, com máquina e gente que já existem.</p>
+</section>
+<section class="slide" id="ato3" data-nome="Parte 3">
+<div class="ato-n pop">3</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">Três <em>rodadas</em></h2><p class="ato-s en" style="--d:400">Oito quadros, oito minutos. Três vezes. À mão.</p></div>
+<div class="ato-f en" style="--d:600"><span>Livre</span><span>Forçada</span><span>Com a fala</span></div>
+</section>
+<section class="slide" id="como" data-nome="Como funciona">
+<div class="din"><b>T</b>tempo</div><h2 class="tt curto en">Oito quadros, <em>um por minuto</em></h2>
+<svg class="sap en" style="--d:100;left:100px;top:240px;width:700px;height:480px;" viewBox="0 0 700 480"><g class="tr2" style="--d:200"><rect x="6" y="6" width="163" height="208" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><svg x="20" y="16" width="135" height="188" viewBox="0 0 640 320"><use href="#par" width="640" height="320" style="--cab:#C68A4E;--bico:#A86E38;--sela:#7A4A22"/></svg></g><g class="tr2" style="--d:310"><rect x="181" y="6" width="163" height="208" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><svg x="195" y="16" width="135" height="188" viewBox="0 0 640 320"><use href="#par" width="640" height="320" style="--cab:#1D5C9E;--bico:#174A80;--sela:#0F3358"/></svg></g><g class="tr2" style="--d:420"><rect x="356" y="6" width="163" height="208" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><svg x="370" y="16" width="135" height="188" viewBox="0 0 640 320"><use href="#par" width="640" height="320" style="--cab:#8B8F96;--bico:#6E737B;--sela:#4A4E55"/></svg></g><g class="tr2" style="--d:530"><rect x="531" y="6" width="163" height="208" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><text x="612" y="126" text-anchor="middle" font-size="46">4</text></g><g class="tr2" style="--d:640"><rect x="6" y="226" width="163" height="208" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><text x="88" y="346" text-anchor="middle" font-size="46">5</text></g><g class="tr2" style="--d:750"><rect x="181" y="226" width="163" height="208" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><text x="262" y="346" text-anchor="middle" font-size="46">6</text></g><g class="tr2" style="--d:860"><rect x="356" y="226" width="163" height="208" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><text x="438" y="346" text-anchor="middle" font-size="46">7</text></g><g class="tr2" style="--d:970"><rect x="531" y="226" width="163" height="208" rx="8" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><text x="612" y="346" text-anchor="middle" font-size="46">8</text></g></svg>
+<div class="nb e-c en" style="--d:900;left:850px;top:240px;width:654px;height:460px;--fp:35px"><h3>Regras</h3><p>Dobrem a folha em oito.</p><p>Um minuto por quadro, sem borracha.</p><p>Tocou, passou. Mesmo incompleto.</p><p>Silêncio: cada um na sua folha.</p></div>
+</section>
+<section class="slide" id="rodadas" data-nome="As rodadas">
+<h2 class="tt en">Cada rodada <em>empurra mais longe</em></h2>
+<div class="nb e-c a en" style="--d:200;left:96px;top:240px;width:448px;height:360px;--fp:36px;"><small>RODADA 1</small><h3>Livre</h3><p>Tudo o que vier sobre o problema.</p></div>
+<div class="nb e-c c en" style="--d:400;left:576px;top:240px;width:448px;height:360px;--fp:36px;"><small>RODADA 2</small><h3>Forçada</h3><p>Uma regra sorteada muda o jogo.</p></div>
+<div class="nb e-c v en" style="--d:600;left:1056px;top:240px;width:448px;height:360px;--fp:36px;"><small>RODADA 3</small><h3>Com a fala</h3><p>Uma frase da entrevista, escrita no alto da folha.</p></div>
+<p class="sub cen en" style="--d:1100;left:96px;top:680px;width:1408px;">Entre uma e outra, <b>três minutos para mostrar, sem comentar.</b></p>
+</section>
+<section class="slide" id="forca" data-nome="A regra sorteada">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">Rodada 2: <em>sorteio</em></h2>
+<div class="nb e-c  en" style="--d:200;left:96px;top:235px;width:448px;height:230px;--fp:40px;"><small>1</small><p>Sem cadarço</p></div>
+<div class="nb e-c  en" style="--d:400;left:576px;top:235px;width:448px;height:230px;--fp:40px;"><small>2</small><p>Só três peças no cabedal</p></div>
+<div class="nb e-c  en" style="--d:600;left:1056px;top:235px;width:448px;height:230px;--fp:40px;"><small>3</small><p>Calçar sem as mãos</p></div>
+<div class="nb e-c  en" style="--d:800;left:96px;top:489px;width:448px;height:230px;--fp:40px;"><small>4</small><p>Tudo se separa no fim</p></div>
+<div class="nb e-c  en" style="--d:1000;left:576px;top:489px;width:448px;height:230px;--fp:40px;"><small>5</small><p>Metade do custo</p></div>
+<div class="nb e-c  en" style="--d:1200;left:1056px;top:489px;width:448px;height:230px;--fp:40px;"><small>6</small><p>Feito com sobra</p></div>
+<p class="sub cen en" style="--d:1200;left:96px;top:760px;width:1408px;">Restrição não atrapalha. <b>Ela tira vocês do caminho de sempre.</b></p>
+</section>
+<section class="slide" id="relogio" data-nome="Tempo">
+<div class="din"><b>T</b>tempo</div><h2 class="tt curto en">Quarenta minutos <em>de quadros</em></h2>
+<div class="e-tempo a enx" style="--d:200;left:96px;width:298px"><b>8 min</b>rodada 1</div>
+<div class="e-tempo c enx" style="--d:500;left:412px;width:379px"><b>3 + 8</b>mostrar e rodada 2</div>
+<div class="e-tempo v enx" style="--d:800;left:809px;width:379px"><b>3 + 8</b>mostrar e rodada 3</div>
+<div class="e-tempo g enx" style="--d:1100;left:1206px;width:298px"><b>10 min</b>juntar</div>
+<p class="sub en" style="--d:1100;left:96px;top:690px;width:1408px;">Cinco pessoas fazem <b>cento e vinte quadros. Umas dez vão servir.</b></p>
+</section>
+<section class="slide" id="ato4" data-nome="Parte 4">
+<div class="ato-n pop">4</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">Começar<br>a <em>fechar</em></h2><p class="ato-s en" style="--d:400">Agora sim: juntar, cruzar e guardar doze.</p></div>
+<div class="ato-f en" style="--d:600"><span>Agrupar</span><span>Combinar</span><span>Doze ideias</span></div>
+</section>
+<section class="slide" id="fechar" data-nome="Doze ideias">
+<h2 class="tt en">De cento e vinte <em>para doze</em></h2>
+<div class="nb a-def en" style="--d:200;top:235px;height:124px"><b>1</b><span>Espalhem tudo e juntem as parecidas</span></div>
+<div class="nb a-def en" style="--d:400;top:380px;height:124px"><b>2</b><span>Combinem duas metades: o fecho desta, a sola daquela</span></div>
+<div class="nb a-def en" style="--d:600;top:525px;height:124px"><b>3</b><span>Cada pessoa marca três, sem defender a própria</span></div>
+<div class="nb a-def en" style="--d:800;top:670px;height:124px"><b>4</b><span>Fiquem com doze: oito possíveis e quatro ousadas</span></div>
+</section>
+<section class="slide" id="virada" data-nome="De quem é o traço">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">Conta <em>como nasceu</em></h2>
+<div class="nb e-c c en" style="--d:200;left:96px;top:240px;width:688px;height:370px;--fp:40px"><h3>O professor sorteia</h3><p>Um quadro da mesa.</p><p>Quem desenhou conta: veio de qual rodada, de qual fala?</p></div><div class="nb e-c en" style="--d:600;left:816px;top:240px;width:688px;height:370px;--fp:40px"><h3>A equipe completa</h3><p>Diga o tamanho dela: agora, próximo ou sonho.</p><p>E o requisito que ela atende.</p></div>
+<p class="sub cen en" style="--d:1000;left:96px;top:680px;width:1408px;">Ideia com história <b>é ideia que dá para defender no comitê.</b></p>
+</section>
+<section class="slide" id="defesa" data-nome="A defesa">
+<div class="din"><b>G</b>placar</div><h2 class="tt curto en">A mais <em>ousada</em></h2>
+<div class="nb e-fala enx" style="--d:200;left:96px;top:240px"><p>“Ouvimos <u>fala</u></p><p>e pensamos em <u>ideia</u></p><p>A novidade está em <u>lugar</u></p><p>e o pedaço possível é <u>…</u>”</p></div>
+<div class="nb e-pt en" style="--d:500;top:240px"><b>+1</b>Ligou à fala real</div>
+<div class="nb e-pt en" style="--d:700;top:410px"><b>+1</b>Disse onde está a novidade</div>
+<div class="nb e-pt en" style="--d:900;top:580px"><b>+1</b>Achou a versão possível</div>
+</section>
+<section class="slide" id="muda" data-nome="O que muda">
+<h2 class="tt en">O que isto <em>muda na linha</em></h2>
+<div class="nb e-c a en" style="--d:200;left:96px;top:235px;width:688px;height:265px;--fp:36px;"><small>MERCADO</small><p>Novidade precisa caber na vida de quem compra.</p></div>
+<div class="nb e-c c en" style="--d:400;left:816px;top:235px;width:688px;height:265px;--fp:36px;"><small>PRODUTO</small><p>Quatro lugares para inovar, não só a cor.</p></div>
+<div class="nb e-c  en" style="--d:600;left:96px;top:524px;width:688px;height:265px;--fp:36px;"><small>FÁBRICA</small><p>Passo usa a máquina de hoje. Salto pede outra.</p></div>
+<div class="nb e-c g en" style="--d:800;left:816px;top:524px;width:688px;height:265px;--fp:36px;"><small>CUSTO</small><p>Uma folha de papel testa vinte e quatro ideias.</p></div>
+</section>
+<section class="slide" id="checagem" data-nome="Checagem">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">Rápido, <em>sem julgar</em></h2>
+<div class="nb e-q en" style="--d:100;top:225px">Etapa em que só conta quantidade?<span data-s="1">Geração de ideias</span></div>
+<div class="nb e-q en" style="--d:200;top:347px">Melhora o que existe?<span data-s="2">Incremental</span></div>
+<div class="nb e-q en" style="--d:300;top:469px">Muda o jeito de fazer?<span data-s="3">Radical</span></div>
+<div class="nb e-q en" style="--d:400;top:591px">Quatro lugares para inovar?<span data-s="4">Material, construção, uso, serviço</span></div>
+<div class="nb e-q en" style="--d:500;top:713px">Se tirar e nada piorar?<span data-s="5">Era enfeite</span></div>
+</section>
+<section class="slide" id="saida" data-nome="O que fica">
+<h2 class="tt en">Muitas ideias, <em>depois as boas</em></h2>
+<div class="e-tri a en" style="--d:200;left:96px">Abrir</div>
+<div class="e-tri c en" style="--d:450;left:576px">Cruzar</div>
+<div class="e-tri g en" style="--d:700;left:1056px">Guardar</div>
+<div class="nb e-c en" style="--d:1000;left:96px;top:550px;width:1408px;height:210px"><small>PRÓXIMA AULA</small><p style="font-size:38px;color:var(--ink)">Painel do projeto: tragam retalhos, fotos feitas por vocês, embalagens e texturas.</p></div>
+</section>
+<section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+<h2 class="a-capa en" style="top:170px;width:700px">Até a<br><em>próxima</em></h2>
+<svg class="sap zoom" style="--d:200;left:770px;top:250px;width:740px;height:370px;" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/></svg>
+<p class="sub en" style="--d:500;top:640px;width:700px">Colem as doze ideias no diário, com data e autor.</p>
+<p class="sub en" style="--d:700;top:780px;font-size:24px">Motor de apresentação criado por Igor Cacerez.</p>
+</section>
+
+<img class="marca" src="senai.png" alt="SENAI">
+</div>
+<script src="deck.js?v=2"></script>
+<script>
+;(()=>{
+// passo atual no slide, para o CSS reagir
+addEventListener('deck:passo', e => { e.detail.slide.dataset.p = e.detail.passo; });
+// lugar reservado: contorno tracejado dos cartoes que ainda vao entrar, para o slide nao abrir vazio
+document.querySelectorAll('.slide > .nb[data-s]').forEach(e => { const g = e.cloneNode(false); g.removeAttribute('data-s'); g.classList.remove('on'); g.classList.add('a-gh'); g.setAttribute('aria-hidden', 'true'); e.before(g); });
+// explora: botao troca o painel
+document.querySelectorAll('.x-bt').forEach(b => b.addEventListener('click', () => { const s = b.closest('.slide'); s.querySelectorAll('.x-bt,.x-pn').forEach(e => e.classList.toggle('lig', (e.dataset.x ?? e.dataset.y) === b.dataset.x)); b.blur(); }));
+// calcula: controles e resultados
+document.querySelectorAll('.slide').forEach(s => { const ks = [...s.querySelectorAll('.x-ct input')]; if (!ks.length) return; const rs = [...s.querySelectorAll('.x-rs')].map(e => [e, new Function('v', 'return ' + e.dataset.e), e.dataset.ok && new Function('v', 'r', 'return ' + e.dataset.ok)]);
+  const n = (x, d) => x.toLocaleString('pt-BR', { maximumFractionDigits: d }), f = { rs: x => 'R$ ' + x.toLocaleString('pt-BR', Math.abs(x) < 1000 && x % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 }), n: x => n(x, 1), '%': x => n(x, 1) + '%', txt: x => x };
+  const calc = () => { const v = {}; ks.forEach(i => { v[i.dataset.k] = +i.value; i.parentElement.querySelector('b').textContent = i.dataset.a + n(+i.value, 2) + i.dataset.b; }); rs.forEach(([e, g, ok]) => { const r = g(v); e.querySelector('b').textContent = f[e.dataset.t](r); if (ok) { const b = !!ok(v, r); e.classList.toggle('ok', b); e.classList.toggle('ruim', !b); } }); };
+  ks.forEach(i => { i.addEventListener('input', calc); i.addEventListener('change', () => i.blur()); ['pointerdown', 'pointerup'].forEach(t => i.addEventListener(t, e => e.stopPropagation())); }); calc(); });
+})();
+;(()=>{
+
+})();
+</script>
+</body>
+</html>

@@ -32,7 +32,7 @@
 .fic { right: 96px; bottom: 58px; font: 600 20px/1 var(--txt); color: #5A5E66; }
 
 .ato-n { left: 96px; top: 170px; font: 400 420px/.95 var(--tit); color: var(--acento); }
-.ato-t { left: 480px; top: 200px; width: 1024px; font: 400 150px/1.12 var(--tit); text-transform: uppercase; }
+.ato-t { left: 480px; top: 200px; width: 1024px; font: 400 150px/1.2 var(--tit); text-transform: uppercase; }
 .ato-s { left: 486px; top: 570px; width: 1000px; font: 600 34px/1.35 var(--txt); color: var(--tinta2); }
 .ato-f { left: 96px; top: 730px; width: 1408px; display: flex; gap: 14px; flex-wrap: wrap; }
 .ato-f span { padding: 14px 22px; background: #fff; border: 2px solid var(--ink); border-radius: 8px; font: 700 26px/1 var(--txt); }
@@ -124,9 +124,10 @@
 
 /* Parte D */
 .d-conta { left: 96px; width: 1408px; height: 220px; display: flex; align-items: center; justify-content: space-between; }
-.d-conta div { width: 260px; height: 210px; background: #fff; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 700 32px/1 var(--txt); }
-.d-conta b { font: 400 110px/1.1 var(--tit); }
+.d-conta div { flex: 0 1 auto; min-width: 190px; max-width: 460px; padding: 0 24px; text-align: center; text-wrap: balance; height: 210px; background: #fff; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 700 30px/1.12 var(--txt); }
+.d-conta b { white-space: nowrap; font: 400 var(--n, 110px)/1.1 var(--tit); }
 .d-conta i { font: 800 60px/1 var(--txt); }
+.d-conta .a { background: var(--azul2); } .d-conta .c { background: var(--couro2); } .d-conta .g { background: var(--verde2); } .d-conta .v { background: var(--acento2); }
 .d-conta .r { background: var(--acento2); } .d-conta .r b { color: var(--acento); } .d-conta .ok { background: var(--verde2); } .d-conta .ok b { color: var(--verde); }
 .d-bar { left: 96px; width: 1408px; height: 104px; display: flex; align-items: center; gap: 24px; }
 .d-bar span { width: 220px; font: 800 38px/1 var(--txt); }
@@ -277,8 +278,8 @@
 </section>
 <section class="slide" id="soma" data-nome="Dois caminhos">
 <h2 class="tt en">Dois caminhos <em>até o protótipo</em></h2>
-<div class="d-conta en" style="--d:200;top:245px"><div class=""><b>2</b>croqui</div><i>+</i><div class=""><b>3</b>material</div><i>=</i><div class="r"><b>5</b>semanas</div></div>
-<div class="d-conta" data-s="1" style="top:495px"><div class=""><b>2</b>croqui</div><i>+</i><div class=""><b>2</b>molde</div><i>=</i><div class="ok"><b>4</b>semanas</div></div>
+<div class="d-conta en" style="--d:200;--n:110px;top:245px"><div class=""><b>2</b>croqui</div><i>+</i><div class=""><b>3</b>material</div><i>=</i><div class="r"><b>5</b>semanas</div></div>
+<div class="d-conta" data-s="1" style="--n:110px;top:495px"><div class=""><b>2</b>croqui</div><i>+</i><div class=""><b>2</b>molde</div><i>=</i><div class="ok"><b>4</b>semanas</div></div>
 <p class="sub cen" data-s="1" style="left:96px;top:755px;width:1408px;">O protótipo espera cinco. <b>O molde pode dormir uma semana.</b></p>
 </section>
 <section class="slide" id="critico" data-nome="Caminho crítico">

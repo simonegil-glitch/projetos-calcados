@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 23 · Croqui 1: estrutura e proporção</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="deck.css?v=2">
+<style>
+:root {
+  --papel: #F5F4F0; --acento: #D3161D; --acento2: #FBE3E1; --azul: #1D5C9E; --azul2: #DDE9F4;
+  --couro: #C68A4E; --couro2: #F1DFC8; --verde: #1B8A4F; --verde2: #D3EDDD; --ink: #1A1A1A; --giz: #E9E7E0;
+  --borda: 3px solid var(--ink); --grade: rgba(29, 92, 158, .07);
+}
+.slide > h1, .slide > h2, .slide > h3, .slide > p { margin: 0; }
+.slide p { text-wrap: balance; }
+.marca { position: absolute; right: 96px; top: 26px; width: 122px; z-index: 25; pointer-events: none; }
+.stage.geral .marca { display: none; }
+.hud .d { right: 240px; } .hud .e i, .hud .mk.b { display: none; }
+
+.tt { left: 96px; top: 92px; width: 1408px; font: 400 76px/1.18 var(--tit); text-transform: uppercase; color: var(--ink); }
+.tt.curto { width: 1150px; }
+.tt em, .pg em, .ato-t em { font-style: normal; color: var(--acento); }
+.sub { left: 96px; width: 1408px; font: 600 32px/1.35 var(--txt); color: var(--tinta2); }
+.sub b { color: var(--ink); font-weight: 800; }
+.cen { text-align: center; }
+.nb { background: #fff; border: var(--borda); border-radius: 10px; }
+.pg { left: 96px; top: 250px; width: 1408px; font: 400 116px/1.16 var(--tit); text-transform: uppercase; text-align: center; }
+.din { right: 96px; top: 104px; display: flex; gap: 10px; align-items: center; padding: 10px 16px; background: var(--ink); color: #fff; border-radius: 999px; font: 700 18px/1 var(--mono); letter-spacing: .1em; }
+.din b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #fff; color: var(--ink); }
+.fic { right: 96px; bottom: 58px; font: 600 20px/1 var(--txt); color: #5A5E66; }
+
+.ato-n { left: 96px; top: 170px; font: 400 420px/.95 var(--tit); color: var(--acento); }
+.ato-t { left: 480px; top: 200px; width: 1024px; font: 400 150px/1.2 var(--tit); text-transform: uppercase; }
+.ato-s { left: 486px; top: 570px; width: 1000px; font: 600 34px/1.35 var(--txt); color: var(--tinta2); }
+.ato-f { left: 96px; top: 730px; width: 1408px; display: flex; gap: 14px; flex-wrap: wrap; }
+.ato-f span { padding: 14px 22px; background: #fff; border: 2px solid var(--ink); border-radius: 8px; font: 700 26px/1 var(--txt); }
+
+/* cartao com titulo e texto */
+.e-c { padding: 30px 32px; display: flex; flex-direction: column; gap: 16px; }
+.e-c h3 { margin: 0; font: 400 46px/1.15 var(--tit); text-transform: uppercase; }
+.e-c p { margin: 0; font: 600 30px/1.35 var(--txt); color: var(--tinta2); }
+.e-c small { font: 700 22px/1 var(--mono); color: var(--acento); }
+.v { background: var(--acento2); } .a { background: var(--azul2); } .c { background: var(--couro2); } .g { background: var(--verde2); }
+
+/* linha de tabela */
+.e-l { left: 96px; width: 1408px; display: grid; align-items: center; padding: 0 34px; font: 600 30px/1.3 var(--txt); }
+.e-l b { font: 400 44px/1.15 var(--tit); text-transform: uppercase; }
+
+/* quiz */
+.e-op { left: 96px; width: 1408px; height: 122px; display: flex; align-items: center; gap: 28px; padding: 0 30px; font: 700 34px/1.25 var(--txt); transition: background .4s, opacity .4s; }
+.e-op b { display: grid; place-items: center; width: 70px; height: 70px; flex: none; border-radius: 10px; background: var(--ink); color: #fff; font: 400 42px/1 var(--tit); }
+.slide[data-p="1"] .e-op.certa { background: var(--verde2); } .slide[data-p="1"] .e-op.certa b { background: var(--verde); }
+.slide[data-p="1"] .e-op:not(.certa) { opacity: .4; }
+
+/* pergunta e resposta */
+.e-q { left: 96px; width: 1408px; height: 106px; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 0 30px; font: 700 34px/1.2 var(--txt); }
+.e-q span { flex: none; padding: 14px 22px; background: var(--verde2); border: 2px solid var(--ink); border-radius: 8px; font: 800 30px/1.1 var(--txt); }
+
+/* numero grande */
+.e-n { font: 400 120px/1.1 var(--tit); color: var(--ink); white-space: nowrap; }
+.e-n.r { color: var(--acento); } .e-n.ok { color: var(--verde); }
+.sap { display: block; overflow: visible; }
+
+
+/* Parte A */
+.a-capa { left: 96px; top: 170px; width: 760px; font: 400 142px/1.24 var(--tit); text-transform: uppercase; }
+.a-capa em, .a-def em { font-style: normal; color: var(--acento); }
+.a-dec { width: 260px; height: 60px; display: grid; place-items: center; background: var(--azul2); border: 2px solid var(--azul); border-radius: 8px; font: 700 32px/1 var(--txt); }
+.a-def { left: 96px; width: 1408px; height: 124px; display: flex; align-items: center; gap: 34px; padding: 0 36px; font: 700 42px/1.2 var(--txt); }
+.a-def b { font: 400 72px/1 var(--tit); width: 44px; }
+.a-pares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; height: 200px; }
+.a-pares svg { width: 190px; height: 95px; overflow: visible; }
+.a-lin { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 6px 0; }
+.a-lin svg { width: 176px; height: 84px; overflow: visible; }
+.a-col { display: flex; flex-direction: column; gap: 14px; margin: 24px 0; }
+.a-col i { font: 700 30px/1 var(--txt); background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 19px 24px; }
+.a-fat { top: 230px; width: 448px; height: 590px; padding: 26px; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; gap: 14px; }
+.a-fat h3 { margin: 0 0 8px; font: 400 48px/1.15 var(--tit); text-transform: uppercase; }
+.a-fat i { font: 700 30px/1.15 var(--txt); background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 17px 20px; }
+.a-ped { padding: 16px 40px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.a-ped p { margin: 0; display: grid; grid-template-columns: 220px 1fr; align-items: center; font: 700 34px/1.25 var(--txt); padding: 12px 0; border-bottom: 2px solid var(--giz); }
+.a-ped p:last-child { border: 0; }
+.a-ped small { font: 700 22px/1.2 var(--mono); color: var(--acento); }
+.a-gh { background: none !important; border: 3px dashed rgba(26, 26, 26, .16) !important; }
+
+
+/* Parte B */
+.b-vaga { width: 210px; height: 210px; border-radius: 50%; border: 5px dashed var(--acento); display: grid; place-items: center; text-align: center; font: 800 30px/1.2 var(--txt); color: var(--acento); }
+.b-t { left: 96px; width: 1408px; height: 170px; display: grid; grid-template-columns: 370px 1fr; row-gap: 16px; align-items: center; }
+.b-t b { font: 400 50px/1.1 var(--tit); text-transform: uppercase; }
+.b-t i { width: var(--w); height: 72px; display: flex; align-items: center; padding: 0 24px; border-radius: 8px; color: #fff; font: 800 30px/1 var(--txt); transform-origin: left; animation: b-abre .9s var(--ease) both; animation-delay: calc(var(--d) * 1ms); }
+.b-t span { grid-column: 2; font: 600 30px/1.3 var(--txt); color: var(--tinta2); }
+@keyframes b-abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.b-tr { grid-template-columns: 520px 110px 1fr; height: 118px; font-weight: 700; font-size: 34px; }
+.b-tr b { color: var(--acento); font-family: var(--txt); font-weight: 800; }
+.b-polo { font: 600 30px/1.2 var(--txt); display: grid; grid-template-columns: 170px 1fr; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 12px 20px; }
+.b-polo b { font: 400 38px/1.1 var(--tit); }
+
+
+/* Parte C */
+.c-peca { transition: translate 1s var(--ease); overflow: visible; translate: 0 60px; }
+.slide[data-p="1"] .c-peca { translate: -234px -10px; }
+.slide[data-p="1"] .c-peca.p2 { translate: -234px 110px; }
+.slide[data-p="1"] .c-peca.p3 { translate: -234px 210px; }
+.c-leg { left: 800px; width: 704px; height: 110px; padding: 0 26px; border-left: 8px solid var(--acento); background: #fff; display: grid; grid-template-columns: 220px 1fr; align-items: center; font: 600 30px/1.25 var(--txt); }
+.c-leg b { font: 400 46px/1.1 var(--tit); text-transform: uppercase; }
+.c-mat { grid-template-columns: 420px 440px 1fr; column-gap: 24px; height: 140px; }
+.c-mat b { display: flex; align-items: center; gap: 22px; font-size: 38px; line-height: 1.3; }
+.c-mat span, .c-leg { text-wrap: balance; }
+.c-mat i { width: 84px; height: 84px; flex: none; border: 3px solid var(--ink); border-radius: 8px; }
+.c-mat i.tec { background: repeating-linear-gradient(0deg, #4F6F8F 0 6px, transparent 6px 12px), repeating-linear-gradient(90deg, #86A2BD 0 6px, #C9D8E6 6px 12px); }
+.c-amo { width: 400px; height: 510px; background: #fff; border: var(--borda); padding: 26px; display: flex; flex-direction: column; gap: 20px; rotate: -2deg; }
+.c-amo i { flex: 1; background: radial-gradient(circle at 30% 30%, #D9A066, #A96E37); border: 3px solid var(--ink); clip-path: polygon(0 3%, 4% 0, 8% 3%, 12% 0, 16% 3%, 20% 0, 24% 3%, 28% 0, 32% 3%, 36% 0, 40% 3%, 44% 0, 48% 3%, 52% 0, 56% 3%, 60% 0, 64% 3%, 68% 0, 72% 3%, 76% 0, 80% 3%, 84% 0, 88% 3%, 92% 0, 96% 3%, 100% 0, 100% 100%, 0 100%); }
+.c-amo b { font: 700 28px/1 var(--mono); text-align: center; }
+.c-for { left: 550px; width: 954px; height: 116px; grid-template-columns: 330px 1fr; }
+.c-et { width: 316px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; font: 800 34px/1.1 var(--txt); }
+.c-et small { font: 600 22px/1.1 var(--txt); color: var(--tinta2); }
+.c-fab { top: 240px; width: 328px; height: 490px; padding: 26px; }
+.c-fab svg { width: 270px; height: 180px; }
+.c-ino { width: 688px; height: 235px; justify-content: center; }
+
+
+/* Parte D */
+.d-conta { left: 96px; width: 1408px; height: 220px; display: flex; align-items: center; justify-content: space-between; }
+.d-conta div { flex: 0 1 auto; min-width: 190px; max-width: 460px; padding: 0 24px; text-align: center; text-wrap: balance; height: 210px; background: #fff; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 700 30px/1.12 var(--txt); }
+.d-conta b { white-space: nowrap; font: 400 var(--n, 110px)/1.1 var(--tit); }
+.d-conta i { font: 800 60px/1 var(--txt); }
+.d-conta .a { background: var(--azul2); } .d-conta .c { background: var(--couro2); } .d-conta .g { background: var(--verde2); } .d-conta .v { background: var(--acento2); }
+.d-conta .r { background: var(--acento2); } .d-conta .r b { color: var(--acento); } .d-conta .ok { background: var(--verde2); } .d-conta .ok b { color: var(--verde); }
+.d-bar { left: 96px; width: 1408px; height: 104px; display: flex; align-items: center; gap: 24px; }
+.d-bar span { width: 220px; font: 800 38px/1 var(--txt); }
+.d-bar i { width: var(--w); height: 90px; background: var(--azul); border-radius: 8px; animation: d-abre .9s var(--ease) both; animation-delay: calc(var(--d) * 1ms); }
+.d-bar.r i { background: var(--acento); }
+.d-bar b { font: 800 30px/1.15 var(--txt); white-space: nowrap; }
+@keyframes d-abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.d-lin { grid-template-columns: 1fr 320px; height: 108px; font-weight: 700; font-size: 36px; }
+.d-lin > b { font-size: 68px; line-height: 1; text-align: right; white-space: nowrap; }
+.d-pilha { width: 390px; }
+.d-pilha div { border: var(--borda); display: grid; align-items: center; padding-left: 44px; font: 400 60px/1 var(--tit); margin-top: -3px; }
+.d-meta { height: 0; border-top: 6px dashed var(--verde); }
+.d-mt { font: 800 34px/1.3 var(--txt); color: var(--verde); }
+.d-cus { left: 760px; width: 744px; height: 106px; grid-template-columns: 170px 1fr; padding: 0 26px; font-size: 28px; }
+.d-mat { left: 730px; width: 774px; height: 150px; grid-template-columns: 1fr 380px; font-weight: 700; font-size: 32px; }
+.d-mat b { text-align: right; font-size: 54px; } .d-mat b.r { color: var(--acento); }
+.d-etq { width: 430px; height: 480px; padding: 34px; background: #fff; border: var(--borda); border-radius: 24px 24px 6px 6px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.d-etq b { font: 700 32px/1 var(--mono); text-align: center; }
+.d-etq p { margin: 0; display: flex; justify-content: space-between; font: 700 32px/1 var(--txt); border-top: 2px solid var(--ink); padding-top: 24px; }
+.d-etq span { color: var(--acento); }
+.d-op { left: 96px; width: 700px; height: 138px; display: flex; align-items: center; gap: 24px; padding: 0 26px; text-align: left; cursor: pointer; font: 700 34px/1.2 var(--txt); transition: background .3s; }
+.d-op b { display: grid; place-items: center; width: 68px; height: 68px; flex: none; border-radius: 10px; background: var(--ink); color: #fff; font: 400 40px/1 var(--tit); }
+.d-op small { display: block; margin-top: 8px; font: 600 25px/1.2 var(--txt); color: var(--tinta2); }
+.d-op.lig { background: var(--azul2); } .d-op.lig b { background: var(--azul); }
+.d-med { left: 830px; width: 674px; height: 108px; display: grid; grid-template-columns: 1fr 200px; align-items: center; padding: 8px 26px; font: 700 30px/1.15 var(--txt); transition: background .4s; background: var(--acento2); }
+.d-med b { grid-row: 1 / 3; grid-column: 2; text-align: right; font: 400 60px/1 var(--tit); color: var(--acento); }
+.d-med small { font: 600 24px/1.1 var(--txt); color: var(--tinta2); }
+.d-med.ok { background: var(--verde2); } .d-med.ok b { color: var(--verde); }
+.d-res { left: 790px; width: 714px; height: 160px; display: grid; grid-template-columns: 290px 1fr; gap: 20px; align-items: center; padding: 0 32px; font: 700 30px/1.3 var(--txt); }
+.d-res b { font: 400 76px/1.1 var(--tit); white-space: nowrap; } .d-cus span, .d-res span { text-wrap: balance; }
+.d-res:last-child b { font-size: 46px; }
+.d-no { width: 400px; height: 120px; display: grid; place-items: center; font: 800 38px/1 var(--txt); }
+.d-no.r { background: var(--acento); color: #fff; border-radius: 10px; }
+
+
+/* Parte E */
+.e-tempo { top: 260px; height: 370px; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font: 700 34px/1.2 var(--txt); }
+.e-tempo b { font: 400 100px/1.1 var(--tit); }
+.e-vir { grid-template-columns: 90px 1fr; height: 104px; font-weight: 700; font-size: 36px; }
+.e-vir b { font-size: 62px; color: var(--acento); }
+.e-fala { width: 800px; height: 510px; padding: 0 44px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.e-fala p { margin: 0; font: 700 40px/1.25 var(--txt); }
+.e-fala u { text-decoration: none; background: var(--acento2); padding: 4px 14px; border-radius: 6px; }
+.e-pt { left: 930px; width: 574px; height: 150px; display: flex; align-items: center; gap: 28px; padding: 0 28px; font: 700 32px/1.25 var(--txt); }
+.e-pt b { font: 400 80px/1 var(--tit); color: var(--acento); }
+.e-tri { top: 250px; width: 448px; height: 250px; border: var(--borda); border-radius: 10px; display: grid; place-items: center; font: 400 64px/1.15 var(--tit); text-transform: uppercase; }
+
+/* ajustes do kit */
+.e-c p { font-size: var(--fp, 30px); }
+.e-c p b { color: var(--ink); font-weight: 800; }
+.e-l span { text-wrap: balance; }
+.d-bar i { min-width: 6px; }
+.x-g text, .sap text { font-family: var(--txt); font-weight: 700; fill: var(--ink); }
+
+/* cenas prontas, 2a leva */
+.x-bt { left: 96px; width: 480px; display: flex; align-items: center; gap: 22px; padding: 0 24px; text-align: left; cursor: pointer; font: 700 32px/1.15 var(--txt); color: var(--ink); transition: background .3s, translate .3s; }
+.x-bt b { font: 400 44px/1 var(--tit); color: var(--acento); width: 34px; flex: none; } .x-bt.lig { background: var(--ink); color: #fff; translate: 14px 0; } .x-bt.lig b { color: #fff; }
+.x-pn { left: 640px; top: 235px; width: 864px; height: 560px; padding: 44px 48px; justify-content: center; gap: 24px; --fp: 38px; opacity: 0; translate: 30px 0; transition: opacity .35s, translate .45s var(--ease); pointer-events: none; } .x-pn.lig { opacity: 1; translate: 0; }
+.x-pn h3 { font-size: 64px; } .x-pn:not(.lig) { visibility: hidden; }
+.x-ct { left: 96px; width: 760px; padding: 14px 30px; display: flex; flex-direction: column; justify-content: space-evenly; font: 700 30px/1.2 var(--txt); } .x-ct span { display: flex; justify-content: space-between; align-items: center; } .x-ct b { font: 400 50px/1 var(--tit); color: var(--azul); white-space: nowrap; }
+.x-ct input { width: 100%; height: 34px; accent-color: var(--acento); cursor: pointer; margin: 0; }
+.x-rs { left: 890px; width: 614px; padding: 10px 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px; font: 700 30px/1.2 var(--txt); transition: background .3s; } .x-rs b { font: 400 58px/1 var(--tit); white-space: nowrap; } .x-rs.ok { background: var(--verde2); } .x-rs.ruim { background: var(--acento2); } .x-rs.ruim b { color: var(--acento); }
+.x-br { left: 96px; width: 1408px; display: flex; align-items: center; gap: 24px; } .x-br span { width: 300px; flex: none; font: 700 32px/1.15 var(--txt); } .x-br i { height: 100%; border-radius: 8px; flex: none; animation: d-abre .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); } .x-br b { font: 800 30px/1.15 var(--txt); white-space: nowrap; }
+.x-sq { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 14px; padding: 12px; font: 600 27px/1.25 var(--txt); color: var(--tinta2); text-wrap: balance; } .x-sq b { font: 400 42px/1.1 var(--tit); text-transform: uppercase; color: var(--ink); }
+.x-dc { background: #fff; border: var(--borda); border-top: 18px solid var(--cd); padding: 24px 40px; display: flex; flex-direction: column; justify-content: space-evenly; } .x-dc h3 { margin: 0; font: 400 42px/1.15 var(--tit); text-transform: uppercase; } .x-dc p { margin: 0; font: 700 30px/1.3 var(--txt); border-bottom: 2px solid var(--giz); padding-bottom: 10px; } .x-dc small { display: block; font: 700 20px/1.3 var(--mono); color: var(--acento); }
+.x-bl { padding: 30px 38px; font-weight: 700; line-height: 1.3; font-family: var(--txt); text-wrap: balance; } .x-bl.e { border-radius: 30px 30px 30px 0; } .x-bl.d { border-radius: 30px 30px 0 30px; } .x-bl em { font-style: normal; color: var(--acento); }
+.x-ex { background: #fff; border: var(--borda); border-radius: 10px; } .x-ex i, .x-ex u { position: absolute; background: var(--ink); } .x-ex i { left: 0; right: 0; top: 50%; height: 3px; } .x-ex u { top: 0; bottom: 0; left: 50%; width: 3px; } .x-ex span { position: absolute; font: 700 26px/1.1 var(--txt); color: var(--tinta2); }
+.x-pt { width: 180px; display: flex; flex-direction: column; align-items: center; gap: 6px; font: 700 26px/1.1 var(--txt); text-align: center; } .x-pt i { width: 34px; height: 34px; border: 3px solid var(--ink); border-radius: 50%; }
+.x-gr { background-image: linear-gradient(90deg, #cfcdc6 2px, transparent 2px); border-right: 2px solid #cfcdc6; } .x-gl { left: 96px; display: flex; align-items: center; font: 700 30px/1.1 var(--txt); } .x-gb { display: grid; place-items: center; border: var(--borda); border-radius: 8px; font: 800 26px/1 var(--txt); color: #fff; white-space: nowrap; } .x-gt { text-align: center; font: 700 22px/1 var(--mono); }
+.ato-w { left: 480px; top: 200px; width: 1024px; display: flex; flex-direction: column; gap: 34px; } .ato-w > * { position: static !important; margin: 0; width: auto; } .ato-w .ato-s { padding-left: 6px; max-width: 1000px; text-wrap: balance; }
+.a-def b { font-size: 62px; }
+
+
+/* Aula 23 · croqui */
+.tz { stroke-dasharray: 100; animation: q-tz 1.1s var(--ease) both; animation-delay: calc(var(--d) * 1ms); } @keyframes q-tz { from { stroke-dashoffset: 100; opacity: 0; } to { stroke-dashoffset: 0; } }
+.tz[stroke-dasharray] { stroke-dasharray: 2 1.4; animation-name: q-op; } @keyframes q-op { from { opacity: 0; } }
+#saida .e-tri { font-size: 64px; }
+
+</style>
+</head>
+<body data-titulo="Projetos · Aula 23" data-tema="papel">
+<div id="stage">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cabedal" viewBox="0 0 640 320" overflow="visible">
+    <path d="M244 100 L286 62 L304 78 L276 126 Z" fill="var(--forro,#F1DFC8)" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M70 232 C56 190 58 138 76 104 C84 90 104 88 116 100 C142 126 194 128 226 112 L268 84 C306 126 366 148 430 160 C512 174 566 192 572 232 Z" fill="var(--cab,#C68A4E)" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M430 160 C512 174 566 192 572 232 H452 C436 208 428 184 430 160 Z" fill="var(--bico,#A96E37)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M70 232 C58 196 58 160 66 128 C104 142 130 184 132 232 Z" fill="var(--bico,#A96E37)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+    <g style="opacity:var(--rec,1)"><path d="M238 106 L268 84 C284 102 304 116 326 126 L338 232 H226 Z" fill="var(--sela,#7C4A22)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><path d="M248 114 L268 98 C282 112 298 124 316 132 L326 222 H238 Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/></g>
+    <path d="M442 172 C442 190 448 208 460 224 M78 140 C106 156 120 190 122 224" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <path d="M262 124 L306 92 M288 144 L334 112 M320 158 L364 130" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M262 124 L306 92 M288 144 L334 112 M320 158 L364 130" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0" opacity=".85"/>
+  </symbol>
+  <symbol id="sola" viewBox="0 0 640 320" overflow="visible">
+    <path d="M58 232 H584 C594 232 596 246 590 258 C582 276 566 282 540 282 H94 C66 282 50 262 58 232 Z" fill="#fff" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M56 258 H590 C582 276 566 282 540 282 H94 C74 282 60 272 56 258 Z" fill="#8B8F96" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="par" viewBox="0 0 640 320" overflow="visible"><use href="#cabedal" width="640" height="320"/><use href="#sola" width="640" height="320"/></symbol>
+</svg>
+
+<section class="slide" id="capa" data-nome="Capa" data-sem-hud>
+<h1 class="a-capa en">Croqui:<br><em>estrutura</em></h1>
+<p class="sub en" style="--d:300;top:610px;width:640px"><b>Base, altura e proporção</b><br>Projetos · Aula 23<br>Técnico em Design de Calçados</p>
+<svg class="sap en" style="--d:100;left:760px;top:260px;width:760px;height:400px;" viewBox="10 50 760 310"><path class="tz" style="--d:100" pathLength="100"  d="M20 330 H760" fill="none" stroke="#1D5C9E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path class="tz" style="--d:500" pathLength="100"  d="M62 84 H698 V330 H62 Z" fill="none" stroke="#1D5C9E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 10"/><path class="tz" style="--d:1100" pathLength="100"  d="M62 296 H690 C704 296 704 330 684 330 H80 C60 330 54 300 62 296 Z" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path class="tz" style="--d:1600" pathLength="100"  d="M70 296 C54 220 66 150 96 118 C130 140 190 150 236 128 L300 84 L336 112 C400 176 500 206 600 228 C660 242 692 270 690 296 Z" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+</section>
+<section class="slide" id="retomada" data-nome="Retomada">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">Da aula <em>passada</em></h2>
+<div class="nb e-q en" style="--d:100;top:225px">Leva uma parte e transforma?<span data-s="1">Referência</span></div>
+<div class="nb e-q en" style="--d:200;top:365px">Protege a forma nova?<span data-s="2">Desenho industrial</span></div>
+<div class="nb e-q en" style="--d:300;top:505px">Quais são as três decisões do painel?<span data-s="3">Forma, material e detalhe</span></div>
+</section>
+<section class="slide" id="antes" data-nome="O primeiro desenho">
+<div class="din"><b>T</b>tempo</div><h2 class="tt curto en">Cinco minutos, <em>sem ajuda</em></h2>
+<svg class="sap zoom" style="--d:200;left:120px;top:280px;width:660px;height:330px;" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/></svg>
+<div class="nb e-c a en" style="--d:500;left:860px;top:250px;width:644px;height:370px;--fp:40px"><h3>Desenhem de lado</h3><p>O calçado que está na mesa.</p><p>Assinem, ponham a hora e guardem.</p><p>Ele volta no fim da aula.</p></div>
+<p class="sub cen en" style="--d:1000;left:96px;top:700px;width:1408px;">Não é prova. <b>É a foto do ponto de partida.</b></p>
+</section>
+<section class="slide" id="paraque" data-nome="Para que serve">
+<h2 class="tt en">Croqui <em>é para conversar</em></h2>
+<div class="nb e-l   en" style="--d:200;left:96px;width:1408px;top:250px;height:150px;grid-template-columns:400px 1fr;column-gap:26px;font-size:38px;font-weight:700"><b>Croqui</b><span>Rápido, à mão. Mostra a ideia e se discute.</span></div>
+<div class="nb e-l  " data-s="1" style="left:96px;width:1408px;top:428px;height:150px;grid-template-columns:400px 1fr;column-gap:26px;font-size:38px;font-weight:700"><b>Desenho técnico</b><span>Medido, com regra. Manda fabricar. Aula 31.</span></div>
+<div class="nb e-l  " data-s="2" style="left:96px;width:1408px;top:606px;height:150px;grid-template-columns:400px 1fr;column-gap:26px;font-size:38px;font-weight:700"><b>Desenho digital</b><span>Limpo, com cor. Apresenta. Aula 32.</span></div>
+<p class="sub cen" data-s="2" style="left:96px;top:780px;width:1408px;"><b>Croqui:</b> desenho rápido que explica uma ideia.</p>
+</section>
+<section class="slide" id="ato1" data-nome="Parte 1">
+<div class="ato-n pop">1</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">Primeiro<br><em>a caixa</em></h2><p class="ato-s en" style="--d:400">Quem começa pelo cadarço termina com o bico fora da folha.</p></div>
+<div class="ato-f en" style="--d:600"><span>Linha de base</span><span>Altura</span><span>Eixo</span></div>
+</section>
+<section class="slide" id="base" data-nome="Linha de base">
+<h2 class="tt en">Tudo pisa <em>na mesma linha</em></h2>
+<svg class="sap en" style="--d:100;left:110px;top:230px;width:1380px;height:480px;" viewBox="10 160 800 230"><path class="tz" style="--d:200" pathLength="100"  d="M20 330 H760" fill="none" stroke="#1D5C9E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path data-s="1"  d="M130 330 V282" fill="none" stroke="#D3161D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path data-s="1"  d="M560 330 V318" fill="none" stroke="#D3161D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><text data-s="1"  x="130" y="262" text-anchor="middle" font-size="30" >Salto</text><text data-s="1"  x="560" y="300" text-anchor="middle" font-size="30" >Apoio da frente</text><path data-s="2"  d="M640 330 C690 326 716 312 730 296" fill="none" stroke="#D3161D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><text data-s="2"  x="800" y="262" text-anchor="end" font-size="30" >Bico sobe um pouco</text></svg>
+<p class="sub cen" data-s="2" style="left:96px;top:740px;width:1408px;"><b>Linha de base:</b> o chão do desenho. O bico quase nunca encosta nela.</p>
+</section>
+<section class="slide" id="caixa" data-nome="A caixa">
+<h2 class="tt en">Uma caixa <em>do tamanho do par</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:225px;width:940px;height:500px;" viewBox="10 60 850 360"><path class="tz" style="--d:100" pathLength="100"  d="M20 330 H760" fill="none" stroke="#1D5C9E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path class="tz" style="--d:400" pathLength="100"  d="M62 84 H698 V330 H62 Z" fill="none" stroke="#1D5C9E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 10"/><path data-s="1"  d="M62 366 H698" fill="none" stroke="#D3161D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><text data-s="1"  x="380" y="400" text-anchor="middle" font-size="30" >comprimento</text><path data-s="2"  d="M730 84 V330" fill="none" stroke="#D3161D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><text data-s="2"  x="745" y="214" text-anchor="start" font-size="30" >altura</text></svg>
+<div class="nb e-c en" style="--d:800;left:1060px;top:250px;width:444px;height:440px;--fp:34px"><h3>Antes do contorno</h3><p>Meçam com o lápis: quantas alturas cabem no comprimento?</p><p>Aqui, quase duas e meia.</p></div>
+</section>
+<section class="slide" id="lapis" data-nome="Medir com o lápis">
+<h2 class="tt en">O lápis <em>é a régua</em></h2>
+<div class="nb a-def en" style="--d:200;top:235px;height:124px"><b>1</b><span>Braço esticado, um olho fechado</span></div>
+<div class="nb a-def en" style="--d:400;top:380px;height:124px"><b>2</b><span>Ponta do lápis no alto, polegar na sola: uma altura</span></div>
+<div class="nb a-def en" style="--d:600;top:525px;height:124px"><b>3</b><span>Vire o lápis e conte quantas cabem no comprimento</span></div>
+<div class="nb a-def en" style="--d:800;top:670px;height:124px"><b>4</b><span>Repita a mesma conta no papel</span></div>
+</section>
+<section class="slide" id="eixo" data-nome="Eixo">
+<h2 class="tt en">O eixo mostra <em>se está torto</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:250px;width:1408px;height:400px;" viewBox="0 40 900 350"><path class="tz" style="--d:200" pathLength="100"  d="M200 330 V60" fill="none" stroke="#1D5C9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 10"/><path class="tz" style="--d:500" pathLength="100"  d="M130 330 H270 M150 330 C120 240 150 150 176 90 H224 C250 150 280 240 250 330" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><text x="200" y="376" text-anchor="middle" font-size="30" >De trás: reto</text><g data-s="1"><path data-s="1"  d="M520 330 V60" fill="none" stroke="#1D5C9E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><g transform="rotate(9 520 330)"><path data-s="1"  d="M450 330 H590 M470 330 C440 240 470 150 496 90 H544 C570 150 600 240 570 330" fill="none" stroke="#D3161D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></g></g><text data-s="1"  x="520" y="376" text-anchor="middle" font-size="30" >Tombado: e o pé também</text></svg>
+<p class="sub cen" data-s="1" style="left:96px;top:720px;width:1408px;"><b>Eixo:</b> linha imaginária do meio. Vale de trás, de frente e de cima.</p>
+</section>
+<section class="slide" id="quiz1" data-nome="Quiz 1">
+<div class="din"><b>V</b>votação</div><h2 class="tt curto en">O bico <em>saiu da folha</em></h2>
+<div class="nb e-op enx" style="--d:200;top:250px"><b>A</b>Desenhar o bico menor.</div>
+<div class="nb e-op certa enx" style="--d:350;top:395px"><b>B</b>Voltar à caixa: o comprimento não foi marcado.</div>
+<div class="nb e-op enx" style="--d:500;top:540px"><b>C</b>Pegar uma folha maior.</div>
+<p class="sub" data-s="1" style="top:705px"><b>B.</b> Bico encolhido muda a proporção. A caixa evita isso antes do contorno.</p>
+</section>
+<section class="slide" id="ato2" data-nome="Parte 2">
+<div class="ato-n pop">2</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">Depois<br><em>as partes</em></h2><p class="ato-s en" style="--d:400">Cada parte ocupa um pedaço da caixa. Compare antes de riscar.</p></div>
+<div class="ato-f en" style="--d:600"><span>Terços</span><span>Contorno</span><span>Partes</span></div>
+</section>
+<section class="slide" id="tercos" data-nome="Três terços">
+<h2 class="tt en">Divida em <em>três terços</em></h2>
+<svg class="sap en" style="--d:100;left:110px;top:225px;width:1380px;height:500px;" viewBox="-60 20 840 365"><path class="tz" style="--d:100" pathLength="100"  d="M20 330 H760" fill="none" stroke="#1D5C9E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path class="tz" style="--d:300" pathLength="100"  d="M62 296 H690 C704 296 704 330 684 330 H80 C60 330 54 300 62 296 Z" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path class="tz" style="--d:700" pathLength="100"  d="M70 296 C54 220 66 150 96 118 C130 140 190 150 236 128 L300 84 L336 112 C400 176 500 206 600 228 C660 242 692 270 690 296 Z" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path data-s="1"  d="M274 60 V330" fill="none" stroke="#D3161D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path data-s="1"  d="M486 60 V330" fill="none" stroke="#D3161D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><text data-s="1"  x="168" y="372" text-anchor="middle" font-size="30" >Calcanhar</text><text data-s="1"  x="380" y="372" text-anchor="middle" font-size="30" >Meio</text><text data-s="1"  x="592" y="372" text-anchor="middle" font-size="30" >Frente</text><text data-s="2"  x="80" y="100" text-anchor="end" font-size="30" style="fill:#1D5C9E" >colarinho</text><text data-s="2"  x="300" y="46" text-anchor="middle" font-size="30" style="fill:#1D5C9E" >ponto mais alto</text><text data-s="2"  x="505" y="150" text-anchor="start" font-size="30" style="fill:#1D5C9E" >desce até o bico</text></svg>
+<p class="sub cen" data-s="2" style="left:96px;top:750px;width:1408px;">Neste modelo, o ponto alto fica no terço do meio. <b>E no de vocês?</b></p>
+</section>
+<section class="slide" id="ordem" data-nome="A ordem">
+<h2 class="tt en">Do grande <em>para o pequeno</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:225px;width:960px;height:500px;" viewBox="10 50 780 330"><path class="tz" style="--d:100" pathLength="100"  d="M20 330 H760" fill="none" stroke="#1D5C9E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path class="tz" style="--d:200" pathLength="100"  d="M62 84 H698 V330" fill="none" stroke="#9AA0A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 10"/><path data-s="1"  d="M62 296 H690 C704 296 704 330 684 330 H80 C60 330 54 300 62 296 Z" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path data-s="2"  d="M70 296 C54 220 66 150 96 118 C130 140 190 150 236 128 L300 84 L336 112 C400 176 500 206 600 228 C660 242 692 270 690 296 Z" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path data-s="3"  d="M520 212 C500 240 498 270 506 296 M240 128 C224 190 226 250 240 296 M430 188 C404 220 392 260 396 296" fill="none" stroke="#D3161D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path data-s="4"  d="M306 92 L262 130 M330 112 L286 148 M352 136 L310 168" fill="none" stroke="#1D5C9E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+<div class="nb e-l" data-s="1"  style="left:1080px;width:424px;top:240px;height:100px;font-size:34px;font-weight:700;grid-template-columns:54px 1fr"><b>1</b>Sola</div><div class="nb e-l" data-s="2"  style="left:1080px;width:424px;top:358px;height:100px;font-size:34px;font-weight:700;grid-template-columns:54px 1fr"><b>2</b>Contorno</div><div class="nb e-l" data-s="3"  style="left:1080px;width:424px;top:476px;height:100px;font-size:34px;font-weight:700;grid-template-columns:54px 1fr"><b>3</b>Recortes</div><div class="nb e-l" data-s="4"  style="left:1080px;width:424px;top:594px;height:100px;font-size:34px;font-weight:700;grid-template-columns:54px 1fr"><b>4</b>Cadarço</div>
+<p class="sub cen" data-s="4" style="left:96px;top:760px;width:1408px;">Se o contorno está errado, <b>nenhum detalhe salva.</b></p>
+</section>
+<section class="slide" id="compara" data-nome="Proporção">
+<h2 class="tt en">Proporção é <em>uma parte contra a outra</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:250px;width:1408px;height:360px;" viewBox="0 0 1408 360"><svg x="20" y="10" width="420" height="210" viewBox="0 0 640 320" preserveAspectRatio="none"><use href="#par" width="640" height="320"/></svg><text x="230" y="330" text-anchor="middle" font-size="30" >Natural</text><g data-s="1"><svg x="490" y="60" width="420" height="150" viewBox="0 0 640 320" preserveAspectRatio="none"><use href="#par" width="640" height="320"/></svg><text data-s="1"  x="700" y="330" text-anchor="middle" font-size="30" >Baixo: mais esportivo</text></g><g data-s="2"><svg x="1010" y="0" width="330" height="250" viewBox="0 0 640 320" preserveAspectRatio="none"><use href="#par" width="640" height="320"/></svg><text data-s="2"  x="1175" y="330" text-anchor="middle" font-size="30" >Alto: mais pesado</text></g></svg>
+<p class="sub cen" data-s="2" style="left:96px;top:690px;width:1408px;"><b>Proporção:</b> relação de tamanho entre as partes. Mudou, o calçado vira outro.</p>
+</section>
+<section class="slide" id="quiz2" data-nome="Quiz 2">
+<div class="din"><b>V</b>votação</div><h2 class="tt curto en">O desenho parece <em>de criança</em></h2>
+<div class="nb e-op enx" style="--d:200;top:250px"><b>A</b>Falta sombra e cor.</div>
+<div class="nb e-op certa enx" style="--d:350;top:395px"><b>B</b>Sola grossa demais para o comprimento.</div>
+<div class="nb e-op enx" style="--d:500;top:540px"><b>C</b>Falta desenhar os pontos da costura.</div>
+<p class="sub" data-s="1" style="top:705px"><b>B.</b> Sola alta em um par curto lembra calçado infantil. É proporção, não acabamento.</p>
+</section>
+<section class="slide" id="ato3" data-nome="Parte 3">
+<div class="ato-n pop">3</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">Mesa de<br><em>croqui</em></h2><p class="ato-s en" style="--d:400">O mesmo calçado, três vezes, cada vez mais rápido.</p></div>
+<div class="ato-f en" style="--d:600"><span>10 minutos</span><span>5 minutos</span><span>2 minutos</span></div>
+</section>
+<section class="slide" id="regras" data-nome="As regras">
+<h2 class="tt en">Três desenhos, <em>três perguntas</em></h2>
+<div class="nb e-c a en" style="--d:200;left:96px;top:240px;width:448px;height:360px;--fp:36px;"><small>10 MINUTOS</small><h3>Está na proporção?</h3><p>Caixa, terços, sola, contorno e recortes.</p></div>
+<div class="nb e-c c en" style="--d:400;left:576px;top:240px;width:448px;height:360px;--fp:36px;"><small>5 MINUTOS</small><h3>O que é indispensável?</h3><p>Sola, contorno e dois recortes.</p></div>
+<div class="nb e-c v en" style="--d:600;left:1056px;top:240px;width:448px;height:360px;--fp:36px;"><small>2 MINUTOS</small><h3>Qual é a alma dele?</h3><p>Poucas linhas. Quem vê reconhece?</p></div>
+<p class="sub cen en" style="--d:1100;left:96px;top:680px;width:1408px;">Olhem mais para o calçado <b>do que para o papel.</b></p>
+</section>
+<section class="slide" id="relogio" data-nome="Tempo">
+<div class="din"><b>T</b>tempo</div><h2 class="tt curto en">Dezessete minutos <em>de traço</em></h2>
+<div class="e-tempo a enx" style="--d:200;left:96px;width:549px"><b>10 min</b>estrutura</div>
+<div class="e-tempo c enx" style="--d:500;left:663px;width:446px"><b>5 min</b>essencial</div>
+<div class="e-tempo v enx" style="--d:800;left:1127px;width:377px"><b>2 min</b>gesto</div>
+<p class="sub en" style="--d:1100;left:96px;top:690px;width:1408px;">Sem borracha: linha errada fica, <b>e a certa vai por cima, mais forte.</b></p>
+</section>
+<section class="slide" id="ajuda" data-nome="Conferir">
+<h2 class="tt en">O colega <em>confere com o lápis</em></h2>
+<div class="nb e-l   en" style="--d:200;left:96px;width:1408px;top:240px;height:122px;grid-template-columns:430px 1fr;column-gap:26px;font-size:36px;font-weight:700"><b>Altura × comprimento</b><span>A conta do papel bate com a do calçado?</span></div>
+<div class="nb e-l  " data-s="1" style="left:96px;width:1408px;top:382px;height:122px;grid-template-columns:430px 1fr;column-gap:26px;font-size:36px;font-weight:700"><b>Ponto mais alto</b><span>Está no mesmo terço?</span></div>
+<div class="nb e-l  " data-s="2" style="left:96px;width:1408px;top:524px;height:122px;grid-template-columns:430px 1fr;column-gap:26px;font-size:36px;font-weight:700"><b>Sola</b><span>A espessura cabe quantas vezes na altura?</span></div>
+<div class="nb e-l  " data-s="3" style="left:96px;width:1408px;top:666px;height:122px;grid-template-columns:430px 1fr;column-gap:26px;font-size:36px;font-weight:700"><b>Bico</b><span>Encosta na base ou sobe?</span></div>
+</section>
+<section class="slide" id="ideia" data-nome="Agora, a ideia">
+<div class="din"><b>T</b>tempo</div><h2 class="tt curto en">Agora, <em>a ideia de vocês</em></h2>
+<div class="nb a-def en" style="--d:200;top:235px;height:124px"><b>1</b><span>Escolham três das doze ideias</span></div>
+<div class="nb a-def en" style="--d:400;top:380px;height:124px"><b>2</b><span>Mesma caixa e mesma base para as três</span></div>
+<div class="nb a-def en" style="--d:600;top:525px;height:124px"><b>3</b><span>Quinze minutos: só vista lateral</span></div>
+<div class="nb a-def en" style="--d:800;top:670px;height:124px"><b>4</b><span>Escrevam três palavras com setas em cada uma</span></div>
+</section>
+<section class="slide" id="virada" data-nome="Girou o calçado">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">O professor <em>virou o calçado</em></h2>
+<div class="nb e-c c en" style="--d:200;left:96px;top:240px;width:688px;height:370px;--fp:40px"><h3>Três minutos</h3><p>Desenhem do novo lado, só a estrutura.</p><p>Base, eixo, caixa e contorno.</p></div><div class="nb e-c en" style="--d:600;left:816px;top:240px;width:688px;height:370px;--fp:40px"><h3>O sorteado mostra</h3><p>Onde mediu primeiro?</p><p>Qual proporção mais surpreendeu?</p></div>
+<p class="sub cen en" style="--d:1000;left:96px;top:680px;width:1408px;">Quem mede <b>desenha de qualquer lado.</b></p>
+</section>
+<section class="slide" id="volta" data-nome="O antes e o depois">
+<div class="din"><b>G</b>placar</div><h2 class="tt curto en">Coloquem <em>lado a lado</em></h2>
+<div class="nb e-c v en" style="--d:200;left:96px;top:240px;width:688px;height:310px;--fp:40px;"><small>5 MIN, SEM MÉTODO</small><h3>O primeiro</h3><p>O que saiu do lugar?</p></div>
+<div class="nb e-c g en" style="--d:400;left:816px;top:240px;width:688px;height:310px;--fp:40px;"><small>10 MIN, COM MÉTODO</small><h3>O de agora</h3><p>O que melhorou e por quê?</p></div>
+<p class="sub cen en" style="--d:1000;left:96px;top:640px;width:1408px;">Ponto para quem apontar <b>a própria mudança, não o desenho mais bonito.</b></p>
+</section>
+<section class="slide" id="muda" data-nome="O que muda">
+<h2 class="tt en">O que isto <em>muda na linha</em></h2>
+<div class="nb e-c a en" style="--d:200;left:96px;top:235px;width:688px;height:265px;--fp:36px;"><small>MERCADO</small><p>A proporção já diz para quem é o par.</p></div>
+<div class="nb e-c c en" style="--d:400;left:816px;top:235px;width:688px;height:265px;--fp:36px;"><small>PRODUTO</small><p>O contorno manda; o detalhe obedece.</p></div>
+<div class="nb e-c  en" style="--d:600;left:96px;top:524px;width:688px;height:265px;--fp:36px;"><small>FÁBRICA</small><p>Quem lê o croqui entende a construção.</p></div>
+<div class="nb e-c g en" style="--d:800;left:816px;top:524px;width:688px;height:265px;--fp:36px;"><small>CUSTO</small><p>Papel é o teste mais barato que existe.</p></div>
+</section>
+<section class="slide" id="checagem" data-nome="Checagem">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">Com o lápis <em>na mesa</em></h2>
+<div class="nb e-q en" style="--d:100;top:225px">O chão do desenho?<span data-s="1">Linha de base</span></div>
+<div class="nb e-q en" style="--d:200;top:347px">A linha do meio?<span data-s="2">Eixo</span></div>
+<div class="nb e-q en" style="--d:300;top:469px">Relação entre as partes?<span data-s="3">Proporção</span></div>
+<div class="nb e-q en" style="--d:400;top:591px">O que vem antes do contorno?<span data-s="4">A caixa</span></div>
+<div class="nb e-q en" style="--d:500;top:713px">Do grande para o…?<span data-s="5">Pequeno</span></div>
+</section>
+<section class="slide" id="saida" data-nome="O que fica">
+<h2 class="tt en">Medir com o olho, <em>riscar depois</em></h2>
+<div class="e-tri a en" style="--d:200;left:96px">Base</div>
+<div class="e-tri c en" style="--d:450;left:576px">Caixa</div>
+<div class="e-tri g en" style="--d:700;left:1056px">Partes</div>
+<div class="nb e-c en" style="--d:1000;left:96px;top:550px;width:1408px;height:210px"><small>PRÓXIMA AULA</small><p style="font-size:38px;color:var(--ink)">Croqui 2: luz, volume e detalhe. Tragam uma lanterna ou o celular.</p></div>
+</section>
+<section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+<h2 class="a-capa en" style="top:170px;width:700px">Até a<br><em>próxima</em></h2>
+<svg class="sap zoom" style="--d:200;left:770px;top:250px;width:740px;height:370px;" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/></svg>
+<p class="sub en" style="--d:500;top:640px;width:700px">Os desenhos ficam no diário, com data e tempo.</p>
+<p class="sub en" style="--d:700;top:780px;font-size:24px">Motor de apresentação criado por Igor Cacerez.</p>
+</section>
+
+<img class="marca" src="senai.png" alt="SENAI">
+</div>
+<script src="deck.js?v=2"></script>
+<script>
+;(()=>{
+// passo atual no slide, para o CSS reagir
+addEventListener('deck:passo', e => { e.detail.slide.dataset.p = e.detail.passo; });
+// lugar reservado: contorno tracejado dos cartoes que ainda vao entrar, para o slide nao abrir vazio
+document.querySelectorAll('.slide > .nb[data-s]').forEach(e => { const g = e.cloneNode(false); g.removeAttribute('data-s'); g.classList.remove('on'); g.classList.add('a-gh'); g.setAttribute('aria-hidden', 'true'); e.before(g); });
+// explora: botao troca o painel
+document.querySelectorAll('.x-bt').forEach(b => b.addEventListener('click', () => { const s = b.closest('.slide'); s.querySelectorAll('.x-bt,.x-pn').forEach(e => e.classList.toggle('lig', (e.dataset.x ?? e.dataset.y) === b.dataset.x)); b.blur(); }));
+// calcula: controles e resultados
+document.querySelectorAll('.slide').forEach(s => { const ks = [...s.querySelectorAll('.x-ct input')]; if (!ks.length) return; const rs = [...s.querySelectorAll('.x-rs')].map(e => [e, new Function('v', 'return ' + e.dataset.e), e.dataset.ok && new Function('v', 'r', 'return ' + e.dataset.ok)]);
+  const n = (x, d) => x.toLocaleString('pt-BR', { maximumFractionDigits: d }), f = { rs: x => 'R$ ' + x.toLocaleString('pt-BR', Math.abs(x) < 1000 && x % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 }), n: x => n(x, 1), '%': x => n(x, 1) + '%', txt: x => x };
+  const calc = () => { const v = {}; ks.forEach(i => { v[i.dataset.k] = +i.value; i.parentElement.querySelector('b').textContent = i.dataset.a + n(+i.value, 2) + i.dataset.b; }); rs.forEach(([e, g, ok]) => { const r = g(v); e.querySelector('b').textContent = f[e.dataset.t](r); if (ok) { const b = !!ok(v, r); e.classList.toggle('ok', b); e.classList.toggle('ruim', !b); } }); };
+  ks.forEach(i => { i.addEventListener('input', calc); i.addEventListener('change', () => i.blur()); ['pointerdown', 'pointerup'].forEach(t => i.addEventListener(t, e => e.stopPropagation())); }); calc(); });
+})();
+;(()=>{
+
+})();
+</script>
+</body>
+</html>
