@@ -32,7 +32,7 @@
 .fic { right: 96px; bottom: 58px; font: 600 20px/1 var(--txt); color: #5A5E66; }
 
 .ato-n { left: 96px; top: 170px; font: 400 420px/.95 var(--tit); color: var(--acento); }
-.ato-t { left: 480px; top: 200px; width: 1024px; font: 400 150px/1.12 var(--tit); text-transform: uppercase; }
+.ato-t { left: 480px; top: 200px; width: 1024px; font: 400 150px/1.2 var(--tit); text-transform: uppercase; }
 .ato-s { left: 486px; top: 570px; width: 1000px; font: 600 34px/1.35 var(--txt); color: var(--tinta2); }
 .ato-f { left: 96px; top: 730px; width: 1408px; display: flex; gap: 14px; flex-wrap: wrap; }
 .ato-f span { padding: 14px 22px; background: #fff; border: 2px solid var(--ink); border-radius: 8px; font: 700 26px/1 var(--txt); }
@@ -124,9 +124,11 @@
 
 /* Parte D */
 .d-conta { left: 96px; width: 1408px; height: 220px; display: flex; align-items: center; justify-content: space-between; }
-.d-conta div { width: 260px; height: 210px; background: #fff; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 700 32px/1 var(--txt); }
-.d-conta b { font: 400 110px/1.1 var(--tit); }
+.d-conta:not(:has(> :nth-child(6))) { justify-content: center; gap: 56px; }
+.d-conta div { flex: 0 1 auto; min-width: 190px; max-width: 460px; padding: 0 24px; text-align: center; text-wrap: balance; height: 210px; background: #fff; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 700 30px/1.12 var(--txt); }
+.d-conta b { white-space: nowrap; font: 400 var(--n, 110px)/1.1 var(--tit); }
 .d-conta i { font: 800 60px/1 var(--txt); }
+.d-conta .a { background: var(--azul2); } .d-conta .c { background: var(--couro2); } .d-conta .g { background: var(--verde2); } .d-conta .v { background: var(--acento2); }
 .d-conta .r { background: var(--acento2); } .d-conta .r b { color: var(--acento); } .d-conta .ok { background: var(--verde2); } .d-conta .ok b { color: var(--verde); }
 .d-bar { left: 96px; width: 1408px; height: 104px; display: flex; align-items: center; gap: 24px; }
 .d-bar span { width: 220px; font: 800 38px/1 var(--txt); }
@@ -379,7 +381,7 @@
 </section>
 <section class="slide" id="virada" data-nome="Promoção">
 <div class="din"><b>R</b>roleta</div><h2 class="tt curto en">O mais próximo <em>baixou 20%</em></h2>
-<div class="d-conta en" style="--d:200;top:250px"><div class=""><b>199</b>era</div><i>−</i><div class="r"><b>20%</b>promoção</div><i>=</i><div class="r"><b>159</b>agora</div></div>
+<div class="d-conta en" style="--d:200;--n:110px;top:250px"><div class=""><b>199</b>era</div><i>−</i><div class="r"><b>20%</b>promoção</div><i>=</i><div class="r"><b>159</b>agora</div></div>
 <div class="nb a-def en" style="--d:200;top:520px;height:116px"><b>1</b><span>O ponto dele mudou. Quem está perto de vocês agora?</span></div>
 <div class="nb a-def en" style="--d:400;top:654px;height:116px"><b>2</b><span>Baixar também? Se não, qual é a razão para pagar mais?</span></div>
 </section>
@@ -432,8 +434,8 @@ document.querySelectorAll('.slide > .nb[data-s]').forEach(e => { const g = e.clo
 document.querySelectorAll('.x-bt').forEach(b => b.addEventListener('click', () => { const s = b.closest('.slide'); s.querySelectorAll('.x-bt,.x-pn').forEach(e => e.classList.toggle('lig', (e.dataset.x ?? e.dataset.y) === b.dataset.x)); b.blur(); }));
 // calcula: controles e resultados
 document.querySelectorAll('.slide').forEach(s => { const ks = [...s.querySelectorAll('.x-ct input')]; if (!ks.length) return; const rs = [...s.querySelectorAll('.x-rs')].map(e => [e, new Function('v', 'return ' + e.dataset.e), e.dataset.ok && new Function('v', 'r', 'return ' + e.dataset.ok)]);
-  const n = (x, d) => x.toLocaleString('pt-BR', { maximumFractionDigits: d }), f = { rs: x => 'R$ ' + x.toLocaleString('pt-BR', Math.abs(x) < 1000 && x % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 }), n: x => n(x, 1), '%': x => n(x, 1) + '%', txt: x => x };
-  const calc = () => { const v = {}; ks.forEach(i => { v[i.dataset.k] = +i.value; i.parentElement.querySelector('b').textContent = i.dataset.a + n(+i.value, 2) + i.dataset.b; }); rs.forEach(([e, g, ok]) => { const r = g(v); e.querySelector('b').textContent = f[e.dataset.t](r); if (ok) { const b = !!ok(v, r); e.classList.toggle('ok', b); e.classList.toggle('ruim', !b); } }); };
+  const n = (x, d) => x.toLocaleString('pt-BR', { maximumFractionDigits: d }), f = { rs: x => (x < 0 ? '−R$ ' : 'R$ ') + Math.abs(x).toLocaleString('pt-BR', Math.abs(x) < 1000 && x % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 }), n: x => n(x, Math.abs(x) < 10 ? 2 : 1), '%': x => n(x, 1) + '%', txt: x => x };
+  const calc = () => { const v = {}; ks.forEach(i => { v[i.dataset.k] = +i.value; i.parentElement.querySelector('b').textContent = i.dataset.a + (/R\$/.test(i.dataset.a) && +i.value % 1 ? (+i.value).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : n(+i.value, 2)) + i.dataset.b; }); rs.forEach(([e, g, ok]) => { const r = g(v); e.querySelector('b').textContent = f[e.dataset.t](r); if (ok) { const b = !!ok(v, r); e.classList.toggle('ok', b); e.classList.toggle('ruim', !b); } }); };
   ks.forEach(i => { i.addEventListener('input', calc); i.addEventListener('change', () => i.blur()); ['pointerdown', 'pointerup'].forEach(t => i.addEventListener(t, e => e.stopPropagation())); }); calc(); });
 })();
 ;(()=>{
