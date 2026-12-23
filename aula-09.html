@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 09 · O pé em números</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="deck.css?v=2">
+<style>
+:root {
+  --papel: #F5F4F0; --acento: #D3161D; --acento2: #FBE3E1; --azul: #1D5C9E; --azul2: #DDE9F4;
+  --couro: #C68A4E; --couro2: #F1DFC8; --verde: #1B8A4F; --verde2: #D3EDDD; --ink: #1A1A1A; --giz: #E9E7E0;
+  --borda: 3px solid var(--ink); --grade: rgba(29, 92, 158, .07);
+}
+.slide > h1, .slide > h2, .slide > h3, .slide > p { margin: 0; }
+.slide p { text-wrap: balance; }
+.marca { position: absolute; right: 96px; top: 26px; width: 122px; z-index: 25; pointer-events: none; }
+.stage.geral .marca { display: none; }
+.hud .d { right: 240px; } .hud .e i, .hud .mk.b { display: none; }
+
+.tt { left: 96px; top: 92px; width: 1408px; font: 400 76px/1.18 var(--tit); text-transform: uppercase; color: var(--ink); }
+.tt.curto { width: 1150px; }
+.tt em, .pg em, .ato-t em { font-style: normal; color: var(--acento); }
+.sub { left: 96px; width: 1408px; font: 600 32px/1.35 var(--txt); color: var(--tinta2); }
+.sub b { color: var(--ink); font-weight: 800; }
+.cen { text-align: center; }
+.nb { background: #fff; border: var(--borda); border-radius: 10px; }
+.pg { left: 96px; top: 250px; width: 1408px; font: 400 116px/1.16 var(--tit); text-transform: uppercase; text-align: center; }
+.din { right: 96px; top: 104px; display: flex; gap: 10px; align-items: center; padding: 10px 16px; background: var(--ink); color: #fff; border-radius: 999px; font: 700 18px/1 var(--mono); letter-spacing: .1em; }
+.din b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #fff; color: var(--ink); }
+.fic { right: 96px; bottom: 58px; font: 600 20px/1 var(--txt); color: #5A5E66; }
+
+.ato-n { left: 96px; top: 170px; font: 400 420px/.95 var(--tit); color: var(--acento); }
+.ato-t { left: 480px; top: 200px; width: 1024px; font: 400 150px/1.12 var(--tit); text-transform: uppercase; }
+.ato-s { left: 486px; top: 570px; width: 1000px; font: 600 34px/1.35 var(--txt); color: var(--tinta2); }
+.ato-f { left: 96px; top: 730px; width: 1408px; display: flex; gap: 14px; flex-wrap: wrap; }
+.ato-f span { padding: 14px 22px; background: #fff; border: 2px solid var(--ink); border-radius: 8px; font: 700 26px/1 var(--txt); }
+
+/* cartao com titulo e texto */
+.e-c { padding: 30px 32px; display: flex; flex-direction: column; gap: 16px; }
+.e-c h3 { margin: 0; font: 400 46px/1.15 var(--tit); text-transform: uppercase; }
+.e-c p { margin: 0; font: 600 30px/1.35 var(--txt); color: var(--tinta2); }
+.e-c small { font: 700 22px/1 var(--mono); color: var(--acento); }
+.v { background: var(--acento2); } .a { background: var(--azul2); } .c { background: var(--couro2); } .g { background: var(--verde2); }
+
+/* linha de tabela */
+.e-l { left: 96px; width: 1408px; display: grid; align-items: center; padding: 0 34px; font: 600 30px/1.3 var(--txt); }
+.e-l b { font: 400 44px/1.15 var(--tit); text-transform: uppercase; }
+
+/* quiz */
+.e-op { left: 96px; width: 1408px; height: 122px; display: flex; align-items: center; gap: 28px; padding: 0 30px; font: 700 34px/1.25 var(--txt); transition: background .4s, opacity .4s; }
+.e-op b { display: grid; place-items: center; width: 70px; height: 70px; flex: none; border-radius: 10px; background: var(--ink); color: #fff; font: 400 42px/1 var(--tit); }
+.slide[data-p="1"] .e-op.certa { background: var(--verde2); } .slide[data-p="1"] .e-op.certa b { background: var(--verde); }
+.slide[data-p="1"] .e-op:not(.certa) { opacity: .4; }
+
+/* pergunta e resposta */
+.e-q { left: 96px; width: 1408px; height: 106px; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 0 30px; font: 700 34px/1.2 var(--txt); }
+.e-q span { flex: none; padding: 14px 22px; background: var(--verde2); border: 2px solid var(--ink); border-radius: 8px; font: 800 30px/1.1 var(--txt); }
+
+/* numero grande */
+.e-n { font: 400 120px/1.1 var(--tit); color: var(--ink); white-space: nowrap; }
+.e-n.r { color: var(--acento); } .e-n.ok { color: var(--verde); }
+.sap { display: block; overflow: visible; }
+
+
+/* Parte A */
+.a-capa { left: 96px; top: 170px; width: 760px; font: 400 142px/1.24 var(--tit); text-transform: uppercase; }
+.a-capa em, .a-def em { font-style: normal; color: var(--acento); }
+.a-dec { width: 260px; height: 60px; display: grid; place-items: center; background: var(--azul2); border: 2px solid var(--azul); border-radius: 8px; font: 700 32px/1 var(--txt); }
+.a-def { left: 96px; width: 1408px; height: 124px; display: flex; align-items: center; gap: 34px; padding: 0 36px; font: 700 42px/1.2 var(--txt); }
+.a-def b { font: 400 72px/1 var(--tit); width: 44px; }
+.a-pares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; height: 200px; }
+.a-pares svg { width: 190px; height: 95px; overflow: visible; }
+.a-lin { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 6px 0; }
+.a-lin svg { width: 176px; height: 84px; overflow: visible; }
+.a-col { display: flex; flex-direction: column; gap: 14px; margin: 24px 0; }
+.a-col i { font: 700 30px/1 var(--txt); background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 19px 24px; }
+.a-fat { top: 230px; width: 448px; height: 590px; padding: 26px; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; gap: 14px; }
+.a-fat h3 { margin: 0 0 8px; font: 400 48px/1.15 var(--tit); text-transform: uppercase; }
+.a-fat i { font: 700 30px/1.15 var(--txt); background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 17px 20px; }
+.a-ped { padding: 16px 40px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.a-ped p { margin: 0; display: grid; grid-template-columns: 220px 1fr; align-items: center; font: 700 34px/1.25 var(--txt); padding: 12px 0; border-bottom: 2px solid var(--giz); }
+.a-ped p:last-child { border: 0; }
+.a-ped small { font: 700 22px/1.2 var(--mono); color: var(--acento); }
+.a-gh { background: none !important; border: 3px dashed rgba(26, 26, 26, .16) !important; }
+
+
+/* Parte B */
+.b-vaga { width: 210px; height: 210px; border-radius: 50%; border: 5px dashed var(--acento); display: grid; place-items: center; text-align: center; font: 800 30px/1.2 var(--txt); color: var(--acento); }
+.b-t { left: 96px; width: 1408px; height: 170px; display: grid; grid-template-columns: 370px 1fr; row-gap: 16px; align-items: center; }
+.b-t b { font: 400 50px/1.1 var(--tit); text-transform: uppercase; }
+.b-t i { width: var(--w); height: 72px; display: flex; align-items: center; padding: 0 24px; border-radius: 8px; color: #fff; font: 800 30px/1 var(--txt); transform-origin: left; animation: b-abre .9s var(--ease) both; animation-delay: calc(var(--d) * 1ms); }
+.b-t span { grid-column: 2; font: 600 30px/1.3 var(--txt); color: var(--tinta2); }
+@keyframes b-abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.b-tr { grid-template-columns: 520px 110px 1fr; height: 118px; font-weight: 700; font-size: 34px; }
+.b-tr b { color: var(--acento); font-family: var(--txt); font-weight: 800; }
+.b-polo { font: 600 30px/1.2 var(--txt); display: grid; grid-template-columns: 170px 1fr; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 12px 20px; }
+.b-polo b { font: 400 38px/1.1 var(--tit); }
+
+
+/* Parte C */
+.c-peca { transition: translate 1s var(--ease); overflow: visible; translate: 0 60px; }
+.slide[data-p="1"] .c-peca { translate: -234px -10px; }
+.slide[data-p="1"] .c-peca.p2 { translate: -234px 110px; }
+.slide[data-p="1"] .c-peca.p3 { translate: -234px 210px; }
+.c-leg { left: 800px; width: 704px; height: 110px; padding: 0 26px; border-left: 8px solid var(--acento); background: #fff; display: grid; grid-template-columns: 220px 1fr; align-items: center; font: 600 30px/1.25 var(--txt); }
+.c-leg b { font: 400 46px/1.1 var(--tit); text-transform: uppercase; }
+.c-mat { grid-template-columns: 420px 440px 1fr; column-gap: 24px; height: 140px; }
+.c-mat b { display: flex; align-items: center; gap: 22px; font-size: 38px; line-height: 1.3; }
+.c-mat span, .c-leg { text-wrap: balance; }
+.c-mat i { width: 84px; height: 84px; flex: none; border: 3px solid var(--ink); border-radius: 8px; }
+.c-mat i.tec { background: repeating-linear-gradient(0deg, #4F6F8F 0 6px, transparent 6px 12px), repeating-linear-gradient(90deg, #86A2BD 0 6px, #C9D8E6 6px 12px); }
+.c-amo { width: 400px; height: 510px; background: #fff; border: var(--borda); padding: 26px; display: flex; flex-direction: column; gap: 20px; rotate: -2deg; }
+.c-amo i { flex: 1; background: radial-gradient(circle at 30% 30%, #D9A066, #A96E37); border: 3px solid var(--ink); clip-path: polygon(0 3%, 4% 0, 8% 3%, 12% 0, 16% 3%, 20% 0, 24% 3%, 28% 0, 32% 3%, 36% 0, 40% 3%, 44% 0, 48% 3%, 52% 0, 56% 3%, 60% 0, 64% 3%, 68% 0, 72% 3%, 76% 0, 80% 3%, 84% 0, 88% 3%, 92% 0, 96% 3%, 100% 0, 100% 100%, 0 100%); }
+.c-amo b { font: 700 28px/1 var(--mono); text-align: center; }
+.c-for { left: 550px; width: 954px; height: 116px; grid-template-columns: 330px 1fr; }
+.c-et { width: 316px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; font: 800 34px/1.1 var(--txt); }
+.c-et small { font: 600 22px/1.1 var(--txt); color: var(--tinta2); }
+.c-fab { top: 240px; width: 328px; height: 490px; padding: 26px; }
+.c-fab svg { width: 270px; height: 180px; }
+.c-ino { width: 688px; height: 235px; justify-content: center; }
+
+
+/* Parte D */
+.d-conta { left: 96px; width: 1408px; height: 220px; display: flex; align-items: center; justify-content: space-between; }
+.d-conta div { width: 260px; height: 210px; background: #fff; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 700 32px/1 var(--txt); }
+.d-conta b { font: 400 110px/1.1 var(--tit); }
+.d-conta i { font: 800 60px/1 var(--txt); }
+.d-conta .r { background: var(--acento2); } .d-conta .r b { color: var(--acento); } .d-conta .ok { background: var(--verde2); } .d-conta .ok b { color: var(--verde); }
+.d-bar { left: 96px; width: 1408px; height: 104px; display: flex; align-items: center; gap: 24px; }
+.d-bar span { width: 220px; font: 800 38px/1 var(--txt); }
+.d-bar i { width: var(--w); height: 90px; background: var(--azul); border-radius: 8px; animation: d-abre .9s var(--ease) both; animation-delay: calc(var(--d) * 1ms); }
+.d-bar.r i { background: var(--acento); }
+.d-bar b { font: 800 30px/1.15 var(--txt); white-space: nowrap; }
+@keyframes d-abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.d-lin { grid-template-columns: 1fr 320px; height: 108px; font-weight: 700; font-size: 36px; }
+.d-lin > b { font-size: 68px; line-height: 1; text-align: right; white-space: nowrap; }
+.d-pilha { width: 390px; }
+.d-pilha div { border: var(--borda); display: grid; align-items: center; padding-left: 44px; font: 400 60px/1 var(--tit); margin-top: -3px; }
+.d-meta { height: 0; border-top: 6px dashed var(--verde); }
+.d-mt { font: 800 34px/1.3 var(--txt); color: var(--verde); }
+.d-cus { left: 760px; width: 744px; height: 106px; grid-template-columns: 170px 1fr; padding: 0 26px; font-size: 28px; }
+.d-mat { left: 730px; width: 774px; height: 150px; grid-template-columns: 1fr 380px; font-weight: 700; font-size: 32px; }
+.d-mat b { text-align: right; font-size: 54px; } .d-mat b.r { color: var(--acento); }
+.d-etq { width: 430px; height: 480px; padding: 34px; background: #fff; border: var(--borda); border-radius: 24px 24px 6px 6px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.d-etq b { font: 700 32px/1 var(--mono); text-align: center; }
+.d-etq p { margin: 0; display: flex; justify-content: space-between; font: 700 32px/1 var(--txt); border-top: 2px solid var(--ink); padding-top: 24px; }
+.d-etq span { color: var(--acento); }
+.d-op { left: 96px; width: 700px; height: 138px; display: flex; align-items: center; gap: 24px; padding: 0 26px; text-align: left; cursor: pointer; font: 700 34px/1.2 var(--txt); transition: background .3s; }
+.d-op b { display: grid; place-items: center; width: 68px; height: 68px; flex: none; border-radius: 10px; background: var(--ink); color: #fff; font: 400 40px/1 var(--tit); }
+.d-op small { display: block; margin-top: 8px; font: 600 25px/1.2 var(--txt); color: var(--tinta2); }
+.d-op.lig { background: var(--azul2); } .d-op.lig b { background: var(--azul); }
+.d-med { left: 830px; width: 674px; height: 108px; display: grid; grid-template-columns: 1fr 200px; align-items: center; padding: 8px 26px; font: 700 30px/1.15 var(--txt); transition: background .4s; background: var(--acento2); }
+.d-med b { grid-row: 1 / 3; grid-column: 2; text-align: right; font: 400 60px/1 var(--tit); color: var(--acento); }
+.d-med small { font: 600 24px/1.1 var(--txt); color: var(--tinta2); }
+.d-med.ok { background: var(--verde2); } .d-med.ok b { color: var(--verde); }
+.d-res { left: 790px; width: 714px; height: 160px; display: grid; grid-template-columns: 290px 1fr; gap: 20px; align-items: center; padding: 0 32px; font: 700 30px/1.3 var(--txt); }
+.d-res b { font: 400 76px/1.1 var(--tit); white-space: nowrap; } .d-cus span, .d-res span { text-wrap: balance; }
+.d-res:last-child b { font-size: 46px; }
+.d-no { width: 400px; height: 120px; display: grid; place-items: center; font: 800 38px/1 var(--txt); }
+.d-no.r { background: var(--acento); color: #fff; border-radius: 10px; }
+
+
+/* Parte E */
+.e-tempo { top: 260px; height: 370px; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font: 700 34px/1.2 var(--txt); }
+.e-tempo b { font: 400 100px/1.1 var(--tit); }
+.e-vir { grid-template-columns: 90px 1fr; height: 104px; font-weight: 700; font-size: 36px; }
+.e-vir b { font-size: 62px; color: var(--acento); }
+.e-fala { width: 800px; height: 510px; padding: 0 44px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.e-fala p { margin: 0; font: 700 40px/1.25 var(--txt); }
+.e-fala u { text-decoration: none; background: var(--acento2); padding: 4px 14px; border-radius: 6px; }
+.e-pt { left: 930px; width: 574px; height: 150px; display: flex; align-items: center; gap: 28px; padding: 0 28px; font: 700 32px/1.25 var(--txt); }
+.e-pt b { font: 400 80px/1 var(--tit); color: var(--acento); }
+.e-tri { top: 250px; width: 448px; height: 250px; border: var(--borda); border-radius: 10px; display: grid; place-items: center; font: 400 64px/1.15 var(--tit); text-transform: uppercase; }
+
+/* ajustes do kit */
+.e-c p { font-size: var(--fp, 30px); }
+.e-c p b { color: var(--ink); font-weight: 800; }
+.e-l span { text-wrap: balance; }
+.d-bar i { min-width: 6px; }
+.x-g text, .sap text { font-family: var(--txt); font-weight: 700; fill: var(--ink); }
+
+/* cenas prontas, 2a leva */
+.x-bt { left: 96px; width: 480px; display: flex; align-items: center; gap: 22px; padding: 0 24px; text-align: left; cursor: pointer; font: 700 32px/1.15 var(--txt); color: var(--ink); transition: background .3s, translate .3s; }
+.x-bt b { font: 400 44px/1 var(--tit); color: var(--acento); width: 34px; flex: none; } .x-bt.lig { background: var(--ink); color: #fff; translate: 14px 0; } .x-bt.lig b { color: #fff; }
+.x-pn { left: 640px; top: 235px; width: 864px; height: 560px; padding: 44px 48px; justify-content: center; gap: 24px; --fp: 38px; opacity: 0; translate: 30px 0; transition: opacity .35s, translate .45s var(--ease); pointer-events: none; } .x-pn.lig { opacity: 1; translate: 0; }
+.x-pn h3 { font-size: 64px; } .x-pn:not(.lig) { visibility: hidden; }
+.x-ct { left: 96px; width: 760px; padding: 14px 30px; display: flex; flex-direction: column; justify-content: space-evenly; font: 700 30px/1.2 var(--txt); } .x-ct span { display: flex; justify-content: space-between; align-items: center; } .x-ct b { font: 400 50px/1 var(--tit); color: var(--azul); white-space: nowrap; }
+.x-ct input { width: 100%; height: 34px; accent-color: var(--acento); cursor: pointer; margin: 0; }
+.x-rs { left: 890px; width: 614px; padding: 10px 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px; font: 700 30px/1.2 var(--txt); transition: background .3s; } .x-rs b { font: 400 58px/1 var(--tit); white-space: nowrap; } .x-rs.ok { background: var(--verde2); } .x-rs.ruim { background: var(--acento2); } .x-rs.ruim b { color: var(--acento); }
+.x-br { left: 96px; width: 1408px; display: flex; align-items: center; gap: 24px; } .x-br span { width: 300px; flex: none; font: 700 32px/1.15 var(--txt); } .x-br i { height: 100%; border-radius: 8px; flex: none; animation: d-abre .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); } .x-br b { font: 800 30px/1.15 var(--txt); white-space: nowrap; }
+.x-sq { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 14px; padding: 12px; font: 600 27px/1.25 var(--txt); color: var(--tinta2); text-wrap: balance; } .x-sq b { font: 400 42px/1.1 var(--tit); text-transform: uppercase; color: var(--ink); }
+.x-dc { background: #fff; border: var(--borda); border-top: 18px solid var(--cd); padding: 24px 40px; display: flex; flex-direction: column; justify-content: space-evenly; } .x-dc h3 { margin: 0; font: 400 42px/1.15 var(--tit); text-transform: uppercase; } .x-dc p { margin: 0; font: 700 30px/1.3 var(--txt); border-bottom: 2px solid var(--giz); padding-bottom: 10px; } .x-dc small { display: block; font: 700 20px/1.3 var(--mono); color: var(--acento); }
+.x-bl { padding: 30px 38px; font-weight: 700; line-height: 1.3; font-family: var(--txt); text-wrap: balance; } .x-bl.e { border-radius: 30px 30px 30px 0; } .x-bl.d { border-radius: 30px 30px 0 30px; } .x-bl em { font-style: normal; color: var(--acento); }
+.x-ex { background: #fff; border: var(--borda); border-radius: 10px; } .x-ex i, .x-ex u { position: absolute; background: var(--ink); } .x-ex i { left: 0; right: 0; top: 50%; height: 3px; } .x-ex u { top: 0; bottom: 0; left: 50%; width: 3px; } .x-ex span { position: absolute; font: 700 26px/1.1 var(--txt); color: var(--tinta2); }
+.x-pt { width: 180px; display: flex; flex-direction: column; align-items: center; gap: 6px; font: 700 26px/1.1 var(--txt); text-align: center; } .x-pt i { width: 34px; height: 34px; border: 3px solid var(--ink); border-radius: 50%; }
+.x-gr { background-image: linear-gradient(90deg, #cfcdc6 2px, transparent 2px); border-right: 2px solid #cfcdc6; } .x-gl { left: 96px; display: flex; align-items: center; font: 700 30px/1.1 var(--txt); } .x-gb { display: grid; place-items: center; border: var(--borda); border-radius: 8px; font: 800 26px/1 var(--txt); color: #fff; white-space: nowrap; } .x-gt { text-align: center; font: 700 22px/1 var(--mono); }
+.ato-w { left: 480px; top: 200px; width: 1024px; display: flex; flex-direction: column; gap: 34px; } .ato-w > * { position: static !important; margin: 0; width: auto; } .ato-w .ato-s { padding-left: 6px; max-width: 1000px; text-wrap: balance; }
+.a-def b { font-size: 62px; }
+
+
+/* Aula 09 · mesa de medicao */
+.tr { stroke-dasharray: 400; animation: n-tr 1s var(--ease) both; animation-delay: calc(var(--d) * 1ms); } @keyframes n-tr { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
+.tr2 { animation: n-in .5s var(--ease) both; animation-delay: calc(var(--d) * 1ms); } @keyframes n-in { from { opacity: 0; transform: translateY(14px); } }
+#grade .e-l b, #grade .e-l span:not(:first-child) { text-align: center; } #grade .e-l b:first-child { text-align: left; }
+#saida .e-tri { font-size: 58px; }
+
+</style>
+</head>
+<body data-titulo="Projetos · Aula 09" data-tema="papel">
+<div id="stage">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cabedal" viewBox="0 0 640 320" overflow="visible">
+    <path d="M244 100 L286 62 L304 78 L276 126 Z" fill="var(--forro,#F1DFC8)" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M70 232 C56 190 58 138 76 104 C84 90 104 88 116 100 C142 126 194 128 226 112 L268 84 C306 126 366 148 430 160 C512 174 566 192 572 232 Z" fill="var(--cab,#C68A4E)" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M430 160 C512 174 566 192 572 232 H452 C436 208 428 184 430 160 Z" fill="var(--bico,#A96E37)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M70 232 C58 196 58 160 66 128 C104 142 130 184 132 232 Z" fill="var(--bico,#A96E37)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+    <g style="opacity:var(--rec,1)"><path d="M238 106 L268 84 C284 102 304 116 326 126 L338 232 H226 Z" fill="var(--sela,#7C4A22)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><path d="M248 114 L268 98 C282 112 298 124 316 132 L326 222 H238 Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/></g>
+    <path d="M442 172 C442 190 448 208 460 224 M78 140 C106 156 120 190 122 224" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <path d="M262 124 L306 92 M288 144 L334 112 M320 158 L364 130" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M262 124 L306 92 M288 144 L334 112 M320 158 L364 130" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0" opacity=".85"/>
+  </symbol>
+  <symbol id="sola" viewBox="0 0 640 320" overflow="visible">
+    <path d="M58 232 H584 C594 232 596 246 590 258 C582 276 566 282 540 282 H94 C66 282 50 262 58 232 Z" fill="#fff" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M56 258 H590 C582 276 566 282 540 282 H94 C74 282 60 272 56 258 Z" fill="#8B8F96" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="par" viewBox="0 0 640 320" overflow="visible"><use href="#cabedal" width="640" height="320"/><use href="#sola" width="640" height="320"/></symbol>
+</svg>
+
+<section class="slide" id="capa" data-nome="Capa" data-sem-hud>
+<h1 class="a-capa en">O pé em<br><em>números</em></h1>
+<p class="sub en" style="--d:300;top:610px;width:640px"><b>A mesa de medição</b><br>Projetos · Aula 09<br>Técnico em Design de Calçados</p>
+<svg class="sap zoom" style="--d:200;left:790px;top:260px;width:730px;height:380px;" viewBox="60 20 660 310"><ellipse cx="664" cy="70" rx="34" ry="26" fill="#D9A066" stroke="#1A1A1A" stroke-width="5"/><ellipse cx="660" cy="118" rx="24" ry="17" fill="#D9A066" stroke="#1A1A1A" stroke-width="5"/><ellipse cx="648" cy="154" rx="22" ry="16" fill="#D9A066" stroke="#1A1A1A" stroke-width="5"/><ellipse cx="630" cy="186" rx="20" ry="15" fill="#D9A066" stroke="#1A1A1A" stroke-width="5"/><ellipse cx="606" cy="214" rx="18" ry="14" fill="#D9A066" stroke="#1A1A1A" stroke-width="5"/><path d="M96 170 C70 120 84 70 140 60 C230 44 330 74 440 48 C530 28 610 40 632 96 C652 150 622 212 556 226 C450 246 350 190 250 214 C170 232 118 214 96 170 Z" fill="#D9A066" stroke="#1A1A1A" stroke-width="6"/><path d="M80 290 H700" stroke="#1A1A1A" stroke-width="5"/><path d="M80 290 V316" stroke="#1A1A1A" stroke-width="4"/><path d="M111 290 V304" stroke="#1A1A1A" stroke-width="4"/><path d="M142 290 V304" stroke="#1A1A1A" stroke-width="4"/><path d="M173 290 V304" stroke="#1A1A1A" stroke-width="4"/><path d="M204 290 V304" stroke="#1A1A1A" stroke-width="4"/><path d="M235 290 V316" stroke="#1A1A1A" stroke-width="4"/><path d="M266 290 V304" stroke="#1A1A1A" stroke-width="4"/><path d="M297 290 V304" stroke="#1A1A1A" stroke-width="4"/><path d="M328 290 V304" stroke="#1A1A1A" stroke-width="4"/><path d="M359 290 V304" stroke="#1A1A1A" stroke-width="4"/><path d="M390 290 V316" stroke="#1A1A1A" stroke-width="4"/><path d="M421 290 V304" stroke="#1A1A1A" stroke-width="4"/><path d="M452 290 V304" stroke="#1A1A1A" stroke-width="4"/><path d="M483 290 V304" stroke="#1A1A1A" stroke-width="4"/><path d="M514 290 V304" stroke="#1A1A1A" stroke-width="4"/><path d="M545 290 V316" stroke="#1A1A1A" stroke-width="4"/><path d="M576 290 V304" stroke="#1A1A1A" stroke-width="4"/><path d="M607 290 V304" stroke="#1A1A1A" stroke-width="4"/><path d="M638 290 V304" stroke="#1A1A1A" stroke-width="4"/><path d="M669 290 V304" stroke="#1A1A1A" stroke-width="4"/><path d="M700 290 V316" stroke="#1A1A1A" stroke-width="4"/></svg>
+</section>
+<section class="slide" id="retomada" data-nome="Retomada">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">Da aula <em>passada</em></h2>
+<div class="nb e-q en" style="--d:100;top:225px">Fala exata ou resumo: qual projeta?<span data-s="1">Fala exata</span></div>
+<div class="nb e-q en" style="--d:200;top:365px">O que se pede antes de entrevistar?<span data-s="2">Autorização</span></div>
+<div class="nb e-q en" style="--d:300;top:505px">Que gesto vocês viram em P1?<span data-s="3">Está na ficha</span></div>
+</section>
+<section class="slide" id="dois35" data-nome="Dois pares 35">
+<h2 class="tt en">Dois pares 35. <em>Um machuca</em></h2>
+<svg class="sap en" style="--d:200;left:110px;top:290px;width:640px;height:320px;" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/><text x="320" y="312" text-anchor="middle" font-size="34">35</text></svg>
+<svg class="sap en" style="--d:500;left:850px;top:290px;width:640px;height:320px;" viewBox="0 0 640 320"><use href="#par" width="640" height="320" style="--cab:#8B8F96;--bico:#6E737B;--sela:#555"/><text x="320" y="312" text-anchor="middle" font-size="34">35</text></svg>
+<p class="sub cen en" style="--d:900;left:96px;top:700px;width:1408px;">O mesmo número na caixa. <b>O que o número não conta?</b></p>
+</section>
+<section class="slide" id="respeito" data-nome="Regra da mesa">
+<h2 class="tt en">Medir o pé, <em>nunca comentar</em></h2>
+<div class="nb e-c g en" style="--d:200;left:96px;top:240px;width:688px;height:310px;--fp:40px;"><small>PODE</small><p>Participar é opcional.</p><p>Número anotado sem nome.</p></div>
+<div class="nb e-c v en" style="--d:400;left:816px;top:240px;width:688px;height:310px;--fp:40px;"><small>NÃO PODE</small><p>Comentar tamanho, formato ou cheiro.</p><p>Fotografar o pé de alguém.</p></div>
+<p class="sub cen en" style="--d:700;left:96px;top:640px;width:1408px;">Quem não quiser ser medido <b>mede, anota ou calcula.</b></p>
+</section>
+<section class="slide" id="ato1" data-nome="Parte 1">
+<div class="ato-n pop">1</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">O <em>comprimento</em></h2><p class="ato-s en" style="--d:400">Do calcanhar ao dedo mais longo. É só isso que o número indica.</p></div>
+<div class="ato-f en" style="--d:600"><span>Milímetro</span><span>Ponto francês</span><span>Número</span></div>
+</section>
+<section class="slide" id="ponto" data-nome="Ponto francês">
+<h2 class="tt en">Cada número, <em>6,67 milímetros</em></h2>
+<svg class="sap en" style="--d:100;left:150px;top:230px;width:1300px;height:330px;" viewBox="0 20 1300 230"><rect class="tr2" style="--d:300" x="10" y="60" width="160" height="120" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><text x="90" y="136" text-anchor="middle" font-size="52">33</text><text x="90" y="226" text-anchor="middle" font-size="26">220,0 mm</text><rect class="tr2" style="--d:480" x="170" y="60" width="160" height="120" fill="#DDE9F4" stroke="#1A1A1A" stroke-width="5"/><text x="250" y="136" text-anchor="middle" font-size="52">34</text><text x="250" y="226" text-anchor="middle" font-size="26">226,7 mm</text><rect class="tr2" style="--d:660" x="330" y="60" width="160" height="120" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><text x="410" y="136" text-anchor="middle" font-size="52">35</text><text x="410" y="226" text-anchor="middle" font-size="26">233,3 mm</text><rect class="tr2" style="--d:840" x="490" y="60" width="160" height="120" fill="#DDE9F4" stroke="#1A1A1A" stroke-width="5"/><text x="570" y="136" text-anchor="middle" font-size="52">36</text><text x="570" y="226" text-anchor="middle" font-size="26">240,0 mm</text><rect class="tr2" style="--d:1020" x="650" y="60" width="160" height="120" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><text x="730" y="136" text-anchor="middle" font-size="52">37</text><text x="730" y="226" text-anchor="middle" font-size="26">246,7 mm</text><rect class="tr2" style="--d:1200" x="810" y="60" width="160" height="120" fill="#DDE9F4" stroke="#1A1A1A" stroke-width="5"/><text x="890" y="136" text-anchor="middle" font-size="52">38</text><text x="890" y="226" text-anchor="middle" font-size="26">253,3 mm</text><rect class="tr2" style="--d:1380" x="970" y="60" width="160" height="120" fill="#fff" stroke="#1A1A1A" stroke-width="5"/><text x="1050" y="136" text-anchor="middle" font-size="52">39</text><text x="1050" y="226" text-anchor="middle" font-size="26">260,0 mm</text><rect class="tr2" style="--d:1560" x="1130" y="60" width="160" height="120" fill="#DDE9F4" stroke="#1A1A1A" stroke-width="5"/><text x="1210" y="136" text-anchor="middle" font-size="52">40</text><text x="1210" y="226" text-anchor="middle" font-size="26">266,7 mm</text></svg>
+<p class="sub cen" data-s="1" style="left:96px;top:620px;width:1408px;"><b>Ponto francês:</b> 20 milímetros divididos em três. É o passo de um número para o outro.</p>
+</section>
+<section class="slide" id="conta" data-nome="A conta">
+<h2 class="tt en">Do pé <em>ao número</em></h2>
+<div class="d-conta en" style="--d:200;top:250px"><div class=""><b>240</b>milímetros</div><i>÷</i><div class=""><b>6,67</b>ponto francês</div><i>=</i><div class="ok"><b>36</b>número</div></div>
+<div class="d-conta" data-s="1" style="top:520px"><div class=""><b>36</b>número</div><i>×</i><div class=""><b>6,67</b>ponto francês</div><i>=</i><div class="ok"><b>240</b>milímetros</div></div>
+<p class="sub cen" data-s="1" style="left:96px;top:780px;width:1408px;font-size:28px">Na numeração brasileira, o número é <b>o comprimento do pé, sem folga.</b></p>
+</section>
+<section class="slide" id="pe" data-nome="Calculadora do número">
+<h2 class="tt en">Do milímetro <em>ao número</em></h2>
+<label class="nb x-ct" style="top:235px;height:172px"><span>Comprimento do pé<b></b></span><input type="range" data-k="c" min="210" max="290" step="1" value="245" data-a="" data-b=" mm"></label>
+<div class="nb x-rs" data-e="v.c*3/20" data-t="n" data-ok="" style="top:235px;height:168px"><span>Conta exata</span><b></b></div><div class="nb x-rs" data-e="Math.ceil(v.c*3/20-0.05)" data-t="n" data-ok="" style="top:421px;height:168px"><span>Número a experimentar</span><b></b></div><div class="nb x-rs" data-e="Math.ceil(v.c*3/20-0.05)*20/3" data-t="n" data-ok="" style="top:607px;height:168px"><span>Pé desse número</span><b></b></div>
+<p class="sub en" style="--d:900;top:805px;font-size:26px">A conta quebrou? Subam para o número inteiro seguinte e experimentem.</p>
+</section>
+<section class="slide" id="quiz1" data-nome="Quiz 1">
+<div class="din"><b>V</b>votação</div><h2 class="tt curto en">Pé de <em>250 milímetros</em></h2>
+<div class="nb e-op enx" style="--d:200;top:250px"><b>A</b>37, porque arredonda para baixo.</div>
+<div class="nb e-op certa enx" style="--d:350;top:395px"><b>B</b>38, porque a conta dá 37,5.</div>
+<div class="nb e-op enx" style="--d:500;top:540px"><b>C</b>25, porque são 25 centímetros.</div>
+<p class="sub" data-s="1" style="top:705px"><b>B.</b> 250 ÷ 6,67 = 37,5. O 37 teria 246,7 mm: menor que o pé.</p>
+</section>
+<section class="slide" id="ato2" data-nome="Parte 2">
+<div class="ato-n pop">2</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">O que o<br>número <em>não diz</em></h2><p class="ato-s en" style="--d:400">Dois pés de mesmo comprimento podem precisar de calçados diferentes.</p></div>
+<div class="ato-f en" style="--d:600"><span>Largura</span><span>Perímetro</span><span>Suplemento</span><span>Calce</span></div>
+</section>
+<section class="slide" id="largura" data-nome="Largura">
+<h2 class="tt en">Largura: <em>de lado a lado</em></h2>
+<svg class="sap en" style="--d:100;left:110px;top:250px;width:800px;height:420px;" viewBox="60 10 660 250"><ellipse cx="664" cy="70" rx="34" ry="26" fill="#D9A066" stroke="#1A1A1A" stroke-width="5"/><ellipse cx="660" cy="118" rx="24" ry="17" fill="#D9A066" stroke="#1A1A1A" stroke-width="5"/><ellipse cx="648" cy="154" rx="22" ry="16" fill="#D9A066" stroke="#1A1A1A" stroke-width="5"/><ellipse cx="630" cy="186" rx="20" ry="15" fill="#D9A066" stroke="#1A1A1A" stroke-width="5"/><ellipse cx="606" cy="214" rx="18" ry="14" fill="#D9A066" stroke="#1A1A1A" stroke-width="5"/><path d="M96 170 C70 120 84 70 140 60 C230 44 330 74 440 48 C530 28 610 40 632 96 C652 150 622 212 556 226 C450 246 350 190 250 214 C170 232 118 214 96 170 Z" fill="#D9A066" stroke="#1A1A1A" stroke-width="6"/><path class="tr" style="--d:600" d="M560 34 L574 232" fill="none" stroke="#D3161D" stroke-width="9" stroke-linecap="round"/></svg>
+<div class="nb e-c en" style="--d:900;left:980px;top:260px;width:524px;height:340px;--fp:36px"><h3>Onde medir</h3><p>Na parte mais larga, onde o pé dobra.</p><p>Em linha reta, com o pé apoiado.</p></div>
+</section>
+<section class="slide" id="perimetro" data-nome="Perímetro">
+<h2 class="tt en">Perímetro: <em>a volta inteira</em></h2>
+<svg class="sap en" style="--d:100;left:110px;top:240px;width:800px;height:440px;" viewBox="40 10 610 270"><path d="M70 250 C40 200 60 150 110 130 V20 H240 V110 C300 150 420 176 540 196 C610 208 640 240 620 262 H90 C78 262 74 258 70 250 Z" fill="#D9A066" stroke="#1A1A1A" stroke-width="6"/><path class="tr" style="--d:600" d="M462 184 C430 210 430 240 446 262" fill="none" stroke="#D3161D" stroke-width="9" stroke-linecap="round"/><path class="tr" style="--d:1100" d="M330 156 C296 190 292 230 310 262" fill="none" stroke="#1D5C9E" stroke-width="9" stroke-linecap="round"/></svg>
+<div class="nb e-c v en" style="--d:700;left:980px;top:240px;width:524px;height:210px;--fp:34px"><h3>Na dobra</h3><p>Fita em volta da parte mais larga.</p></div><div class="nb e-c a en" style="--d:1200;left:980px;top:470px;width:524px;height:210px;--fp:34px"><h3>No peito do pé</h3><p>Onde Dani sente apertar.</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:740px;width:1408px;">De um número para o outro, a forma também cresce: <b>5 mm no perímetro.</b></p>
+</section>
+<section class="slide" id="incha" data-nome="De manhã e à tarde">
+<h2 class="tt en">O pé de Dani <em>muda no dia</em></h2>
+<div class="x-br en" style="--d:200;top:240px;height:130px"><span>8 horas</span><i style="width:624px;background:var(--azul)"></i><b>236 mm no peito do pé</b></div><div class="x-br en" style="--d:400;top:410px;height:130px"><span>17 horas</span><i style="width:640px;background:var(--acento)"></i><b>242 mm no peito do pé</b></div>
+<p class="sub cen" data-s="1" style="left:96px;top:590px;width:1408px;">São 6 mm: <b>mais do que a diferença entre dois números.</b></p>
+<p class="sub cen" data-s="1" style="left:96px;top:690px;width:1408px;">O comprimento quase não muda. Por isso trocar de número não resolve.</p>
+</section>
+<section class="slide" id="suplemento" data-nome="Suplemento">
+<h2 class="tt en">A folga <em>que ninguém vê</em></h2>
+<svg class="sap en" style="--d:100;left:110px;top:240px;width:820px;height:430px;" viewBox="40 0 720 270"><path d="M80 180 C50 110 66 50 130 36 C230 14 330 44 450 20 C590 -4 742 20 748 126 C750 226 640 262 556 254 C440 246 350 214 250 238 C160 256 104 236 80 180 Z" fill="#fff" stroke="#1D5C9E" stroke-width="7" stroke-dasharray="16 10"/><ellipse cx="664" cy="70" rx="34" ry="26" fill="#D9A066" stroke="#1A1A1A" stroke-width="5"/><ellipse cx="660" cy="118" rx="24" ry="17" fill="#D9A066" stroke="#1A1A1A" stroke-width="5"/><ellipse cx="648" cy="154" rx="22" ry="16" fill="#D9A066" stroke="#1A1A1A" stroke-width="5"/><ellipse cx="630" cy="186" rx="20" ry="15" fill="#D9A066" stroke="#1A1A1A" stroke-width="5"/><ellipse cx="606" cy="214" rx="18" ry="14" fill="#D9A066" stroke="#1A1A1A" stroke-width="5"/><path d="M96 170 C70 120 84 70 140 60 C230 44 330 74 440 48 C530 28 610 40 632 96 C652 150 622 212 556 226 C450 246 350 190 250 214 C170 232 118 214 96 170 Z" fill="#D9A066" stroke="#1A1A1A" stroke-width="6"/><path class="tr" style="--d:600" d="M700 96 H742" fill="none" stroke="#D3161D" stroke-width="9" stroke-linecap="round"/></svg>
+<div class="nb e-c a en" style="--d:700;left:980px;top:250px;width:524px;height:390px;--fp:36px"><h3>Suplemento</h3><p>Medida extra na frente dos dedos.</p><p>Bico fino pede mais. Bico redondo pede menos.</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:740px;width:1408px;">O pé avança quando pisa. <b>Sem folga, o dedo bate.</b></p>
+</section>
+<section class="slide" id="responde" data-nome="Por que vestem diferente">
+<h2 class="tt en">Por que os dois 35 <em>não são iguais</em></h2>
+<div class="nb e-l   en" style="--d:200;left:96px;width:1408px;top:228px;height:100px;grid-template-columns:1.2fr 1fr 1fr;column-gap:26px;font-size:36px;font-weight:700"><b>O que muda</b><b>Par A</b><b>Par B</b></div>
+<div class="nb e-l  " data-s="1" style="left:96px;width:1408px;top:346px;height:100px;grid-template-columns:1.2fr 1fr 1fr;column-gap:26px;font-size:36px;font-weight:700"><span>Perímetro da forma</span><span>225 mm</span><span>235 mm</span></div>
+<div class="nb e-l  " data-s="2" style="left:96px;width:1408px;top:464px;height:100px;grid-template-columns:1.2fr 1fr 1fr;column-gap:26px;font-size:36px;font-weight:700"><span>Suplemento</span><span>8 mm</span><span>15 mm</span></div>
+<div class="nb e-l  " data-s="3" style="left:96px;width:1408px;top:582px;height:100px;grid-template-columns:1.2fr 1fr 1fr;column-gap:26px;font-size:36px;font-weight:700"><span>Material</span><span>Laminado firme</span><span>Malha que cede</span></div>
+<div class="nb e-l  " data-s="4" style="left:96px;width:1408px;top:700px;height:100px;grid-template-columns:1.2fr 1fr 1fr;column-gap:26px;font-size:36px;font-weight:700"><span>Regulagem</span><span>Nenhuma</span><span>Cadarço</span></div>
+</section>
+<section class="slide" id="calce" data-nome="Calce">
+<h2 class="tt en">Calce é <em>o encontro dos dois</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:230px;width:820px;height:410px;" viewBox="0 0 640 320"><use href="#par" width="640" height="320" style="opacity:.55"/><circle class="tr2" style="--d:400" cx="530" cy="205" r="20" fill="#fff" stroke="#D3161D" stroke-width="5"/><text x="530" y="213" text-anchor="middle" font-size="22">1</text><circle class="tr2" style="--d:650" cx="430" cy="190" r="20" fill="#fff" stroke="#D3161D" stroke-width="5"/><text x="430" y="198" text-anchor="middle" font-size="22">2</text><circle class="tr2" style="--d:900" cx="300" cy="140" r="20" fill="#fff" stroke="#D3161D" stroke-width="5"/><text x="300" y="148" text-anchor="middle" font-size="22">3</text><circle class="tr2" style="--d:1150" cx="86" cy="160" r="20" fill="#fff" stroke="#D3161D" stroke-width="5"/><text x="86" y="168" text-anchor="middle" font-size="22">4</text></svg>
+<div class="nb e-l en" style="--d:500;left:960px;width:544px;top:235px;height:94px;font-size:32px;font-weight:700;grid-template-columns:50px 1fr"><b>1</b>Dedos se mexem?</div><div class="nb e-l en" style="--d:750;left:960px;width:544px;top:347px;height:94px;font-size:32px;font-weight:700;grid-template-columns:50px 1fr"><b>2</b>A dobra coincide?</div><div class="nb e-l en" style="--d:1000;left:960px;width:544px;top:459px;height:94px;font-size:32px;font-weight:700;grid-template-columns:50px 1fr"><b>3</b>O peito do pé aperta?</div><div class="nb e-l en" style="--d:1250;left:960px;width:544px;top:571px;height:94px;font-size:32px;font-weight:700;grid-template-columns:50px 1fr"><b>4</b>O calcanhar escapa?</div>
+<p class="sub cen" data-s="1" style="left:96px;top:720px;width:1408px;"><b>Calce:</b> como o calçado veste um pé real, parado e andando.</p>
+</section>
+<section class="slide" id="quiz2" data-nome="Quiz 2">
+<div class="din"><b>V</b>votação</div><h2 class="tt curto en">Comprimento certo, <em>aperta em cima</em></h2>
+<div class="nb e-op enx" style="--d:200;top:250px"><b>A</b>Comprar um número maior.</div>
+<div class="nb e-op certa enx" style="--d:350;top:395px"><b>B</b>Rever perímetro e regulagem.</div>
+<div class="nb e-op enx" style="--d:500;top:540px"><b>C</b>Amaciar com o uso.</div>
+<p class="sub" data-s="1" style="top:705px"><b>B.</b> Número maior resolve a frente e cria folga no calcanhar. O aperto está na volta do pé.</p>
+</section>
+<section class="slide" id="ato3" data-nome="Parte 3">
+<div class="ato-n pop">3</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">De um pé<br>para a <em>grade</em></h2><p class="ato-s en" style="--d:400">A fábrica não faz o número de uma pessoa. Faz os de um público.</p></div>
+<div class="ato-f en" style="--d:600"><span>Medir</span><span>Agrupar</span><span>Decidir a grade</span></div>
+</section>
+<section class="slide" id="grupo" data-nome="Vinte pés">
+<h2 class="tt en">Vinte pessoas, <em>um desenho</em></h2>
+<svg class="sap en" style="--d:100;left:120px;top:220px;width:1360px;height:480px;" viewBox="0 30 1360 430"><rect class="tr2" style="--d:200" x="40" y="334" width="150" height="66" fill="#C68A4E" stroke="#1A1A1A" stroke-width="5"/><text x="115" y="322" text-anchor="middle" font-size="36">1</text><text x="115" y="446" text-anchor="middle" font-size="36">34</text><rect class="tr2" style="--d:300" x="228" y="202" width="150" height="198" fill="#C68A4E" stroke="#1A1A1A" stroke-width="5"/><text x="303" y="190" text-anchor="middle" font-size="36">3</text><text x="303" y="446" text-anchor="middle" font-size="36">35</text><rect class="tr2" style="--d:400" x="416" y="136" width="150" height="264" fill="#D3161D" stroke="#1A1A1A" stroke-width="5"/><text x="491" y="124" text-anchor="middle" font-size="36">4</text><text x="491" y="446" text-anchor="middle" font-size="36">36</text><rect class="tr2" style="--d:500" x="604" y="70" width="150" height="330" fill="#D3161D" stroke="#1A1A1A" stroke-width="5"/><text x="679" y="58" text-anchor="middle" font-size="36">5</text><text x="679" y="446" text-anchor="middle" font-size="36">37</text><rect class="tr2" style="--d:600" x="792" y="136" width="150" height="264" fill="#D3161D" stroke="#1A1A1A" stroke-width="5"/><text x="867" y="124" text-anchor="middle" font-size="36">4</text><text x="867" y="446" text-anchor="middle" font-size="36">38</text><rect class="tr2" style="--d:700" x="980" y="268" width="150" height="132" fill="#C68A4E" stroke="#1A1A1A" stroke-width="5"/><text x="1055" y="256" text-anchor="middle" font-size="36">2</text><text x="1055" y="446" text-anchor="middle" font-size="36">39</text><rect class="tr2" style="--d:800" x="1168" y="334" width="150" height="66" fill="#C68A4E" stroke="#1A1A1A" stroke-width="5"/><text x="1243" y="322" text-anchor="middle" font-size="36">1</text><text x="1243" y="446" text-anchor="middle" font-size="36">40</text><path d="M20 402 H1340" stroke="#1A1A1A" stroke-width="6"/></svg>
+<p class="sub cen" data-s="1" style="left:96px;top:750px;width:1408px;">36, 37 e 38 somam 13 de 20. <b>São 65% das pessoas medidas.</b></p>
+</section>
+<section class="slide" id="grade" data-nome="Grade">
+<h2 class="tt en">Grade é <em>quantos de cada</em></h2>
+<div class="nb e-l   en" style="--d:200;left:96px;width:1408px;top:250px;height:130px;grid-template-columns:330px repeat(7,1fr);column-gap:26px;font-size:40px;font-weight:700"><b>Número</b><b>34</b><b>35</b><b>36</b><b>37</b><b>38</b><b>39</b><b>40</b></div>
+<div class="nb e-l  " data-s="1" style="left:96px;width:1408px;top:406px;height:130px;grid-template-columns:330px repeat(7,1fr);column-gap:26px;font-size:40px;font-weight:700"><span>Pessoas em 20</span><span>1</span><span>3</span><span>4</span><span>5</span><span>4</span><span>2</span><span>1</span></div>
+<div class="nb e-l  " data-s="2" style="left:96px;width:1408px;top:562px;height:130px;grid-template-columns:330px repeat(7,1fr);column-gap:26px;font-size:40px;font-weight:700"><span>Pares em 400</span><span>20</span><span>60</span><span>80</span><span>100</span><span>80</span><span>40</span><span>20</span></div>
+<p class="sub cen" data-s="2" style="left:96px;top:750px;width:1408px;">Fazer o mesmo tanto de cada <b>deixa o 34 parado e o 37 em falta.</b></p>
+</section>
+<section class="slide" id="cuidado" data-nome="Vinte não é o Brasil">
+<h2 class="tt en">Vinte pessoas <em>não são o mercado</em></h2>
+<div class="nb e-c g en" style="--d:200;left:96px;top:240px;width:688px;height:340px;--fp:38px;"><small>SERVE PARA</small><p>Descobrir uma dúvida.</p><p>Conferir se a forma combina com o público.</p></div>
+<div class="nb e-c v en" style="--d:400;left:816px;top:240px;width:688px;height:340px;--fp:38px;"><small>NÃO SERVE PARA</small><p>Definir a grade de milhares de pares.</p><p>Dizer como é “o pé do brasileiro”.</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:670px;width:1408px;">Para produzir, a empresa cruza <b>vendas anteriores, região e público.</b></p>
+</section>
+<section class="slide" id="ato4" data-nome="Parte 4">
+<div class="ato-n pop">4</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">A mesa de<br><em>medição</em></h2><p class="ato-s en" style="--d:400">Medir igual importa mais do que medir rápido.</p></div>
+<div class="ato-f en" style="--d:600"><span>Mesmo jeito</span><span>Duas vezes</span><span>Comparar</span></div>
+</section>
+<section class="slide" id="comomede" data-nome="Como medir">
+<h2 class="tt en">O mesmo jeito, <em>para todo mundo</em></h2>
+<div class="nb a-def en" style="--d:200;top:235px;height:124px"><b>1</b><span>Folha no chão, calcanhar na parede, peso nos dois pés</span></div>
+<div class="nb a-def en" style="--d:400;top:380px;height:124px"><b>2</b><span>Caneta em pé, marca no dedo mais longo</span></div>
+<div class="nb a-def en" style="--d:600;top:525px;height:124px"><b>3</b><span>Fita na dobra e no peito do pé, sem apertar</span></div>
+<div class="nb a-def en" style="--d:800;top:670px;height:124px"><b>4</b><span>Os dois pés. Vale o maior</span></div>
+</section>
+<section class="slide" id="relogio" data-nome="Tempo">
+<div class="din"><b>T</b>tempo</div><h2 class="tt curto en">Quarenta minutos <em>de mesa</em></h2>
+<div class="e-tempo a enx" style="--d:200;left:96px;width:387px"><b>5 min</b>dividir funções</div>
+<div class="e-tempo c enx" style="--d:500;left:501px;width:528px"><b>20 min</b>medir dois ou mais</div>
+<div class="e-tempo v enx" style="--d:800;left:1047px;width:457px"><b>15 min</b>calcular e comparar</div>
+<p class="sub en" style="--d:1100;left:96px;top:690px;width:1408px;">Quem mede, quem confere e quem anota. <b>Meçam duas vezes: se der diferente, uma terceira.</b></p>
+</section>
+<section class="slide" id="comparar" data-nome="Comparar">
+<h2 class="tt en">Calculado <em>contra usado</em></h2>
+<div class="nb e-l   en" style="--d:200;left:96px;width:1408px;top:250px;height:130px;grid-template-columns:1fr 1fr 1fr 1fr 1.7fr;column-gap:26px;font-size:36px;font-weight:700"><b>Código</b><b>Pé</b><b>Calculado</b><b>Usa</b><b>Diferença</b></div>
+<div class="nb e-l  " data-s="1" style="left:96px;width:1408px;top:406px;height:130px;grid-template-columns:1fr 1fr 1fr 1fr 1.7fr;column-gap:26px;font-size:36px;font-weight:700"><span>P3</span><span>242 mm</span><span>37</span><span>38</span><span>Um a mais</span></div>
+<div class="nb e-l  " data-s="2" style="left:96px;width:1408px;top:562px;height:130px;grid-template-columns:1fr 1fr 1fr 1fr 1.7fr;column-gap:26px;font-size:36px;font-weight:700"><span>Por quê?</span><span></span><span></span><span></span><span>“O 37 aperta em cima”</span></div>
+<p class="sub cen" data-s="2" style="left:96px;top:750px;width:1408px;">Quando os dois não batem, <b>perguntem o que a pessoa sente.</b></p>
+</section>
+<section class="slide" id="virada" data-nome="O sorteio">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">Meçam <em>de novo, trocados</em></h2>
+<div class="nb e-c c en" style="--d:200;left:96px;top:240px;width:688px;height:370px;--fp:40px"><h3>Outra dupla mede</h3><p>O mesmo pé, sem ver o primeiro número.</p><p>Só com quem topar.</p></div><div class="nb e-c en" style="--d:600;left:816px;top:240px;width:688px;height:370px;--fp:40px"><h3>Diferença acima de 3 mm?</h3><p>Descubram onde o jeito mudou: pé no ar, fita apertada, régua torta.</p></div>
+<p class="sub cen en" style="--d:1000;left:96px;top:680px;width:1408px;">Três milímetros são <b>quase meio número.</b></p>
+</section>
+<section class="slide" id="defesa" data-nome="A defesa">
+<div class="din"><b>G</b>placar</div><h2 class="tt curto en">O pé do <em>nosso público</em></h2>
+<div class="nb e-fala enx" style="--d:200;left:96px;top:240px"><p>“Medimos <u>…</u> pessoas</p><p>O número calculado foi <u>…</u></p><p>e o usado foi <u>…</u>, porque <u>…</u></p><p>O nosso projeto precisa <u>…</u>”</p></div>
+<div class="nb e-pt en" style="--d:500;top:240px"><b>+1</b>Mediu duas vezes</div>
+<div class="nb e-pt en" style="--d:700;top:410px"><b>+1</b>Explicou a diferença</div>
+<div class="nb e-pt en" style="--d:900;top:580px"><b>+1</b>Ligou a medida ao problema</div>
+</section>
+<section class="slide" id="muda" data-nome="O que muda">
+<h2 class="tt en">O que isto <em>muda na linha</em></h2>
+<div class="nb e-c a en" style="--d:200;left:96px;top:235px;width:688px;height:265px;--fp:36px;"><small>MERCADO</small><p>A grade segue o público, não o costume.</p></div>
+<div class="nb e-c c en" style="--d:400;left:816px;top:235px;width:688px;height:265px;--fp:36px;"><small>PRODUTO</small><p>O perímetro entra no pedido da forma.</p></div>
+<div class="nb e-c  en" style="--d:600;left:96px;top:524px;width:688px;height:265px;--fp:36px;"><small>FÁBRICA</small><p>Medida clara evita protótipo perdido.</p></div>
+<div class="nb e-c g en" style="--d:800;left:816px;top:524px;width:688px;height:265px;--fp:36px;"><small>CUSTO</small><p>Grade errada vira par parado.</p></div>
+</section>
+<section class="slide" id="checagem" data-nome="Checagem">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">Só com <em>a cabeça</em></h2>
+<div class="nb e-q en" style="--d:100;top:225px">Passo de um número ao outro?<span data-s="1">6,67 mm</span></div>
+<div class="nb e-q en" style="--d:200;top:347px">Pé de 240 mm?<span data-s="2">36</span></div>
+<div class="nb e-q en" style="--d:300;top:469px">A volta do pé?<span data-s="3">Perímetro</span></div>
+<div class="nb e-q en" style="--d:400;top:591px">Folga na frente dos dedos?<span data-s="4">Suplemento</span></div>
+<div class="nb e-q en" style="--d:500;top:713px">Como o calçado veste o pé real?<span data-s="5">Calce</span></div>
+</section>
+<section class="slide" id="saida" data-nome="O que fica">
+<h2 class="tt en">O número é <em>só o começo</em></h2>
+<div class="e-tri a en" style="--d:200;left:96px">Comprimento</div>
+<div class="e-tri c en" style="--d:450;left:576px">Perímetro</div>
+<div class="e-tri g en" style="--d:700;left:1056px">Calce</div>
+<div class="nb e-c en" style="--d:1000;left:96px;top:550px;width:1408px;height:210px"><small>PRÓXIMA AULA</small><p style="font-size:38px;color:var(--ink)">Cinco produtos, com preço, data e origem. Tragam celular ou anotações de vitrine.</p></div>
+</section>
+<section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+<h2 class="a-capa en" style="top:170px;width:700px">Até a<br><em>próxima</em></h2>
+<svg class="sap zoom" style="--d:200;left:770px;top:250px;width:740px;height:370px;" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/></svg>
+<p class="sub en" style="--d:500;top:640px;width:700px">As medidas ficam no diário, com código e sem nome.</p>
+<p class="sub en" style="--d:700;top:780px;font-size:24px">Motor de apresentação criado por Igor Cacerez.</p>
+</section>
+
+<img class="marca" src="senai.png" alt="SENAI">
+</div>
+<script src="deck.js?v=2"></script>
+<script>
+;(()=>{
+// passo atual no slide, para o CSS reagir
+addEventListener('deck:passo', e => { e.detail.slide.dataset.p = e.detail.passo; });
+// lugar reservado: contorno tracejado dos cartoes que ainda vao entrar, para o slide nao abrir vazio
+document.querySelectorAll('.slide > .nb[data-s]').forEach(e => { const g = e.cloneNode(false); g.removeAttribute('data-s'); g.classList.remove('on'); g.classList.add('a-gh'); g.setAttribute('aria-hidden', 'true'); e.before(g); });
+// explora: botao troca o painel
+document.querySelectorAll('.x-bt').forEach(b => b.addEventListener('click', () => { const s = b.closest('.slide'); s.querySelectorAll('.x-bt,.x-pn').forEach(e => e.classList.toggle('lig', (e.dataset.x ?? e.dataset.y) === b.dataset.x)); b.blur(); }));
+// calcula: controles e resultados
+document.querySelectorAll('.slide').forEach(s => { const ks = [...s.querySelectorAll('.x-ct input')]; if (!ks.length) return; const rs = [...s.querySelectorAll('.x-rs')].map(e => [e, new Function('v', 'return ' + e.dataset.e), e.dataset.ok && new Function('v', 'r', 'return ' + e.dataset.ok)]);
+  const n = (x, d) => x.toLocaleString('pt-BR', { maximumFractionDigits: d }), f = { rs: x => 'R$ ' + x.toLocaleString('pt-BR', Math.abs(x) < 1000 && x % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 }), n: x => n(x, 1), '%': x => n(x, 1) + '%', txt: x => x };
+  const calc = () => { const v = {}; ks.forEach(i => { v[i.dataset.k] = +i.value; i.parentElement.querySelector('b').textContent = i.dataset.a + n(+i.value, 2) + i.dataset.b; }); rs.forEach(([e, g, ok]) => { const r = g(v); e.querySelector('b').textContent = f[e.dataset.t](r); if (ok) { const b = !!ok(v, r); e.classList.toggle('ok', b); e.classList.toggle('ruim', !b); } }); };
+  ks.forEach(i => { i.addEventListener('input', calc); i.addEventListener('change', () => i.blur()); ['pointerdown', 'pointerup'].forEach(t => i.addEventListener(t, e => e.stopPropagation())); }); calc(); });
+})();
+;(()=>{
+
+})();
+</script>
+</body>
+</html>

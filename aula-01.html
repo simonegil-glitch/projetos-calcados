@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 01 · Projeto de calçado</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="deck.css?v=2">
+<style>
+/* Aula 01 v2 · identidade SALA DE DESENVOLVIMENTO: papel tecnico, desenho cotado, amostras de material */
+:root {
+  --papel: #F5F4F0; --acento: #D3161D; --acento2: #FBE3E1; --azul: #1D5C9E; --azul2: #DDE9F4;
+  --couro: #C68A4E; --couro2: #F1DFC8; --verde: #1B8A4F; --verde2: #D3EDDD; --ink: #1A1A1A; --giz: #E9E7E0;
+  --borda: 3px solid var(--ink); --grade: rgba(29, 92, 158, .07);
+}
+.slide > h1, .slide > h2, .slide > h3, .slide > p { margin: 0; }
+.slide p { text-wrap: balance; }
+.marca { position: absolute; right: 96px; top: 26px; width: 122px; z-index: 25; pointer-events: none; }
+.stage.geral .marca { display: none; }
+.hud .d { right: 240px; } .hud .e i, .hud .mk.b { display: none; }
+
+.tt { left: 96px; top: 92px; width: 1408px; font: 400 76px/1.18 var(--tit); text-transform: uppercase; color: var(--ink); }
+.tt.curto { width: 1150px; }
+.tt em, .pg em, .ato-t em { font-style: normal; color: var(--acento); }
+.sub { left: 96px; width: 1408px; font: 600 32px/1.35 var(--txt); color: var(--tinta2); }
+.sub b { color: var(--ink); font-weight: 800; }
+.cen { text-align: center; }
+.nb { background: #fff; border: var(--borda); border-radius: 10px; }
+.pg { left: 96px; top: 250px; width: 1408px; font: 400 116px/1.16 var(--tit); text-transform: uppercase; text-align: center; }
+.din { right: 96px; top: 104px; display: flex; gap: 10px; align-items: center; padding: 10px 16px; background: var(--ink); color: #fff; border-radius: 999px; font: 700 18px/1 var(--mono); letter-spacing: .1em; }
+.din b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #fff; color: var(--ink); }
+.fic { right: 96px; bottom: 58px; font: 600 20px/1 var(--txt); color: #5A5E66; }
+
+.ato-n { left: 96px; top: 170px; font: 400 420px/.95 var(--tit); color: var(--acento); }
+.ato-t { left: 480px; top: 200px; width: 1024px; font: 400 150px/1.12 var(--tit); text-transform: uppercase; }
+.ato-s { left: 486px; top: 570px; width: 1000px; font: 600 34px/1.35 var(--txt); color: var(--tinta2); }
+.ato-f { left: 96px; top: 730px; width: 1408px; display: flex; gap: 14px; flex-wrap: wrap; }
+.ato-f span { padding: 14px 22px; background: #fff; border: 2px solid var(--ink); border-radius: 8px; font: 700 26px/1 var(--txt); }
+
+/* cartao com titulo e texto */
+.e-c { padding: 30px 32px; display: flex; flex-direction: column; gap: 16px; }
+.e-c h3 { margin: 0; font: 400 46px/1.15 var(--tit); text-transform: uppercase; }
+.e-c p { margin: 0; font: 600 30px/1.35 var(--txt); color: var(--tinta2); }
+.e-c small { font: 700 22px/1 var(--mono); color: var(--acento); }
+.v { background: var(--acento2); } .a { background: var(--azul2); } .c { background: var(--couro2); } .g { background: var(--verde2); }
+
+/* linha de tabela */
+.e-l { left: 96px; width: 1408px; display: grid; align-items: center; padding: 0 34px; font: 600 30px/1.3 var(--txt); }
+.e-l b { font: 400 44px/1.15 var(--tit); text-transform: uppercase; }
+
+/* quiz */
+.e-op { left: 96px; width: 1408px; height: 122px; display: flex; align-items: center; gap: 28px; padding: 0 30px; font: 700 34px/1.25 var(--txt); transition: background .4s, opacity .4s; }
+.e-op b { display: grid; place-items: center; width: 70px; height: 70px; flex: none; border-radius: 10px; background: var(--ink); color: #fff; font: 400 42px/1 var(--tit); }
+.slide[data-p="1"] .e-op.certa { background: var(--verde2); } .slide[data-p="1"] .e-op.certa b { background: var(--verde); }
+.slide[data-p="1"] .e-op:not(.certa) { opacity: .4; }
+
+/* pergunta e resposta */
+.e-q { left: 96px; width: 1408px; height: 106px; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 0 30px; font: 700 34px/1.2 var(--txt); }
+.e-q span { flex: none; padding: 14px 22px; background: var(--verde2); border: 2px solid var(--ink); border-radius: 8px; font: 800 30px/1.1 var(--txt); }
+
+/* numero grande */
+.e-n { font: 400 120px/1.1 var(--tit); color: var(--ink); white-space: nowrap; }
+.e-n.r { color: var(--acento); } .e-n.ok { color: var(--verde); }
+.sap { display: block; overflow: visible; }
+
+/* Parte A */
+.a-capa { left: 96px; top: 170px; width: 760px; font: 400 142px/1.24 var(--tit); text-transform: uppercase; }
+.a-capa em, .a-def em { font-style: normal; color: var(--acento); }
+.a-dec { width: 260px; height: 60px; display: grid; place-items: center; background: var(--azul2); border: 2px solid var(--azul); border-radius: 8px; font: 700 32px/1 var(--txt); }
+.a-def { left: 96px; width: 1408px; height: 124px; display: flex; align-items: center; gap: 34px; padding: 0 36px; font: 700 42px/1.2 var(--txt); }
+.a-def b { font: 400 72px/1 var(--tit); width: 44px; }
+.a-pares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; height: 200px; }
+.a-pares svg { width: 190px; height: 95px; overflow: visible; }
+.a-lin { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 6px 0; }
+.a-lin svg { width: 176px; height: 84px; overflow: visible; }
+.a-col { display: flex; flex-direction: column; gap: 14px; margin: 24px 0; }
+.a-col i { font: 700 30px/1 var(--txt); background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 19px 24px; }
+.a-fat { top: 230px; width: 448px; height: 590px; padding: 26px; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; gap: 14px; }
+.a-fat h3 { margin: 0 0 8px; font: 400 48px/1.15 var(--tit); text-transform: uppercase; }
+.a-fat i { font: 700 30px/1.15 var(--txt); background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 17px 20px; }
+.a-ped { padding: 16px 40px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.a-ped p { margin: 0; display: grid; grid-template-columns: 220px 1fr; align-items: center; font: 700 34px/1.25 var(--txt); padding: 12px 0; border-bottom: 2px solid var(--giz); }
+.a-ped p:last-child { border: 0; }
+.a-ped small { font: 700 22px/1.2 var(--mono); color: var(--acento); }
+.a-gh { background: none !important; border: 3px dashed rgba(26, 26, 26, .16) !important; }
+
+
+/* Parte B */
+#pesquisa .e-c p, #filtro .e-c p, #publico .e-c p, #viabilidade .e-c p { font-size: 36px; }
+#pesquisa .e-c, #filtro .e-c, #publico .e-c, #viabilidade .e-c { gap: 24px; }
+#regiao .e-c p { font-size: 33px; } #regiao .e-c.a { gap: 28px; }
+.b-vaga { width: 210px; height: 210px; border-radius: 50%; border: 5px dashed var(--acento); display: grid; place-items: center; text-align: center; font: 800 30px/1.2 var(--txt); color: var(--acento); }
+.b-t { left: 96px; width: 1408px; height: 170px; display: grid; grid-template-columns: 370px 1fr; row-gap: 16px; align-items: center; }
+.b-t b { font: 400 50px/1.1 var(--tit); text-transform: uppercase; }
+.b-t i { width: var(--w); height: 72px; display: flex; align-items: center; padding: 0 24px; border-radius: 8px; color: #fff; font: 800 30px/1 var(--txt); transform-origin: left; animation: b-abre .9s var(--ease) both; animation-delay: calc(var(--d) * 1ms); }
+.b-t span { grid-column: 2; font: 600 30px/1.3 var(--txt); color: var(--tinta2); }
+@keyframes b-abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.b-tr { grid-template-columns: 520px 110px 1fr; height: 118px; font-weight: 700; font-size: 34px; }
+.b-tr b { color: var(--acento); font-family: var(--txt); font-weight: 800; }
+.b-polo { font: 600 30px/1.2 var(--txt); display: grid; grid-template-columns: 170px 1fr; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 12px 20px; }
+.b-polo b { font: 400 38px/1.1 var(--tit); }
+
+
+/* Parte C */
+.c-peca { transition: translate 1s var(--ease); overflow: visible; translate: 0 60px; }
+.slide[data-p="1"] .c-peca { translate: -234px -10px; }
+.slide[data-p="1"] .c-peca.p2 { translate: -234px 110px; }
+.slide[data-p="1"] .c-peca.p3 { translate: -234px 210px; }
+.c-leg { left: 800px; width: 704px; height: 110px; padding: 0 26px; border-left: 8px solid var(--acento); background: #fff; display: grid; grid-template-columns: 220px 1fr; align-items: center; font: 600 30px/1.25 var(--txt); }
+.c-leg b { font: 400 46px/1.1 var(--tit); text-transform: uppercase; }
+.c-mat { grid-template-columns: 420px 440px 1fr; column-gap: 24px; height: 140px; }
+.c-mat b { display: flex; align-items: center; gap: 22px; font-size: 38px; line-height: 1.3; }
+.c-mat span, .c-leg { text-wrap: balance; }
+.c-mat i { width: 84px; height: 84px; flex: none; border: 3px solid var(--ink); border-radius: 8px; }
+.c-mat i.tec { background: repeating-linear-gradient(0deg, #4F6F8F 0 6px, transparent 6px 12px), repeating-linear-gradient(90deg, #86A2BD 0 6px, #C9D8E6 6px 12px); }
+.c-amo { width: 400px; height: 510px; background: #fff; border: var(--borda); padding: 26px; display: flex; flex-direction: column; gap: 20px; rotate: -2deg; }
+.c-amo i { flex: 1; background: radial-gradient(circle at 30% 30%, #D9A066, #A96E37); border: 3px solid var(--ink); clip-path: polygon(0 3%, 4% 0, 8% 3%, 12% 0, 16% 3%, 20% 0, 24% 3%, 28% 0, 32% 3%, 36% 0, 40% 3%, 44% 0, 48% 3%, 52% 0, 56% 3%, 60% 0, 64% 3%, 68% 0, 72% 3%, 76% 0, 80% 3%, 84% 0, 88% 3%, 92% 0, 96% 3%, 100% 0, 100% 100%, 0 100%); }
+.c-amo b { font: 700 28px/1 var(--mono); text-align: center; }
+.c-for { left: 550px; width: 954px; height: 116px; grid-template-columns: 330px 1fr; }
+.c-et { width: 316px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; font: 800 34px/1.1 var(--txt); }
+.c-et small { font: 600 22px/1.1 var(--txt); color: var(--tinta2); }
+.c-fab { top: 240px; width: 328px; height: 490px; padding: 26px; }
+.c-fab svg { width: 270px; height: 180px; }
+.c-ino { width: 688px; height: 235px; justify-content: center; }
+
+
+/* Parte D */
+.d-conta { left: 96px; width: 1408px; height: 220px; display: flex; align-items: center; justify-content: space-between; }
+.d-conta div { width: 260px; height: 210px; background: #fff; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 700 32px/1 var(--txt); }
+.d-conta b { font: 400 110px/1.1 var(--tit); }
+.d-conta i { font: 800 60px/1 var(--txt); }
+.d-conta .r { background: var(--acento2); } .d-conta .r b { color: var(--acento); } .d-conta .ok { background: var(--verde2); } .d-conta .ok b { color: var(--verde); }
+.d-bar { left: 96px; width: 1408px; height: 104px; display: flex; align-items: center; gap: 24px; }
+.d-bar span { width: 220px; font: 800 38px/1 var(--txt); }
+.d-bar i { width: var(--w); height: 90px; background: var(--azul); border-radius: 8px; animation: d-abre .9s var(--ease) both; animation-delay: calc(var(--d) * 1ms); }
+.d-bar.r i { background: var(--acento); }
+.d-bar b { font: 800 30px/1.15 var(--txt); white-space: nowrap; }
+@keyframes d-abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.d-lin { grid-template-columns: 1fr 320px; height: 108px; font-weight: 700; font-size: 36px; }
+.d-lin > b { font-size: 68px; line-height: 1; text-align: right; white-space: nowrap; }
+.d-pilha { width: 390px; }
+.d-pilha div { border: var(--borda); display: grid; align-items: center; padding-left: 44px; font: 400 60px/1 var(--tit); margin-top: -3px; }
+.d-meta { height: 0; border-top: 6px dashed var(--verde); }
+.d-mt { font: 800 34px/1.3 var(--txt); color: var(--verde); }
+.d-cus { left: 760px; width: 744px; height: 106px; grid-template-columns: 170px 1fr; padding: 0 26px; font-size: 28px; }
+.d-mat { left: 730px; width: 774px; height: 150px; grid-template-columns: 1fr 380px; font-weight: 700; font-size: 32px; }
+.d-mat b { text-align: right; font-size: 54px; } .d-mat b.r { color: var(--acento); }
+.d-etq { width: 430px; height: 480px; padding: 34px; background: #fff; border: var(--borda); border-radius: 24px 24px 6px 6px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.d-etq b { font: 700 32px/1 var(--mono); text-align: center; }
+.d-etq p { margin: 0; display: flex; justify-content: space-between; font: 700 32px/1 var(--txt); border-top: 2px solid var(--ink); padding-top: 24px; }
+.d-etq span { color: var(--acento); }
+.d-op { left: 96px; width: 700px; height: 138px; display: flex; align-items: center; gap: 24px; padding: 0 26px; text-align: left; cursor: pointer; font: 700 34px/1.2 var(--txt); transition: background .3s; }
+.d-op b { display: grid; place-items: center; width: 68px; height: 68px; flex: none; border-radius: 10px; background: var(--ink); color: #fff; font: 400 40px/1 var(--tit); }
+.d-op small { display: block; margin-top: 8px; font: 600 25px/1.2 var(--txt); color: var(--tinta2); }
+.d-op.lig { background: var(--azul2); } .d-op.lig b { background: var(--azul); }
+.d-med { left: 830px; width: 674px; height: 108px; display: grid; grid-template-columns: 1fr 200px; align-items: center; padding: 8px 26px; font: 700 30px/1.15 var(--txt); transition: background .4s; background: var(--acento2); }
+.d-med b { grid-row: 1 / 3; grid-column: 2; text-align: right; font: 400 60px/1 var(--tit); color: var(--acento); }
+.d-med small { font: 600 24px/1.1 var(--txt); color: var(--tinta2); }
+.d-med.ok { background: var(--verde2); } .d-med.ok b { color: var(--verde); }
+.d-res { left: 790px; width: 714px; height: 160px; display: grid; grid-template-columns: 290px 1fr; gap: 20px; align-items: center; padding: 0 32px; font: 700 30px/1.3 var(--txt); }
+.d-res b { font: 400 76px/1.1 var(--tit); white-space: nowrap; } .d-cus span, .d-res span { text-wrap: balance; }
+.d-res:last-child b { font-size: 46px; }
+.d-no { width: 400px; height: 120px; display: grid; place-items: center; font: 800 38px/1 var(--txt); }
+.d-no.r { background: var(--acento); color: #fff; border-radius: 10px; }
+
+
+/* Parte E */
+.e-tempo { top: 260px; height: 370px; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font: 700 34px/1.2 var(--txt); }
+.e-tempo b { font: 400 100px/1.1 var(--tit); }
+.e-vir { grid-template-columns: 90px 1fr; height: 104px; font-weight: 700; font-size: 36px; }
+.e-vir b { font-size: 62px; color: var(--acento); }
+.e-fala { width: 800px; height: 510px; padding: 0 44px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.e-fala p { margin: 0; font: 700 40px/1.25 var(--txt); }
+.e-fala u { text-decoration: none; background: var(--acento2); padding: 4px 14px; border-radius: 6px; }
+.e-pt { left: 930px; width: 574px; height: 150px; display: flex; align-items: center; gap: 28px; padding: 0 28px; font: 700 32px/1.25 var(--txt); }
+.e-pt b { font: 400 80px/1 var(--tit); color: var(--acento); }
+.e-tri { top: 250px; width: 448px; height: 250px; border: var(--borda); border-radius: 10px; display: grid; place-items: center; font: 400 64px/1.15 var(--tit); text-transform: uppercase; }
+
+</style>
+</head>
+<body data-titulo="Projetos · Aula 01" data-tema="papel">
+<div id="stage">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cabedal" viewBox="0 0 640 320" overflow="visible">
+    <path d="M244 100 L286 62 L304 78 L276 126 Z" fill="var(--forro,#F1DFC8)" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M70 232 C56 190 58 138 76 104 C84 90 104 88 116 100 C142 126 194 128 226 112 L268 84 C306 126 366 148 430 160 C512 174 566 192 572 232 Z" fill="var(--cab,#C68A4E)" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M430 160 C512 174 566 192 572 232 H452 C436 208 428 184 430 160 Z" fill="var(--bico,#A96E37)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M70 232 C58 196 58 160 66 128 C104 142 130 184 132 232 Z" fill="var(--bico,#A96E37)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+    <g style="opacity:var(--rec,1)"><path d="M238 106 L268 84 C284 102 304 116 326 126 L338 232 H226 Z" fill="var(--sela,#7C4A22)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><path d="M248 114 L268 98 C282 112 298 124 316 132 L326 222 H238 Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/></g>
+    <path d="M442 172 C442 190 448 208 460 224 M78 140 C106 156 120 190 122 224" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <path d="M262 124 L306 92 M288 144 L334 112 M320 158 L364 130" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M262 124 L306 92 M288 144 L334 112 M320 158 L364 130" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0" opacity=".85"/>
+  </symbol>
+  <symbol id="sola" viewBox="0 0 640 320" overflow="visible">
+    <path d="M58 232 H584 C594 232 596 246 590 258 C582 276 566 282 540 282 H94 C66 282 50 262 58 232 Z" fill="#fff" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M56 258 H590 C582 276 566 282 540 282 H94 C74 282 60 272 56 258 Z" fill="#8B8F96" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="par" viewBox="0 0 640 320" overflow="visible"><use href="#cabedal" width="640" height="320"/><use href="#sola" width="640" height="320"/></symbol>
+</svg>
+
+<section class="slide" id="capa" data-nome="Capa" data-sem-hud>
+  <h1 class="a-capa en">Projeto<br>de <em>calçado</em></h1>
+  <p class="sub en" style="--d:300;top:610px;width:620px"><b>Do mercado à fábrica</b><br>Projetos · Aula 01<br>Técnico em Design de Calçados</p>
+  <svg class="desenha" style="--d:500;left:760px;top:180px;width:760px;height:560px" viewBox="0 0 760 560"><g fill="none" stroke="#1D5C9E" stroke-width="3"><path d="M70 470 V520 M690 470 V520 M70 505 H690"/><path d="M24 118 H60 M24 442 H60 M40 118 V442"/><path d="M560 210 L640 110 H740 M330 140 L400 50 H520"/></g></svg>
+  <svg class="sap zoom" style="--d:200;left:770px;top:250px;width:740px;height:370px"><use href="#par"/></svg>
+</section>
+
+<section class="slide" id="sabem" data-nome="O que vocês já viram">
+  <h2 class="tt en">O que vocês <em>já viram</em></h2>
+  <div class="nb e-c c-ino a en" style="--d:200;left:96px;top:235px"><h3>Pesquisa</h3><p>Tipos, linhas, polos e tendências.</p></div>
+  <div class="nb e-c c-ino c en" style="--d:400;left:816px;top:235px"><h3>Cor</h3><p>Harmonias e jogos de cor.</p></div>
+  <div class="nb e-c c-ino en" style="--d:600;left:96px;top:495px"><h3>Desenho</h3><p>Vetor do calçado no computador.</p></div>
+  <div class="nb e-c c-ino g en" style="--d:800;left:816px;top:495px"><h3>Processo</h3><p>Etapas do produto e ficha técnica.</p></div>
+  <p class="sub cen" data-s="1" style="top:765px">Projeto junta tudo e responde: <b>vale a pena fabricar?</b></p>
+</section>
+
+<section class="slide" id="decisoes" data-nome="Quantas decisões">
+  <h2 class="tt en">Quantas decisões <em>cabem em um par?</em></h2>
+  <svg class="sap zoom" style="--d:200;left:430px;top:330px;width:740px;height:370px"><use href="#par"/></svg>
+  <svg class="desenha" style="--d:500;left:96px;top:230px;width:1408px;height:600px" viewBox="0 0 1408 600"><g fill="none" stroke="#1D5C9E" stroke-width="3"><path d="M250 90 H400 L560 260"/><path d="M250 300 H400"/><path d="M250 510 H380 L440 420"/><path d="M1150 90 H960 L700 230"/><path d="M1150 300 H1000 L980 330"/><path d="M1150 510 H1040 L980 420"/></g></svg>
+  <div class="a-dec en" style="--d:600;left:96px;top:290px">Material</div><div class="a-dec en" style="--d:800;left:96px;top:500px">Público</div><div class="a-dec en" style="--d:1000;left:96px;top:710px">Preço</div>
+  <div class="a-dec en" style="--d:1200;left:1244px;top:290px">Costuras</div><div class="a-dec en" style="--d:1400;left:1244px;top:500px">Cor</div><div class="a-dec en" style="--d:1600;left:1244px;top:710px">Sola</div>
+</section>
+
+<section class="slide" id="olhe" data-nome="Olhe para um par">
+  <div class="din"><b>R</b>roleta</div>
+  <h2 class="pg en" style="top:200px">Olhe para o <em>seu par</em></h2>
+  <div class="nb e-c en" style="--d:300;left:96px;top:420px;width:448px;height:270px"><h3>Quem compra?</h3><p>Idade, rotina, quanto gasta.</p></div>
+  <div class="nb e-c en" style="--d:500;left:576px;top:420px;width:448px;height:270px"><h3>Por que este preço?</h3><p>O que encarece? O que barateia?</p></div>
+  <div class="nb e-c en" style="--d:700;left:1056px;top:420px;width:448px;height:270px"><h3>Quem consegue fazer?</h3><p>Máquinas, pessoas, tempo.</p></div>
+</section>
+
+<section class="slide" id="definicao" data-nome="A definição">
+  <h2 class="tt en">O que é um <em>projeto de calçado</em></h2>
+  <div class="nb a-def en" style="--d:200;top:240px"><b>1</b><span>Parte de uma <em>necessidade</em> do mercado</span></div>
+  <div class="nb a-def" data-s="1" style="top:385px"><b>2</b><span>Tem <em>começo, fim e limites</em> combinados</span></div>
+  <div class="nb a-def" data-s="2" style="top:530px"><b>3</b><span>Entrega um produto <em>que ainda não existia</em></span></div>
+  <div class="nb a-def" data-s="3" style="top:675px;background:var(--acento2)"><b>4</b><span>Que a pessoa <em>quer comprar</em> e a fábrica <em>consegue fazer</em></span></div>
+</section>
+
+<section class="slide" id="operacao" data-nome="Desenvolver e produzir">
+  <h2 class="tt en">Desenvolver <em>não é</em> produzir</h2>
+  <div class="nb e-c en v" style="--d:200;left:96px;top:240px;width:688px;height:470px"><small>PROJETO</small><h3>Desenvolver a linha</h3><svg class="sap" style="--cab:#fff;--bico:#fff;--sela:#F5F4F0;--forro:#fff;width:400px;height:200px;margin:0 auto"><use href="#par"/></svg><p>Termina quando a linha é aprovada.</p></div>
+  <div class="nb e-c c" data-s="1" style="left:816px;top:240px;width:688px;height:470px"><small>PRODUÇÃO</small><h3>Fabricar a linha</h3><div class="a-pares"><svg><use href="#par"/></svg><svg><use href="#par"/></svg><svg><use href="#par"/></svg><svg><use href="#par"/></svg><svg><use href="#par"/></svg><svg><use href="#par"/></svg></div><p>Repete, todo dia, o que foi aprovado.</p></div>
+  <p class="sub cen" data-s="1" style="top:755px">Erro no projeto <b>se repete em cada par.</b></p>
+</section>
+
+<section class="slide" id="linha" data-nome="Modelo, linha, coleção">
+  <h2 class="tt en">Modelo, linha <em>e coleção</em></h2>
+  <div class="nb e-c en" style="--d:200;left:96px;top:240px;width:448px;height:550px"><h3>Modelo</h3><svg class="sap" style="width:360px;height:180px;margin:46px auto"><use href="#par"/></svg><p>Um desenho de calçado.</p></div>
+  <div class="nb e-c a" data-s="1" style="left:576px;top:240px;width:448px;height:550px"><h3>Linha</h3><div class="a-lin"><svg><use href="#par"/></svg><svg style="--cab:#4F6F8F;--bico:#35506B;--sela:#24394F"><use href="#par"/></svg><svg style="--cab:#E9E7E0;--bico:#C9C5B8;--sela:#A39E8E"><use href="#par"/></svg></div><p>Modelos com o mesmo público e a mesma identidade.</p></div>
+  <div class="nb e-c c" data-s="2" style="left:1056px;top:240px;width:448px;height:550px"><h3>Coleção</h3><div class="a-col"><i>Linha 1</i><i>Linha 2</i><i>Linha 3</i></div><p>Linhas lançadas juntas, para uma estação.</p></div>
+</section>
+
+<section class="slide" id="fatores" data-nome="Treze fatores">
+  <h2 class="tt en">Treze fatores, <em>um projeto</em></h2>
+  <div class="a-fat a en" style="--d:200;left:96px"><h3>Mercado</h3><i>Pesquisa de mercado</i><i>Tendência de moda</i><i>Público-alvo</i><i>Persona</i><i>Região</i></div>
+  <div class="a-fat c en" style="--d:500;left:576px"><h3>Produto</h3><i>Matéria-prima</i><i>Processo</i><i>Inovação</i></div>
+  <div class="a-fat v en" style="--d:800;left:1056px"><h3>Fábrica e dinheiro</h3><i>Capacidade fabril</i><i>Produção</i><i>Custo</i><i>Viabilidade técnica</i><i>Viabilidade financeira</i></div>
+</section>
+
+<section class="slide" id="pedido" data-nome="O caso Turno">
+  <h2 class="tt en">O caso da aula: <em>linha Turno</em></h2>
+  <div class="nb a-ped enx" style="--d:200;left:96px;top:240px;width:880px;height:540px">
+    <p><small>Para quem</small>Trabalha em pé de dia, estuda à noite</p>
+    <p><small>Produto</small>Linha casual, do trabalho à aula</p>
+    <p><small>Preço na loja</small>Até R$ 240</p>
+    <p><small>Quantidade</small>6.000 pares</p>
+    <p><small>Produção</small>40 dias úteis</p></div>
+  <svg class="sap enr" style="--d:500;left:1010px;top:380px;width:500px;height:250px"><use href="#par"/></svg>
+  <span class="fic">Empresa, pessoa e números fictícios.</span>
+</section>
+
+<section class="slide" id="ato1" data-nome="Parte 1 · Mercado">
+  <div class="ato-n pop">1</div><h2 class="ato-t en" style="--d:200">O <em>mercado</em></h2>
+  <p class="ato-s en" style="--d:400;top:410px">Antes do primeiro traço, a equipe descobre para quem, por quanto e contra quem vai vender.</p>
+  <div class="ato-f en" style="--d:600"><span>Pesquisa de mercado</span><span>Tendência</span><span>Público-alvo</span><span>Persona</span><span>Região</span></div>
+</section>
+
+<section class="slide" id="pesquisa" data-nome="Pesquisa de mercado">
+  <h2 class="tt en">Pesquisar é <em>juntar provas</em></h2>
+  <div class="nb e-c a en" style="--d:200;left:96px;top:240px;width:688px;height:450px"><small>DADO PRIMÁRIO</small><h3>A equipe coleta</h3><p>Entrevista com quem usa.</p><p>Visita a lojas, com preço anotado.</p><p>Conversa com o lojista.</p></div>
+  <div class="nb e-c c en" style="--d:450;left:816px;top:240px;width:688px;height:450px"><small>DADO SECUNDÁRIO</small><h3>Alguém já coletou</h3><p>Relatórios do setor.</p><p>Vendas anteriores da empresa.</p><p>Feiras e estudos publicados.</p></div>
+  <p class="sub cen" data-s="1" style="top:745px">“Eu acho que vende” <b>não é dado.</b></p>
+</section>
+
+<section class="slide" id="concorrentes" data-nome="Concorrentes">
+  <h2 class="tt en">Onde há <em>espaço?</em></h2>
+  <svg class="en" style="--d:200;left:96px;top:220px;width:900px;height:600px" viewBox="0 0 900 600" font-family="Inter" font-weight="700" font-size="26">
+    <path d="M90 20 V520 H880" fill="none" stroke="#1A1A1A" stroke-width="5"/>
+    <text x="485" y="575" text-anchor="middle">Preço na loja (R$)</text><text x="150" y="552" text-anchor="middle">120</text><text x="840" y="552" text-anchor="middle">420</text>
+    <text transform="translate(42 270) rotate(-90)" text-anchor="middle">Conforto para ficar em pé</text>
+    <g fill="#DDE9F4" stroke="#1A1A1A" stroke-width="4"><circle cx="190" cy="440" r="42"/><circle cx="330" cy="400" r="42"/><circle cx="560" cy="380" r="42"/><circle cx="690" cy="130" r="42"/><circle cx="800" cy="90" r="42"/></g>
+    <g text-anchor="middle"><text x="190" y="449">A</text><text x="330" y="409">B</text><text x="560" y="389">C</text><text x="690" y="139">D</text><text x="800" y="99">E</text></g>
+  </svg>
+  <div class="b-vaga" data-s="1" style="left:416px;top:300px">Vaga<br>da Turno?</div>
+  <div class="nb e-c en" style="--d:500;left:1040px;top:230px;width:464px;height:250px"><h3>Concorrente</h3><p>Quem disputa o mesmo dinheiro da mesma pessoa.</p></div>
+  <div class="nb e-c v" data-s="1" style="left:1040px;top:505px;width:464px;height:300px"><h3>Cuidado</h3><p>Vaga pode ser oportunidade. Ou lugar onde ninguém quer comprar.</p></div>
+</section>
+
+<section class="slide" id="tendencia" data-nome="Tendência">
+  <h2 class="tt en">Nem toda moda <em>dura igual</em></h2>
+  <div class="b-t en" style="--d:200;top:240px"><b>Macrotendência</b><i style="--w:860px;--d:400;background:var(--azul)">anos</i><span>Mudança de comportamento: buscar conforto no dia inteiro.</span></div>
+  <div class="b-t en" style="--d:500;top:430px"><b>Tendência</b><i style="--w:420px;--d:800;background:var(--couro)">estações</i><span>Cor, forma e material que se repetem em várias marcas.</span></div>
+  <div class="b-t en" style="--d:800;top:620px"><b>Modismo</b><i style="--w:170px;--d:1200;background:var(--acento)">semanas</i><span>Estoura e some. Às vezes, antes de o par ficar pronto.</span></div>
+</section>
+
+<section class="slide" id="filtro" data-nome="Filtro da tendência">
+  <h2 class="tt en">Está em alta. <em>Entra na linha?</em></h2>
+  <div class="nb e-c en" style="--d:200;left:96px;top:240px;width:448px;height:400px"><small>PERGUNTA 1</small><h3>Meu público usaria?</h3><p>Serve para a vida dele ou só para a foto?</p></div>
+  <div class="nb e-c" data-s="1" style="left:576px;top:240px;width:448px;height:400px"><small>PERGUNTA 2</small><h3>Cabe no preço?</h3><p>O detalhe pede outro material ou mais costura?</p></div>
+  <div class="nb e-c" data-s="2" style="left:1056px;top:240px;width:448px;height:400px"><small>PERGUNTA 3</small><h3>Chega a tempo?</h3><p>Ainda estará em alta no dia da venda?</p></div>
+  <p class="sub cen" data-s="2" style="top:710px">Três “sim”: entra. Um “não”: <b>adapta ou descarta.</b></p>
+</section>
+
+<section class="slide" id="publico" data-nome="Público-alvo e persona">
+  <h2 class="tt en">Do grupo <em>à pessoa</em></h2>
+  <div class="nb e-c a en" style="--d:200;left:96px;top:240px;width:560px;height:430px"><small>PÚBLICO-ALVO</small><h3>O grupo</h3><p>18 a 30 anos</p><p>Trabalha em pé, estuda à noite</p><p>Gasta até R$ 240</p></div>
+  <svg data-s="1" style="left:675px;top:415px;width:120px;height:80px" viewBox="0 0 120 80"><path d="M5 40 H104 M74 10 L108 40 L74 70" fill="none" stroke="#D3161D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="nb e-c c" data-s="1" style="left:816px;top:240px;width:688px;height:430px"><small>PERSONA</small><h3>Dani, 19 anos</h3><p>Atende em loja, 8 horas em pé.</p><p>Pega dois ônibus até o curso.</p><p>Tem um par só para tudo.</p></div>
+  <p class="sub cen" data-s="1" style="top:725px">Persona: <b>personagem inventado a partir de dados reais.</b></p>
+</section>
+
+<section class="slide" id="traduz" data-nome="Da vida ao produto">
+  <h2 class="tt en">A vida de Dani <em>vira decisão</em></h2>
+  <div class="nb e-l b-tr en" style="--d:200;top:240px"><span>8 horas em pé</span><b>→</b><span>Sola e palmilha que amortecem</span></div>
+  <div class="nb e-l b-tr" data-s="1" style="top:380px"><span>Atende o público</span><b>→</b><span>Visual discreto, fácil de limpar</span></div>
+  <div class="nb e-l b-tr" data-s="2" style="top:520px"><span>Chuva e piso de ônibus</span><b>→</b><span>Sola que não escorrega</span></div>
+  <div class="nb e-l b-tr" data-s="3" style="top:660px"><span>Um par para tudo</span><b>→</b><span>Resistência e cor que combina</span></div>
+</section>
+
+<section class="slide" id="regiao" data-nome="Região">
+  <h2 class="tt en">Região pesa <em>duas vezes</em></h2>
+  <div class="nb e-c a en" style="--d:200;left:96px;top:240px;width:688px;height:530px"><small>ONDE SE VENDE</small><h3>Muda o produto</h3><p>Calor pede ventilação.</p><p>Chuva pede secagem rápida e aderência.</p><p>Renda e hábito mudam o preço aceito.</p></div>
+  <div class="nb e-c c" data-s="1" style="left:816px;top:240px;width:688px;height:530px"><small>ONDE SE FABRICA</small><h3>Muda o que é possível</h3><div class="b-polo"><b>Franca</b>tradição no masculino</div><div class="b-polo"><b>Birigui</b>tradição no infantil</div><div class="b-polo"><b>Jaú</b>tradição no feminino</div><p>Fornecedor e mão de obra por perto.</p></div>
+</section>
+
+<section class="slide" id="quiz1" data-nome="Quiz 1">
+  <div class="din"><b>V</b>votação</div>
+  <h2 class="tt curto en">Bico fino em alta: <em>entra na linha?</em></h2>
+  <div class="nb e-op enx" style="--d:200;top:240px"><b>A</b>Sim. Tendência a gente segue.</div>
+  <div class="nb e-op enx" style="--d:350;top:385px"><b>B</b>Sim, se o material for barato.</div>
+  <div class="nb e-op certa enx" style="--d:500;top:530px"><b>C</b>Não desse jeito. Dani passa o dia em pé.</div>
+  <p class="sub" data-s="1" style="top:695px"><b>C.</b> A tendência pode entrar pela cor ou pelo material, sem apertar os dedos.</p>
+</section>
+
+<section class="slide" id="ato2" data-nome="Parte 2 · Produto">
+  <div class="ato-n pop">2</div><h2 class="ato-t en" style="--d:200">O <em>produto</em></h2>
+  <p class="ato-s en" style="--d:400;top:410px">O que a pesquisa pediu agora vira material, construção e jeito de fazer.</p>
+  <div class="ato-f en" style="--d:600"><span>Matéria-prima</span><span>Processo</span><span>Inovação</span></div>
+</section>
+
+<section class="slide" id="partes" data-nome="As partes do par">
+  <h2 class="tt en">Abrindo <em>o par</em></h2>
+  <svg class="sap c-peca" style="--y:0px;left:330px;top:270px;width:640px;height:320px"><use href="#cabedal"/></svg>
+  <svg class="c-peca p2" style="left:330px;top:270px;width:640px;height:320px" viewBox="0 0 640 320" overflow="visible"><path d="M78 232 C76 218 96 214 130 216 C260 224 420 214 540 218 C566 220 572 226 568 236 H86 Z" fill="#DDE9F4" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/></svg>
+  <svg class="sap c-peca p3" style="left:330px;top:270px;width:640px;height:320px"><use href="#sola"/></svg>
+  <div class="c-leg" data-s="1" style="top:270px"><b>Cabedal</b>a parte de cima, que veste o pé</div>
+  <div class="c-leg" data-s="1" style="top:405px"><b>Forro</b>encosta no pé, por dentro</div>
+  <div class="c-leg" data-s="1" style="top:550px"><b>Palmilha</b>apoia e amortece</div>
+  <div class="c-leg" data-s="1" style="top:685px"><b>Sola</b>pisa, gasta e segura no chão</div>
+</section>
+
+<section class="slide" id="materia" data-nome="Matéria-prima">
+  <h2 class="tt en">Todo material <em>cobra algo</em></h2>
+  <div class="nb e-l c-mat en" style="--d:150;top:225px;height:84px;background:var(--ink);color:#fff"><span>Cabedal em…</span><span>Ganha</span><span>Cobra</span></div>
+  <div class="nb e-l c-mat en" style="--d:300;top:330px"><b><i style="background:#A96E37"></i>Couro</b><span>Dura e se adapta ao pé</span><span>Varia de peça para peça e custa mais</span></div>
+  <div class="nb e-l c-mat" data-s="1" style="top:490px"><b><i style="background:#2D3138"></i>Laminado sintético</b><span>Padrão igual e limpeza fácil</span><span>Costuma ventilar menos</span></div>
+  <div class="nb e-l c-mat" data-s="2" style="top:650px"><b><i class="tec"></i>Tecido</b><span>Leve e ventilado</span><span>Molha e suja com facilidade</span></div>
+</section>
+
+<section class="slide" id="fornecedor" data-nome="Fornecedor">
+  <h2 class="tt en">Lindo na amostra. <em>E na entrega?</em></h2>
+  <div class="c-amo en" style="--d:200;left:96px;top:270px"><i></i><b>AMOSTRA 14</b></div>
+  <div class="nb e-l c-for en" style="--d:400;top:250px"><b>Prazo</b><span>Chega antes de a produção começar?</span></div>
+  <div class="nb e-l c-for en" style="--d:600;top:385px"><b>Pedido mínimo</b><span>Vende a quantidade de que preciso?</span></div>
+  <div class="nb e-l c-for en" style="--d:800;top:520px"><b>Repetição</b><span>O próximo lote vem na mesma cor?</span></div>
+  <div class="nb e-l c-for en" style="--d:1000;top:655px"><b>Preço</b><span>Cabe na conta do par?</span></div>
+</section>
+
+<section class="slide" id="desenvolve" data-nome="Processo de desenvolvimento">
+  <h2 class="tt en">Da pesquisa <em>à aprovação</em></h2>
+  <svg style="left:96px;top:240px;width:1408px;height:560px" viewBox="0 0 1408 560"><path d="M160 90 H1250 M1250 90 C1370 90 1370 330 1250 330 H160" fill="none" stroke="#1A1A1A" stroke-width="6"/><path data-s="1" d="M522 266 V160 M500 184 L522 156 L544 184 M1160 266 L1032 162 M1036 194 L1028 158 L1066 162" fill="none" stroke="#D3161D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/></svg>
+  <div class="nb c-et en" style="--d:200;left:96px;top:270px">Pesquisa</div><div class="nb c-et en" style="--d:350;left:460px;top:270px">Criação</div><div class="nb c-et en" style="--d:500;left:824px;top:270px">Modelagem<small>desenho vira molde</small></div><div class="nb c-et en" style="--d:650;left:1188px;top:270px">Protótipo<small>primeiro par</small></div>
+  <div class="nb c-et en" style="--d:800;left:1188px;top:510px">Teste no pé</div><div class="nb c-et en" style="--d:950;left:824px;top:510px">Ficha e custo<small>como fazer e quanto custa</small></div><div class="nb c-et en" style="--d:1100;left:460px;top:510px">Piloto<small>teste na produção</small></div><div class="nb c-et g en" style="--d:1250;left:96px;top:510px">Aprovação</div>
+  <p class="sub" data-s="1" style="top:710px">Reprovou? <b>Volta à etapa que causou o problema.</b> Quanto mais tarde, mais caro.</p>
+</section>
+
+<section class="slide" id="fabrica" data-nome="Processo de fabricação">
+  <h2 class="tt en">Como a fábrica <em>faz o par</em></h2>
+  <div class="nb e-c c-fab en" style="--d:200;left:96px"><small>1</small><h3>Corte</h3><svg viewBox="0 0 260 180"><path d="M20 30 C70 0 190 12 240 40 C256 90 236 150 196 164 C130 180 60 172 26 140 C6 104 4 60 20 30 Z" fill="#C68A4E" stroke="#1A1A1A" stroke-width="5"/><path d="M50 60 H120 V110 H50 Z M140 56 C180 40 214 70 206 112 H140 Z M60 126 H170 V150 H70 Z" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 6"/></svg><p>As peças saem do material.</p></div>
+  <div class="nb e-c c-fab en" style="--d:500;left:456px"><small>2</small><h3>Costura</h3><svg viewBox="0 0 260 180"><path d="M20 120 H240 V166 H20 Z" fill="#F1DFC8" stroke="#1A1A1A" stroke-width="5"/><path d="M34 142 H226" stroke="#D3161D" stroke-width="5" stroke-dasharray="14 9"/><path d="M130 10 V128 M112 10 H148 V56 H112 Z" fill="#fff" stroke="#1A1A1A" stroke-width="5"/></svg><p>As peças viram cabedal.</p></div>
+  <div class="nb e-c c-fab en" style="--d:800;left:816px"><small>3</small><h3>Montagem</h3><svg class="sap" viewBox="0 0 640 400"><use href="#cabedal" y="0" width="640" height="320"/><use href="#sola" y="66" width="640" height="320"/></svg><p>O cabedal recebe a sola.</p></div>
+  <div class="nb e-c c-fab en" style="--d:1100;left:1176px"><small>4</small><h3>Acabamento</h3><svg viewBox="0 0 260 180"><path d="M20 60 H240 V170 H20 Z M10 30 H250 V62 H10 Z" fill="#DDE9F4" stroke="#1A1A1A" stroke-width="5"/><path d="M92 118 L120 144 L172 92" fill="none" stroke="#1B8A4F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><p>Limpa, confere e embala.</p></div>
+  <p class="sub cen en" style="--d:1500;top:770px">Cada recorte a mais no desenho <b>passa por essas etapas.</b></p>
+</section>
+
+<section class="slide" id="inovacao" data-nome="Inovação">
+  <h2 class="tt en">Inovar não é <em>só aparência</em></h2>
+  <div class="nb e-c c-ino en" style="--d:200;left:96px;top:235px"><h3>Estética</h3><p>Cor nova na costura.</p></div>
+  <div class="nb e-c c-ino en a" style="--d:400;left:816px;top:235px"><h3>Funcional</h3><p>Palmilha que sai para lavar e secar.</p></div>
+  <div class="nb e-c c-ino en c" style="--d:600;left:96px;top:495px"><h3>Tecnológica</h3><p>Malha feita já no formato, com menos sobra.</p></div>
+  <div class="nb e-c c-ino en v" style="--d:800;left:816px;top:495px"><h3>De forma</h3><p>Abertura larga, que calça sem usar as mãos.</p></div>
+  <p class="sub cen" data-s="1" style="top:765px">Na linha Turno, vale a que <b>melhora o dia de Dani.</b></p>
+</section>
+
+<section class="slide" id="quiz2" data-nome="Quiz 2">
+  <div class="din"><b>V</b>votação</div>
+  <h2 class="tt curto en">Mais <em>um recorte.</em> O que muda?</h2>
+  <div class="nb e-op enx" style="--d:200;top:240px"><b>A</b>Só a aparência</div>
+  <div class="nb e-op enx" style="--d:350;top:385px"><b>B</b>Só o custo do material</div>
+  <div class="nb e-op certa enx" style="--d:500;top:530px"><b>C</b>Aparência, corte, costura, tempo e custo</div>
+  <p class="sub" data-s="1" style="top:695px"><b>C.</b> Mais uma peça para cortar, alinhar e costurar, em todos os 6.000 pares.</p>
+</section>
+
+<section class="slide" id="ato3" data-nome="Parte 3 · Fábrica e dinheiro">
+  <div class="ato-n pop">3</div><h2 class="ato-t en" style="--d:200">A fábrica<br>e o <em>dinheiro</em></h2>
+  <p class="ato-s en" style="--d:400">A ideia é boa. Dá para fazer, no prazo, por esse preço?</p>
+  <div class="ato-f en" style="--d:600"><span>Produção</span><span>Capacidade fabril</span><span>Custo</span><span>Viabilidade técnica</span><span>Viabilidade financeira</span></div>
+</section>
+
+<section class="slide" id="grade" data-nome="O tamanho da linha">
+  <h2 class="tt en">Três modelos viram <em>noventa itens</em></h2>
+  <div class="d-conta en" style="--d:200;top:240px"><div><b>3</b>modelos</div><i>×</i><div><b>3</b>cores</div><i>×</i><div><b>10</b>tamanhos</div><i>=</i><div class="r"><b>90</b>itens</div></div>
+  <p class="sub cen en" style="--d:600;top:480px">6.000 pares ÷ 90 itens = cerca de <b>67 pares de cada.</b></p>
+  <div class="d-conta" data-s="1" style="top:560px"><div><b>2</b>modelos</div><i>×</i><div><b>2</b>cores</div><i>×</i><div><b>10</b>tamanhos</div><i>=</i><div class="ok"><b>40</b>itens</div></div>
+  <p class="sub cen" data-s="1" style="top:785px">Linha enxuta: <b>150 pares de cada.</b> Menos troca na produção, menos sobra na loja.</p>
+</section>
+
+<section class="slide" id="capacidade" data-nome="Capacidade fabril">
+  <h2 class="tt en">A fábrica anda no ritmo <em>da etapa mais lenta</em></h2>
+  <div class="d-bar" style="top:260px"><span>Corte</span><i style="--w:900px;--d:200"></i><b class="en" style="--d:900">600 pares por dia</b></div>
+  <div class="d-bar r" style="top:400px"><span>Costura</span><i style="--w:480px;--d:500"></i><b class="en" style="--d:1200">320 pares por dia</b></div>
+  <div class="d-bar" style="top:540px"><span>Montagem</span><i style="--w:750px;--d:800"></i><b class="en" style="--d:1500">500 pares por dia</b></div>
+  <p class="sub" data-s="1" style="top:705px"><b>Gargalo:</b> a etapa que limita todas as outras. Aqui, a costura.<br><b>Capacidade fabril:</b> quanto a fábrica consegue fazer em um período.</p>
+</section>
+
+<section class="slide" id="prazo" data-nome="Cabe no prazo?">
+  <h2 class="tt en">6.000 pares em 40 dias. <em>Cabe?</em></h2>
+  <div class="nb e-l d-lin en" style="--d:200;top:240px"><span>A costura faz por dia</span><b>320</b></div>
+  <div class="nb e-l d-lin" data-s="1" style="top:370px"><span>Só 40% dela está livre para a Turno</span><b>128</b></div>
+  <div class="nb e-l d-lin" data-s="2" style="top:500px"><span>Em 40 dias úteis</span><b>5.120</b></div>
+  <div class="nb e-l d-lin v" data-s="3" style="top:630px"><span>Para chegar ao pedido, faltam</span><b>880</b></div>
+</section>
+
+<section class="slide" id="preco" data-nome="Do preço ao custo">
+  <h2 class="tt en">O preço manda <em>no custo</em></h2>
+  <div class="nb e-l d-lin en" style="--d:200;top:230px"><span>Preço na loja</span><b>R$ 240</b></div>
+  <div class="nb e-l d-lin" data-s="1" style="top:355px"><span>A loja paga à fábrica</span><b>R$ 120</b></div>
+  <div class="nb e-l d-lin" data-s="2" style="top:480px"><span>Impostos, comissão e frete (25%)</span><b>− R$ 30</b></div>
+  <div class="nb e-l d-lin" data-s="2" style="top:605px"><span>Lucro da fábrica (10%)</span><b>− R$ 12</b></div>
+  <div class="nb e-l d-lin g" data-s="3" style="top:730px"><span>Sobra para fazer o par: <strong>custo-alvo</strong></span><b>R$ 78</b></div>
+</section>
+
+<section class="slide" id="custo" data-nome="O custo do par">
+  <h2 class="tt en">E a Turno custa <em>quanto?</em></h2>
+  <div class="d-pilha" style="left:150px;top:250px"><div class="en" style="--d:900;height:101px;background:#8B8F96;color:#fff">16</div><div class="en" style="--d:600;height:113px;background:var(--azul);color:#fff">18</div><div class="en" style="--d:300;height:327px;background:var(--couro)">52</div></div>
+  <div class="d-meta" data-s="1" style="left:330px;top:300px;width:250px"></div><b class="d-mt" data-s="1" style="left:600px;top:276px">alvo: R$ 78</b>
+  <div class="nb e-l d-cus en" style="--d:900;top:345px"><b>R$ 16</b><span>Custos indiretos: luz, aluguel, manutenção</span></div>
+  <div class="nb e-l d-cus en" style="--d:600;top:465px"><b>R$ 18</b><span>Mão de obra: quem corta, costura e monta</span></div>
+  <div class="nb e-l d-cus en" style="--d:300;top:585px"><b>R$ 52</b><span>Materiais: cabedal, forro, palmilha, sola</span></div>
+  <p class="sub" data-s="1" style="left:760px;top:725px;width:744px">Total: <b>R$ 86.</b> Passou R$ 8 em cada par.</p>
+</section>
+
+<section class="slide" id="matriz" data-nome="Investimento">
+  <h2 class="tt en">Sola exclusiva: <em>vale a pena?</em></h2>
+  <svg class="sap en" style="--d:200;left:96px;top:140px;width:560px;height:280px"><use href="#sola"/></svg>
+  <p class="sub en" style="--d:300;top:430px;width:560px">Exige <b>matrizes</b>, os moldes de metal da sola. Investimento no caso: <b>R$ 90.000.</b></p>
+  <div class="nb e-l d-mat en" style="--d:500;top:250px"><span>Dividido por<br>6.000 pares</span><b class="r">R$ 15 por par</b></div>
+  <div class="nb e-l d-mat" data-s="1" style="top:430px"><span>Dividido por<br>30.000 pares</span><b>R$ 3 por par</b></div>
+  <p class="sub" data-s="2" style="top:690px"><b>Decisão da Turno:</b> usar uma sola que o fornecedor já fabrica. A exclusiva fica para quando a linha vender mais.</p>
+</section>
+
+<section class="slide" id="viabilidade" data-nome="Viabilidade">
+  <h2 class="tt en">Dois <em>“dá para fazer?”</em></h2>
+  <div class="nb e-c a en" style="--d:200;left:96px;top:240px;width:688px;height:440px"><small>VIABILIDADE TÉCNICA</small><h3>A fábrica consegue?</h3><p>Há máquina e gente treinada?</p><p>O fornecedor entrega?</p><p>Cabe na capacidade?</p></div>
+  <div class="nb e-c g" data-s="1" style="left:816px;top:240px;width:688px;height:440px"><small>VIABILIDADE FINANCEIRA</small><h3>A conta fecha?</h3><p>O custo cabe no preço?</p><p>A venda paga o investimento?</p><p>Há dinheiro até a loja pagar?</p></div>
+  <p class="sub cen" data-s="2" style="top:740px">Um “sim” sozinho <b>não aprova o projeto.</b></p>
+</section>
+
+<section class="slide" id="regras" data-nome="Regras">
+  <h2 class="tt en">A lei também <em>entra no projeto</em></h2>
+  <div class="d-etq en" style="--d:200;left:130px;top:250px"><b>COMPOSIÇÃO</b><p>Cabedal<span>couro</span></p><p>Forro<span>têxtil</span></p><p>Sola<span>sintético</span></p></div>
+  <div class="nb e-c en" style="--d:500;left:660px;top:250px;width:844px;height:230px"><h3>Só é couro se for de animal</h3><p>Chamar sintético de “couro” é proibido.</p></div>
+  <div class="nb e-c en" style="--d:800;left:660px;top:510px;width:844px;height:230px"><h3>Etiqueta obrigatória</h3><p>O par informa do que é feito, o tamanho e a origem.</p></div>
+  <span class="fic">Lei 11.211/2005 e Portaria Inmetro 459/2025.</span>
+</section>
+
+<section class="slide" id="decisao" data-nome="A decisão">
+  <div class="din"><b>V</b>votação</div>
+  <h2 class="tt curto en">A Turno não fecha. <em>O que muda?</em></h2>
+  <button class="nb d-op" data-o="a" style="top:230px"><b>A</b><span>Tirar o recorte lateral<small>custo − R$ 3 · costura 20% mais rápida</small></span></button>
+  <button class="nb d-op" data-o="b" style="top:390px"><b>B</b><span>Trocar o material do forro<small>custo − R$ 5</small></span></button>
+  <button class="nb d-op" data-o="c" style="top:550px"><b>C</b><span>Usar sola mais simples<small>custo − R$ 6 · amortece menos</small></span></button>
+  <svg class="sap" id="d-sap" style="left:900px;top:190px;width:500px;height:250px"><use href="#par"/></svg>
+  <div class="nb d-med" id="d-custo" style="top:465px"><span>Custo do par</span><b></b><small>alvo: até R$ 78</small></div>
+  <div class="nb d-med" id="d-prod" style="top:585px"><span>Pares em 40 dias</span><b></b><small>pedido: 6.000</small></div>
+  <div class="nb d-med" id="d-dani" style="top:705px"><span>Dani aguenta o dia?</span><b></b><small>8 horas em pé</small></div>
+  <p class="sub" style="top:725px;width:680px">Clique nas opções e teste combinações.</p>
+</section>
+
+<section class="slide" id="solucao" data-nome="A solução">
+  <h2 class="tt en">Duas mudanças <em>fecham a conta</em></h2>
+  <svg class="sap zoom" style="--d:200;--rec:0;left:96px;top:280px;width:640px;height:320px"><use href="#par"/></svg>
+  <p class="sub cen en" style="--d:400;top:650px;width:640px">Sem recorte, com outro forro<br>e <b>com a sola que Dani precisa.</b></p>
+  <div class="nb d-res g en" style="--d:500;top:240px"><b>R$ 78</b><span>custo do par,<br>dentro do alvo</span></div>
+  <div class="nb d-res g en" style="--d:750;top:420px"><b>6.400</b><span>pares em 40 dias,<br>acima do pedido</span></div>
+  <div class="nb d-res c en" style="--d:1000;top:600px"><b>Preço a pagar</b><span>visual mais simples: a criação compensa na cor</span></div>
+</section>
+
+<section class="slide" id="teia" data-nome="Tudo ligado">
+  <h2 class="tt en">Um recorte mexeu <em>em cinco fatores</em></h2>
+  <svg style="left:96px;top:240px;width:1408px;height:520px" viewBox="0 0 1408 520"><g fill="none" stroke="#1A1A1A" stroke-width="5"><path class="t1" d="M704 260 L220 80"/><path d="M704 260 L1188 80"/><path d="M704 260 L220 440"/><path d="M704 260 L1188 440"/><path d="M704 260 V470"/></g></svg>
+  <div class="d-no r pop" style="--d:200;left:600px;top:420px">Recorte lateral</div>
+  <div class="nb d-no en" style="--d:500;left:116px;top:260px">Processo</div><div class="nb d-no en" style="--d:700;left:1084px;top:260px">Custo</div><div class="nb d-no en" style="--d:900;left:116px;top:620px">Capacidade</div><div class="nb d-no en" style="--d:1100;left:1084px;top:620px">Persona</div><div class="nb d-no en" style="--d:1300;left:600px;top:660px">Tendência</div>
+</section>
+
+<section class="slide" id="ato4" data-nome="Parte 4 · Comitê">
+  <div class="ato-n pop">4</div><h2 class="ato-t en" style="--d:200">Comitê<br>de <em>produto</em></h2>
+  <p class="ato-s en" style="--d:400">A reunião em que a empresa decide o que vira linha. Agora, a mesa é de vocês.</p>
+  <div class="ato-f en" style="--d:600"><span>Um par real</span><span>Quatro papéis</span><span>Uma decisão defendida</span></div>
+</section>
+
+<section class="slide" id="papeis" data-nome="Papéis">
+  <h2 class="tt en">Quem é quem <em>na mesa</em></h2>
+  <div class="nb e-c c-ino a en" style="--d:200;left:96px;top:235px"><h3>Mercado</h3><p>Defende a persona e o preço que ela paga.</p></div>
+  <div class="nb e-c c-ino c en" style="--d:400;left:816px;top:235px"><h3>Criação</h3><p>Defende a identidade e a novidade.</p></div>
+  <div class="nb e-c c-ino en" style="--d:600;left:96px;top:495px"><h3>Fábrica</h3><p>Defende o prazo, o processo e a capacidade.</p></div>
+  <div class="nb e-c c-ino g en" style="--d:800;left:816px;top:495px"><h3>Custos</h3><p>Defende a conta: o par precisa caber no alvo.</p></div>
+  <p class="sub cen en" style="--d:1100;top:765px">Equipe com cinco? <b>A quinta pessoa conduz e registra.</b></p>
+</section>
+
+<section class="slide" id="missao" data-nome="A missão">
+  <h2 class="tt en">Transformem <em>este par</em></h2>
+  <div class="nb a-def en" style="--d:200;top:235px"><b>1</b><span>Escolham um calçado de alguém da equipe</span></div>
+  <div class="nb a-def en" style="--d:400;top:380px"><b>2</b><span>Definam um novo público para ele</span></div>
+  <div class="nb a-def en" style="--d:600;top:525px"><b>3</b><span>Mudem três coisas, com motivo</span></div>
+  <div class="nb a-def en" style="--d:800;top:670px"><b>4</b><span>Digam quais fatores cada mudança afeta</span></div>
+</section>
+
+<section class="slide" id="relogio" data-nome="Tempo">
+  <div class="din"><b>T</b>tempo</div>
+  <h2 class="tt curto en">Trinta minutos <em>de reunião</em></h2>
+  <div class="e-tempo a enx" style="--d:200;left:96px;width:460px"><b>10 min</b>analisar o par</div>
+  <div class="e-tempo c enx" style="--d:500;left:570px;width:560px"><b>15 min</b>decidir as mudanças</div>
+  <div class="e-tempo v enx" style="--d:800;left:1144px;width:360px"><b>5 min</b>ensaiar</div>
+  <p class="sub en" style="--d:1100;top:690px">Registrem na ficha, à mão. O desenho pode ser simples: <b>ele precisa mostrar o que mudou.</b></p>
+</section>
+
+<section class="slide" id="virada" data-nome="A virada">
+  <div class="din"><b>R</b>roleta</div>
+  <h2 class="tt curto en">Chegou <em>uma notícia</em></h2>
+  <div class="nb e-l e-vir en" style="--d:200;top:235px"><b>1</b><span>A loja só aceita o par por R$ 210.</span></div>
+  <div class="nb e-l e-vir en" style="--d:350;top:355px"><b>2</b><span>O fornecedor do cabedal atrasou 20 dias.</span></div>
+  <div class="nb e-l e-vir en" style="--d:500;top:475px"><b>3</b><span>A costura perdeu um quarto da equipe.</span></div>
+  <div class="nb e-l e-vir en" style="--d:650;top:595px"><b>4</b><span>O pedido mudou para uma região muito quente.</span></div>
+  <p class="sub" style="top:750px">Sorteiem de 1 a 4. Vocês têm <b>cinco minutos para refazer a decisão.</b></p>
+</section>
+
+<section class="slide" id="defesa" data-nome="A defesa">
+  <div class="din"><b>G</b>placar</div>
+  <h2 class="tt curto en">Dois minutos <em>para defender</em></h2>
+  <div class="nb e-fala enx" style="--d:200;left:96px;top:240px"><p>“Mudamos <u>o quê</u></p><p>porque a persona <u>precisa de…</u></p><p>Isso afeta <u>estes fatores</u></p><p>e abrimos mão de <u>…</u>”</p></div>
+  <div class="nb e-pt en" style="--d:500;top:240px"><b>+1</b>Motivo ligado à persona</div>
+  <div class="nb e-pt en" style="--d:700;top:410px"><b>+1</b>Citou três fatores afetados</div>
+  <div class="nb e-pt en" style="--d:900;top:580px"><b>+1</b>Assumiu o que perdeu</div>
+</section>
+
+<section class="slide" id="checagem" data-nome="Checagem">
+  <div class="din"><b>R</b>roleta</div>
+  <h2 class="tt curto en">Sem consultar <em>a ficha</em></h2>
+  <div class="nb e-q en" style="--d:100;top:225px">Público-alvo e persona: qual é a pessoa?<span data-s="1">Persona</span></div>
+  <div class="nb e-q en" style="--d:200;top:347px">Como se chama a etapa que limita a fábrica?<span data-s="2">Gargalo</span></div>
+  <div class="nb e-q en" style="--d:300;top:469px">O preço cabe, mas falta máquina. O que falhou?<span data-s="3">Viabilidade técnica</span></div>
+  <div class="nb e-q en" style="--d:400;top:591px">Macrotendência ou modismo: qual dura anos?<span data-s="4">Macrotendência</span></div>
+  <div class="nb e-q en" style="--d:500;top:713px">O que sobra do preço para fazer o par?<span data-s="5">Custo-alvo</span></div>
+</section>
+
+<section class="slide" id="saida" data-nome="O que fica">
+  <h2 class="tt en">Projetar é <em>equilibrar</em></h2>
+  <div class="e-tri a en" style="--d:200;left:96px">A pessoa quer</div><div class="e-tri c en" style="--d:450;left:576px">A fábrica faz</div><div class="e-tri g en" style="--d:700;left:1056px">A conta fecha</div>
+  <div class="nb e-c en" style="--d:1000;left:96px;top:550px;width:1408px;height:170px"><small>PRÓXIMA AULA</small><p style="font-size:38px;color:var(--ink)">Os limites do projeto: o que entra, até quando e com quanto dinheiro.</p></div>
+</section>
+
+<section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+  <h2 class="a-capa en" style="top:170px;width:700px">Até a<br><em>próxima</em></h2>
+  <svg class="sap zoom" style="--d:200;--rec:0;left:770px;top:250px;width:740px;height:370px"><use href="#par"/></svg>
+  <p class="sub en" style="--d:500;top:640px;width:700px">Separem um calçado usado. Vamos abrir um par na aula 03.</p>
+  <p class="sub en" style="--d:700;top:780px;font-size:24px">Motor de apresentação criado por Igor Cacerez.</p>
+</section>
+
+<img class="marca" src="senai.png" alt="SENAI">
+</div>
+<script src="deck.js?v=2"></script>
+<script>
+;(()=>{
+// passo atual no slide, para o CSS reagir
+addEventListener('deck:passo', e => { e.detail.slide.dataset.p = e.detail.passo; });
+// lugar reservado: contorno tracejado dos cartoes que ainda vao entrar, para o slide nao abrir vazio
+document.querySelectorAll('.slide > .nb[data-s]').forEach(e => { const g = e.cloneNode(false); g.removeAttribute('data-s'); g.classList.remove('on'); g.classList.add('a-gh'); g.setAttribute('aria-hidden', 'true'); e.before(g); });
+})();
+;(()=>{
+// decisao: liga e desliga as tres mudancas e recalcula custo, producao e conforto
+const s = document.getElementById('decisao'), ops = [...s.querySelectorAll('.d-op')];
+const mede = (id, txt, ok) => { const e = document.getElementById(id); e.querySelector('b').textContent = txt; e.classList.toggle('ok', ok); };
+function calcula() {
+  const l = o => s.querySelector(`[data-o="${o}"]`).classList.contains('lig');
+  const custo = 86 - (l('a') ? 3 : 0) - (l('b') ? 5 : 0) - (l('c') ? 6 : 0);
+  const pares = 128 / (l('a') ? .8 : 1) * 40;
+  mede('d-custo', 'R$ ' + custo, custo <= 78);
+  mede('d-prod', pares.toLocaleString('pt-BR'), pares >= 6000);
+  mede('d-dani', l('c') ? 'Não' : 'Sim', !l('c'));
+  const sap = document.getElementById('d-sap').style;
+  sap.setProperty('--rec', l('a') ? 0 : 1); sap.setProperty('--forro', l('b') ? '#DDE9F4' : '#F1DFC8');
+}
+ops.forEach(b => b.addEventListener('click', () => { b.classList.toggle('lig'); b.setAttribute('aria-pressed', b.classList.contains('lig')); b.blur(); calcula(); }));
+Deck.on('decisao', { entra() { ops.forEach(b => b.classList.remove('lig')); calcula(); } });
+calcula();
+
+})();
+</script>
+</body>
+</html>

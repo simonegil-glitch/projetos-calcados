@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 03 · O par aberto</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="deck.css?v=2">
+<style>
+:root {
+  --papel: #F5F4F0; --acento: #D3161D; --acento2: #FBE3E1; --azul: #1D5C9E; --azul2: #DDE9F4;
+  --couro: #C68A4E; --couro2: #F1DFC8; --verde: #1B8A4F; --verde2: #D3EDDD; --ink: #1A1A1A; --giz: #E9E7E0;
+  --borda: 3px solid var(--ink); --grade: rgba(29, 92, 158, .07);
+}
+.slide > h1, .slide > h2, .slide > h3, .slide > p { margin: 0; }
+.slide p { text-wrap: balance; }
+.marca { position: absolute; right: 96px; top: 26px; width: 122px; z-index: 25; pointer-events: none; }
+.stage.geral .marca { display: none; }
+.hud .d { right: 240px; } .hud .e i, .hud .mk.b { display: none; }
+
+.tt { left: 96px; top: 92px; width: 1408px; font: 400 76px/1.18 var(--tit); text-transform: uppercase; color: var(--ink); }
+.tt.curto { width: 1150px; }
+.tt em, .pg em, .ato-t em { font-style: normal; color: var(--acento); }
+.sub { left: 96px; width: 1408px; font: 600 32px/1.35 var(--txt); color: var(--tinta2); }
+.sub b { color: var(--ink); font-weight: 800; }
+.cen { text-align: center; }
+.nb { background: #fff; border: var(--borda); border-radius: 10px; }
+.pg { left: 96px; top: 250px; width: 1408px; font: 400 116px/1.16 var(--tit); text-transform: uppercase; text-align: center; }
+.din { right: 96px; top: 104px; display: flex; gap: 10px; align-items: center; padding: 10px 16px; background: var(--ink); color: #fff; border-radius: 999px; font: 700 18px/1 var(--mono); letter-spacing: .1em; }
+.din b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #fff; color: var(--ink); }
+.fic { right: 96px; bottom: 58px; font: 600 20px/1 var(--txt); color: #5A5E66; }
+
+.ato-n { left: 96px; top: 170px; font: 400 420px/.95 var(--tit); color: var(--acento); }
+.ato-t { left: 480px; top: 200px; width: 1024px; font: 400 150px/1.12 var(--tit); text-transform: uppercase; }
+.ato-s { left: 486px; top: 570px; width: 1000px; font: 600 34px/1.35 var(--txt); color: var(--tinta2); }
+.ato-f { left: 96px; top: 730px; width: 1408px; display: flex; gap: 14px; flex-wrap: wrap; }
+.ato-f span { padding: 14px 22px; background: #fff; border: 2px solid var(--ink); border-radius: 8px; font: 700 26px/1 var(--txt); }
+
+/* cartao com titulo e texto */
+.e-c { padding: 30px 32px; display: flex; flex-direction: column; gap: 16px; }
+.e-c h3 { margin: 0; font: 400 46px/1.15 var(--tit); text-transform: uppercase; }
+.e-c p { margin: 0; font: 600 30px/1.35 var(--txt); color: var(--tinta2); }
+.e-c small { font: 700 22px/1 var(--mono); color: var(--acento); }
+.v { background: var(--acento2); } .a { background: var(--azul2); } .c { background: var(--couro2); } .g { background: var(--verde2); }
+
+/* linha de tabela */
+.e-l { left: 96px; width: 1408px; display: grid; align-items: center; padding: 0 34px; font: 600 30px/1.3 var(--txt); }
+.e-l b { font: 400 44px/1.15 var(--tit); text-transform: uppercase; }
+
+/* quiz */
+.e-op { left: 96px; width: 1408px; height: 122px; display: flex; align-items: center; gap: 28px; padding: 0 30px; font: 700 34px/1.25 var(--txt); transition: background .4s, opacity .4s; }
+.e-op b { display: grid; place-items: center; width: 70px; height: 70px; flex: none; border-radius: 10px; background: var(--ink); color: #fff; font: 400 42px/1 var(--tit); }
+.slide[data-p="1"] .e-op.certa { background: var(--verde2); } .slide[data-p="1"] .e-op.certa b { background: var(--verde); }
+.slide[data-p="1"] .e-op:not(.certa) { opacity: .4; }
+
+/* pergunta e resposta */
+.e-q { left: 96px; width: 1408px; height: 106px; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 0 30px; font: 700 34px/1.2 var(--txt); }
+.e-q span { flex: none; padding: 14px 22px; background: var(--verde2); border: 2px solid var(--ink); border-radius: 8px; font: 800 30px/1.1 var(--txt); }
+
+/* numero grande */
+.e-n { font: 400 120px/1.1 var(--tit); color: var(--ink); white-space: nowrap; }
+.e-n.r { color: var(--acento); } .e-n.ok { color: var(--verde); }
+.sap { display: block; overflow: visible; }
+
+
+/* Parte A */
+.a-capa { left: 96px; top: 170px; width: 760px; font: 400 142px/1.24 var(--tit); text-transform: uppercase; }
+.a-capa em, .a-def em { font-style: normal; color: var(--acento); }
+.a-dec { width: 260px; height: 60px; display: grid; place-items: center; background: var(--azul2); border: 2px solid var(--azul); border-radius: 8px; font: 700 32px/1 var(--txt); }
+.a-def { left: 96px; width: 1408px; height: 124px; display: flex; align-items: center; gap: 34px; padding: 0 36px; font: 700 42px/1.2 var(--txt); }
+.a-def b { font: 400 72px/1 var(--tit); width: 44px; }
+.a-pares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; height: 200px; }
+.a-pares svg { width: 190px; height: 95px; overflow: visible; }
+.a-lin { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 6px 0; }
+.a-lin svg { width: 176px; height: 84px; overflow: visible; }
+.a-col { display: flex; flex-direction: column; gap: 14px; margin: 24px 0; }
+.a-col i { font: 700 30px/1 var(--txt); background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 19px 24px; }
+.a-fat { top: 230px; width: 448px; height: 590px; padding: 26px; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; gap: 14px; }
+.a-fat h3 { margin: 0 0 8px; font: 400 48px/1.15 var(--tit); text-transform: uppercase; }
+.a-fat i { font: 700 30px/1.15 var(--txt); background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 17px 20px; }
+.a-ped { padding: 16px 40px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.a-ped p { margin: 0; display: grid; grid-template-columns: 220px 1fr; align-items: center; font: 700 34px/1.25 var(--txt); padding: 12px 0; border-bottom: 2px solid var(--giz); }
+.a-ped p:last-child { border: 0; }
+.a-ped small { font: 700 22px/1.2 var(--mono); color: var(--acento); }
+.a-gh { background: none !important; border: 3px dashed rgba(26, 26, 26, .16) !important; }
+
+
+/* Parte B */
+.b-vaga { width: 210px; height: 210px; border-radius: 50%; border: 5px dashed var(--acento); display: grid; place-items: center; text-align: center; font: 800 30px/1.2 var(--txt); color: var(--acento); }
+.b-t { left: 96px; width: 1408px; height: 170px; display: grid; grid-template-columns: 370px 1fr; row-gap: 16px; align-items: center; }
+.b-t b { font: 400 50px/1.1 var(--tit); text-transform: uppercase; }
+.b-t i { width: var(--w); height: 72px; display: flex; align-items: center; padding: 0 24px; border-radius: 8px; color: #fff; font: 800 30px/1 var(--txt); transform-origin: left; animation: b-abre .9s var(--ease) both; animation-delay: calc(var(--d) * 1ms); }
+.b-t span { grid-column: 2; font: 600 30px/1.3 var(--txt); color: var(--tinta2); }
+@keyframes b-abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.b-tr { grid-template-columns: 520px 110px 1fr; height: 118px; font-weight: 700; font-size: 34px; }
+.b-tr b { color: var(--acento); font-family: var(--txt); font-weight: 800; }
+.b-polo { font: 600 30px/1.2 var(--txt); display: grid; grid-template-columns: 170px 1fr; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 12px 20px; }
+.b-polo b { font: 400 38px/1.1 var(--tit); }
+
+
+/* Parte C */
+.c-peca { transition: translate 1s var(--ease); overflow: visible; translate: 0 60px; }
+.slide[data-p="1"] .c-peca { translate: -234px -10px; }
+.slide[data-p="1"] .c-peca.p2 { translate: -234px 110px; }
+.slide[data-p="1"] .c-peca.p3 { translate: -234px 210px; }
+.c-leg { left: 800px; width: 704px; height: 110px; padding: 0 26px; border-left: 8px solid var(--acento); background: #fff; display: grid; grid-template-columns: 220px 1fr; align-items: center; font: 600 30px/1.25 var(--txt); }
+.c-leg b { font: 400 46px/1.1 var(--tit); text-transform: uppercase; }
+.c-mat { grid-template-columns: 420px 440px 1fr; column-gap: 24px; height: 140px; }
+.c-mat b { display: flex; align-items: center; gap: 22px; font-size: 38px; line-height: 1.3; }
+.c-mat span, .c-leg { text-wrap: balance; }
+.c-mat i { width: 84px; height: 84px; flex: none; border: 3px solid var(--ink); border-radius: 8px; }
+.c-mat i.tec { background: repeating-linear-gradient(0deg, #4F6F8F 0 6px, transparent 6px 12px), repeating-linear-gradient(90deg, #86A2BD 0 6px, #C9D8E6 6px 12px); }
+.c-amo { width: 400px; height: 510px; background: #fff; border: var(--borda); padding: 26px; display: flex; flex-direction: column; gap: 20px; rotate: -2deg; }
+.c-amo i { flex: 1; background: radial-gradient(circle at 30% 30%, #D9A066, #A96E37); border: 3px solid var(--ink); clip-path: polygon(0 3%, 4% 0, 8% 3%, 12% 0, 16% 3%, 20% 0, 24% 3%, 28% 0, 32% 3%, 36% 0, 40% 3%, 44% 0, 48% 3%, 52% 0, 56% 3%, 60% 0, 64% 3%, 68% 0, 72% 3%, 76% 0, 80% 3%, 84% 0, 88% 3%, 92% 0, 96% 3%, 100% 0, 100% 100%, 0 100%); }
+.c-amo b { font: 700 28px/1 var(--mono); text-align: center; }
+.c-for { left: 550px; width: 954px; height: 116px; grid-template-columns: 330px 1fr; }
+.c-et { width: 316px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; font: 800 34px/1.1 var(--txt); }
+.c-et small { font: 600 22px/1.1 var(--txt); color: var(--tinta2); }
+.c-fab { top: 240px; width: 328px; height: 490px; padding: 26px; }
+.c-fab svg { width: 270px; height: 180px; }
+.c-ino { width: 688px; height: 235px; justify-content: center; }
+
+
+/* Parte D */
+.d-conta { left: 96px; width: 1408px; height: 220px; display: flex; align-items: center; justify-content: space-between; }
+.d-conta div { width: 260px; height: 210px; background: #fff; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 700 32px/1 var(--txt); }
+.d-conta b { font: 400 110px/1.1 var(--tit); }
+.d-conta i { font: 800 60px/1 var(--txt); }
+.d-conta .r { background: var(--acento2); } .d-conta .r b { color: var(--acento); } .d-conta .ok { background: var(--verde2); } .d-conta .ok b { color: var(--verde); }
+.d-bar { left: 96px; width: 1408px; height: 104px; display: flex; align-items: center; gap: 24px; }
+.d-bar span { width: 220px; font: 800 38px/1 var(--txt); }
+.d-bar i { width: var(--w); height: 90px; background: var(--azul); border-radius: 8px; animation: d-abre .9s var(--ease) both; animation-delay: calc(var(--d) * 1ms); }
+.d-bar.r i { background: var(--acento); }
+.d-bar b { font: 800 30px/1.15 var(--txt); white-space: nowrap; }
+@keyframes d-abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.d-lin { grid-template-columns: 1fr 320px; height: 108px; font-weight: 700; font-size: 36px; }
+.d-lin > b { font-size: 68px; line-height: 1; text-align: right; white-space: nowrap; }
+.d-pilha { width: 390px; }
+.d-pilha div { border: var(--borda); display: grid; align-items: center; padding-left: 44px; font: 400 60px/1 var(--tit); margin-top: -3px; }
+.d-meta { height: 0; border-top: 6px dashed var(--verde); }
+.d-mt { font: 800 34px/1.3 var(--txt); color: var(--verde); }
+.d-cus { left: 760px; width: 744px; height: 106px; grid-template-columns: 170px 1fr; padding: 0 26px; font-size: 28px; }
+.d-mat { left: 730px; width: 774px; height: 150px; grid-template-columns: 1fr 380px; font-weight: 700; font-size: 32px; }
+.d-mat b { text-align: right; font-size: 54px; } .d-mat b.r { color: var(--acento); }
+.d-etq { width: 430px; height: 480px; padding: 34px; background: #fff; border: var(--borda); border-radius: 24px 24px 6px 6px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.d-etq b { font: 700 32px/1 var(--mono); text-align: center; }
+.d-etq p { margin: 0; display: flex; justify-content: space-between; font: 700 32px/1 var(--txt); border-top: 2px solid var(--ink); padding-top: 24px; }
+.d-etq span { color: var(--acento); }
+.d-op { left: 96px; width: 700px; height: 138px; display: flex; align-items: center; gap: 24px; padding: 0 26px; text-align: left; cursor: pointer; font: 700 34px/1.2 var(--txt); transition: background .3s; }
+.d-op b { display: grid; place-items: center; width: 68px; height: 68px; flex: none; border-radius: 10px; background: var(--ink); color: #fff; font: 400 40px/1 var(--tit); }
+.d-op small { display: block; margin-top: 8px; font: 600 25px/1.2 var(--txt); color: var(--tinta2); }
+.d-op.lig { background: var(--azul2); } .d-op.lig b { background: var(--azul); }
+.d-med { left: 830px; width: 674px; height: 108px; display: grid; grid-template-columns: 1fr 200px; align-items: center; padding: 8px 26px; font: 700 30px/1.15 var(--txt); transition: background .4s; background: var(--acento2); }
+.d-med b { grid-row: 1 / 3; grid-column: 2; text-align: right; font: 400 60px/1 var(--tit); color: var(--acento); }
+.d-med small { font: 600 24px/1.1 var(--txt); color: var(--tinta2); }
+.d-med.ok { background: var(--verde2); } .d-med.ok b { color: var(--verde); }
+.d-res { left: 790px; width: 714px; height: 160px; display: grid; grid-template-columns: 290px 1fr; gap: 20px; align-items: center; padding: 0 32px; font: 700 30px/1.3 var(--txt); }
+.d-res b { font: 400 76px/1.1 var(--tit); white-space: nowrap; } .d-cus span, .d-res span { text-wrap: balance; }
+.d-res:last-child b { font-size: 46px; }
+.d-no { width: 400px; height: 120px; display: grid; place-items: center; font: 800 38px/1 var(--txt); }
+.d-no.r { background: var(--acento); color: #fff; border-radius: 10px; }
+
+
+/* Parte E */
+.e-tempo { top: 260px; height: 370px; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font: 700 34px/1.2 var(--txt); }
+.e-tempo b { font: 400 100px/1.1 var(--tit); }
+.e-vir { grid-template-columns: 90px 1fr; height: 104px; font-weight: 700; font-size: 36px; }
+.e-vir b { font-size: 62px; color: var(--acento); }
+.e-fala { width: 800px; height: 510px; padding: 0 44px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.e-fala p { margin: 0; font: 700 40px/1.25 var(--txt); }
+.e-fala u { text-decoration: none; background: var(--acento2); padding: 4px 14px; border-radius: 6px; }
+.e-pt { left: 930px; width: 574px; height: 150px; display: flex; align-items: center; gap: 28px; padding: 0 28px; font: 700 32px/1.25 var(--txt); }
+.e-pt b { font: 400 80px/1 var(--tit); color: var(--acento); }
+.e-tri { top: 250px; width: 448px; height: 250px; border: var(--borda); border-radius: 10px; display: grid; place-items: center; font: 400 64px/1.15 var(--tit); text-transform: uppercase; }
+
+/* ajustes do kit */
+.e-c p { font-size: var(--fp, 30px); }
+.e-c p b { color: var(--ink); font-weight: 800; }
+.e-l span { text-wrap: balance; }
+.d-bar i { min-width: 6px; }
+.x-g text, .sap text { font-family: var(--txt); font-weight: 700; fill: var(--ink); }
+
+/* cenas prontas, 2a leva */
+.x-bt { left: 96px; width: 480px; display: flex; align-items: center; gap: 22px; padding: 0 24px; text-align: left; cursor: pointer; font: 700 32px/1.15 var(--txt); color: var(--ink); transition: background .3s, translate .3s; }
+.x-bt b { font: 400 44px/1 var(--tit); color: var(--acento); width: 34px; flex: none; } .x-bt.lig { background: var(--ink); color: #fff; translate: 14px 0; } .x-bt.lig b { color: #fff; }
+.x-pn { left: 640px; top: 235px; width: 864px; height: 560px; padding: 44px 48px; justify-content: center; gap: 24px; --fp: 38px; opacity: 0; translate: 30px 0; transition: opacity .35s, translate .45s var(--ease); pointer-events: none; } .x-pn.lig { opacity: 1; translate: 0; }
+.x-pn h3 { font-size: 64px; } .x-pn:not(.lig) { visibility: hidden; }
+.x-ct { left: 96px; width: 760px; padding: 14px 30px; display: flex; flex-direction: column; justify-content: space-evenly; font: 700 30px/1.2 var(--txt); } .x-ct span { display: flex; justify-content: space-between; align-items: center; } .x-ct b { font: 400 50px/1 var(--tit); color: var(--azul); white-space: nowrap; }
+.x-ct input { width: 100%; height: 34px; accent-color: var(--acento); cursor: pointer; margin: 0; }
+.x-rs { left: 890px; width: 614px; padding: 10px 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px; font: 700 30px/1.2 var(--txt); transition: background .3s; } .x-rs b { font: 400 58px/1 var(--tit); white-space: nowrap; } .x-rs.ok { background: var(--verde2); } .x-rs.ruim { background: var(--acento2); } .x-rs.ruim b { color: var(--acento); }
+.x-br { left: 96px; width: 1408px; display: flex; align-items: center; gap: 24px; } .x-br span { width: 300px; flex: none; font: 700 32px/1.15 var(--txt); } .x-br i { height: 100%; border-radius: 8px; flex: none; animation: d-abre .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); } .x-br b { font: 800 30px/1.15 var(--txt); white-space: nowrap; }
+.x-sq { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 14px; padding: 12px; font: 600 27px/1.25 var(--txt); color: var(--tinta2); text-wrap: balance; } .x-sq b { font: 400 42px/1.1 var(--tit); text-transform: uppercase; color: var(--ink); }
+.x-dc { background: #fff; border: var(--borda); border-top: 18px solid var(--cd); padding: 24px 40px; display: flex; flex-direction: column; justify-content: space-evenly; } .x-dc h3 { margin: 0; font: 400 42px/1.15 var(--tit); text-transform: uppercase; } .x-dc p { margin: 0; font: 700 30px/1.3 var(--txt); border-bottom: 2px solid var(--giz); padding-bottom: 10px; } .x-dc small { display: block; font: 700 20px/1.3 var(--mono); color: var(--acento); }
+.x-bl { padding: 30px 38px; font-weight: 700; line-height: 1.3; font-family: var(--txt); text-wrap: balance; } .x-bl.e { border-radius: 30px 30px 30px 0; } .x-bl.d { border-radius: 30px 30px 0 30px; } .x-bl em { font-style: normal; color: var(--acento); }
+.x-ex { background: #fff; border: var(--borda); border-radius: 10px; } .x-ex i, .x-ex u { position: absolute; background: var(--ink); } .x-ex i { left: 0; right: 0; top: 50%; height: 3px; } .x-ex u { top: 0; bottom: 0; left: 50%; width: 3px; } .x-ex span { position: absolute; font: 700 26px/1.1 var(--txt); color: var(--tinta2); }
+.x-pt { width: 180px; display: flex; flex-direction: column; align-items: center; gap: 6px; font: 700 26px/1.1 var(--txt); text-align: center; } .x-pt i { width: 34px; height: 34px; border: 3px solid var(--ink); border-radius: 50%; }
+.x-gr { background-image: linear-gradient(90deg, #cfcdc6 2px, transparent 2px); border-right: 2px solid #cfcdc6; } .x-gl { left: 96px; display: flex; align-items: center; font: 700 30px/1.1 var(--txt); } .x-gb { display: grid; place-items: center; border: var(--borda); border-radius: 8px; font: 800 26px/1 var(--txt); color: #fff; white-space: nowrap; } .x-gt { text-align: center; font: 700 22px/1 var(--mono); }
+.ato-w { left: 480px; top: 200px; width: 1024px; display: flex; flex-direction: column; gap: 34px; } .ato-w > * { position: static !important; margin: 0; width: auto; } .ato-w .ato-s { padding-left: 6px; max-width: 1000px; text-wrap: balance; }
+.a-def b { font-size: 62px; }
+
+
+/* Aula 03 · bancada: par em corte, camadas e secoes */
+.pz { animation: z-in .7s var(--ease) both; animation-delay: calc(var(--d) * 1ms); } @keyframes z-in { from { opacity: 0; } }
+.g-n { width: 464px; height: 62px; display: flex; align-items: center; gap: 20px; font: 700 34px/1.2 var(--txt); border-bottom: 3px solid var(--giz); padding-bottom: 8px; } .g-n b { font: 400 44px/1 var(--tit); color: var(--acento); width: 36px; }
+#outros .e-c, #outros .a-gh { padding: 22px 26px; } #outros .e-c { gap: 10px; }
+.ec b { font-size: 34px; } .e-l span:nth-child(2) { }
+.estica { animation: z-est 2.6s ease-in-out .9s 3; transform-origin: center; } @keyframes z-est { 50% { transform: scaleX(1.32); } }
+.corta { stroke-dashoffset: 0; animation: z-corta 1.4s var(--ease) .8s both; } @keyframes z-corta { from { clip-path: inset(-20px 100% -20px 0); } to { clip-path: inset(-20px 0 -20px 0); } }
+
+</style>
+</head>
+<body data-titulo="Projetos · Aula 03" data-tema="papel">
+<div id="stage">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cabedal" viewBox="0 0 640 320" overflow="visible">
+    <path d="M244 100 L286 62 L304 78 L276 126 Z" fill="var(--forro,#F1DFC8)" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M70 232 C56 190 58 138 76 104 C84 90 104 88 116 100 C142 126 194 128 226 112 L268 84 C306 126 366 148 430 160 C512 174 566 192 572 232 Z" fill="var(--cab,#C68A4E)" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M430 160 C512 174 566 192 572 232 H452 C436 208 428 184 430 160 Z" fill="var(--bico,#A96E37)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M70 232 C58 196 58 160 66 128 C104 142 130 184 132 232 Z" fill="var(--bico,#A96E37)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+    <g style="opacity:var(--rec,1)"><path d="M238 106 L268 84 C284 102 304 116 326 126 L338 232 H226 Z" fill="var(--sela,#7C4A22)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><path d="M248 114 L268 98 C282 112 298 124 316 132 L326 222 H238 Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/></g>
+    <path d="M442 172 C442 190 448 208 460 224 M78 140 C106 156 120 190 122 224" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <path d="M262 124 L306 92 M288 144 L334 112 M320 158 L364 130" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M262 124 L306 92 M288 144 L334 112 M320 158 L364 130" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0" opacity=".85"/>
+  </symbol>
+  <symbol id="sola" viewBox="0 0 640 320" overflow="visible">
+    <path d="M58 232 H584 C594 232 596 246 590 258 C582 276 566 282 540 282 H94 C66 282 50 262 58 232 Z" fill="#fff" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M56 258 H590 C582 276 566 282 540 282 H94 C74 282 60 272 56 258 Z" fill="#8B8F96" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="par" viewBox="0 0 640 320" overflow="visible"><use href="#cabedal" width="640" height="320"/><use href="#sola" width="640" height="320"/></symbol>
+</svg>
+
+<section class="slide" id="capa" data-nome="Capa" data-sem-hud>
+<h1 class="a-capa en">O par<br><em>aberto</em></h1>
+<p class="sub en" style="--d:300;top:610px;width:640px"><b>Revisão na bancada</b><br>Projetos · Aula 03<br>Técnico em Design de Calçados</p>
+<svg class="sap zoom" style="--d:200;left:800px;top:150px;width:700px;height:620px;" viewBox="20 40 620 500"><use href="#cabedal" y="0" width="640" height="320"/><path d="M78 332 C76 318 96 314 130 316 C260 324 420 314 540 318 C566 320 572 326 568 336 H86 Z" fill="#DDE9F4" stroke="#1A1A1A" stroke-width="5"/><path d="M170 398 C240 384 320 392 392 402 V414 C320 406 240 398 170 412 Z" fill="#1A1A1A"/><use href="#sola" y="230" width="640" height="320"/></svg>
+</section>
+<section class="slide" id="retomada" data-nome="Retomada">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">Da aula <em>passada</em></h2>
+<div class="nb e-q en" style="--d:100;top:225px">O que o projeto entrega, com limite escrito?<span data-s="1">Escopo</span></div>
+<div class="nb e-q en" style="--d:200;top:365px">Por que o calendário anda de trás para a frente?<span data-s="2">A loja tem data</span></div>
+<div class="nb e-q en" style="--d:300;top:505px">Se ninguém escolhe o corte, o que some?<span data-s="3">O teste</span></div>
+</section>
+<section class="slide" id="hoje" data-nome="O que muda hoje">
+<h2 class="tt en">Vocês já sabem <em>os nomes</em></h2>
+<div class="nb e-c  en" style="--d:200;left:96px;top:240px;width:688px;height:300px;--fp:38px;"><small>ANTES</small><h3>Como se chama?</h3><p>Vocês pesquisaram tipos, materiais e fabricação.</p></div>
+<div class="nb e-c v" data-s="1" style="left:816px;top:240px;width:688px;height:300px;--fp:38px;"><small>HOJE</small><h3>Por que está ali?</h3><p>Cada parte é uma decisão de função, custo e processo.</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:620px;width:1408px;">Quem projeta não decora a peça. <b>Defende a peça.</b></p>
+</section>
+<section class="slide" id="diagnostico" data-nome="Diagnóstico">
+<div class="din"><b>T</b>tempo</div><h2 class="tt curto en">Oito nomes, <em>sem consultar</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:250px;width:900px;height:450px;" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/><g class="pz" style="--d:420"><circle cx="510" cy="200" r="17" fill="#fff" stroke="#D3161D" stroke-width="4"/><text x="510" y="207" text-anchor="middle" font-size="20">1</text></g><g class="pz" style="--d:540"><circle cx="400" cy="196" r="17" fill="#fff" stroke="#D3161D" stroke-width="4"/><text x="400" y="203" text-anchor="middle" font-size="20">2</text></g><g class="pz" style="--d:660"><circle cx="282" cy="186" r="17" fill="#fff" stroke="#D3161D" stroke-width="4"/><text x="282" y="193" text-anchor="middle" font-size="20">3</text></g><g class="pz" style="--d:780"><circle cx="338" cy="128" r="17" fill="#fff" stroke="#D3161D" stroke-width="4"/><text x="338" y="135" text-anchor="middle" font-size="20">4</text></g><g class="pz" style="--d:900"><circle cx="285" cy="82" r="17" fill="#fff" stroke="#D3161D" stroke-width="4"/><text x="285" y="89" text-anchor="middle" font-size="20">5</text></g><g class="pz" style="--d:1020"><circle cx="94" cy="186" r="17" fill="#fff" stroke="#D3161D" stroke-width="4"/><text x="94" y="193" text-anchor="middle" font-size="20">6</text></g><g class="pz" style="--d:1140"><circle cx="200" cy="245" r="17" fill="#fff" stroke="#D3161D" stroke-width="4"/><text x="200" y="252" text-anchor="middle" font-size="20">7</text></g><g class="pz" style="--d:1260"><circle cx="440" cy="270" r="17" fill="#fff" stroke="#D3161D" stroke-width="4"/><text x="440" y="277" text-anchor="middle" font-size="20">8</text></g></svg>
+<div class="nb e-c en" style="--d:1300;left:1060px;top:290px;width:444px;height:330px;--fp:36px"><h3>4 minutos</h3><p>Folha, caneta, individual.</p><p>Na dúvida, escrevam a função.</p></div>
+<p class="sub cen en" style="--d:1500;left:96px;top:750px;width:1408px;">Quem lembrar da função e esquecer o nome <b>já está na metade.</b></p>
+</section>
+<section class="slide" id="gabarito" data-nome="Gabarito">
+<h2 class="tt en">Quantos <em>vocês acertaram?</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:250px;width:900px;height:450px;" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/><g class="pz" style="--d:420"><circle cx="510" cy="200" r="17" fill="#fff" stroke="#D3161D" stroke-width="4"/><text x="510" y="207" text-anchor="middle" font-size="20">1</text></g><g class="pz" style="--d:540"><circle cx="400" cy="196" r="17" fill="#fff" stroke="#D3161D" stroke-width="4"/><text x="400" y="203" text-anchor="middle" font-size="20">2</text></g><g class="pz" style="--d:660"><circle cx="282" cy="186" r="17" fill="#fff" stroke="#D3161D" stroke-width="4"/><text x="282" y="193" text-anchor="middle" font-size="20">3</text></g><g class="pz" style="--d:780"><circle cx="338" cy="128" r="17" fill="#fff" stroke="#D3161D" stroke-width="4"/><text x="338" y="135" text-anchor="middle" font-size="20">4</text></g><g class="pz" style="--d:900"><circle cx="285" cy="82" r="17" fill="#fff" stroke="#D3161D" stroke-width="4"/><text x="285" y="89" text-anchor="middle" font-size="20">5</text></g><g class="pz" style="--d:1020"><circle cx="94" cy="186" r="17" fill="#fff" stroke="#D3161D" stroke-width="4"/><text x="94" y="193" text-anchor="middle" font-size="20">6</text></g><g class="pz" style="--d:1140"><circle cx="200" cy="245" r="17" fill="#fff" stroke="#D3161D" stroke-width="4"/><text x="200" y="252" text-anchor="middle" font-size="20">7</text></g><g class="pz" style="--d:1260"><circle cx="440" cy="270" r="17" fill="#fff" stroke="#D3161D" stroke-width="4"/><text x="440" y="277" text-anchor="middle" font-size="20">8</text></g></svg>
+<div class="g-n" data-s="1" style="left:1040px;top:228px"><b>1</b>Biqueira</div><div class="g-n" data-s="1" style="left:1040px;top:300px"><b>2</b>Gáspea</div><div class="g-n" data-s="1" style="left:1040px;top:372px"><b>3</b>Recorte lateral</div><div class="g-n" data-s="1" style="left:1040px;top:444px"><b>4</b>Cadarço</div><div class="g-n" data-s="2" style="left:1040px;top:516px"><b>5</b>Lingueta</div><div class="g-n" data-s="2" style="left:1040px;top:588px"><b>6</b>Traseiro</div><div class="g-n" data-s="2" style="left:1040px;top:660px"><b>7</b>Entressola</div><div class="g-n" data-s="2" style="left:1040px;top:732px"><b>8</b>Solado</div>
+<p class="sub cen" data-s="2" style="left:96px;top:730px;width:900px;font-size:30px">Errou três ou mais? <b>A dúvida de hoje começa por aí.</b></p>
+</section>
+<section class="slide" id="ato1" data-nome="Parte 1">
+<div class="ato-n pop">1</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">O que <em>não se vê</em></h2><p class="ato-s en" style="--d:400">As peças que seguram o calçado ficam escondidas. São as primeiras que alguém tenta cortar.</p></div>
+<div class="ato-f en" style="--d:600"><span>Contraforte</span><span>Couraça</span><span>Alma</span><span>Palmilhas</span><span>Entressola</span></div>
+</section>
+<section class="slide" id="dentro" data-nome="Dentro do par">
+<h2 class="tt en">Cinco peças <em>escondidas</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:250px;width:820px;height:410px;--cab:#fff;--bico:#fff;--sela:#F5F4F0;--forro:#fff;--rec:0" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/><path class="pz" style="--d:500" d="M72 230 C60 196 60 160 68 130 C104 144 128 184 130 230 Z" fill="#D3161D" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><path class="pz" style="--d:750" d="M434 164 C512 178 562 196 568 230 H454 C438 208 432 184 434 164 Z" fill="#D3161D" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><path class="pz" style="--d:1000" d="M74 214 H560 C568 218 570 226 568 232 H72 Z" fill="#C68A4E" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><path class="pz" style="--d:1250" d="M170 222 C240 208 320 216 392 226 V238 C320 230 240 222 170 236 Z" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><path class="pz" style="--d:1500" d="M58 232 H584 C594 232 596 246 590 258 H56 C52 246 54 238 58 232 Z" fill="#1D5C9E" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/></svg>
+<div class="c-leg en" style="--d:700;left:980px;width:524px;height:96px;top:235px;border-left-color:#D3161D;grid-template-columns:1fr;font-size:0"><b style="font-size:40px">Contraforte</b></div><div class="c-leg en" style="--d:900;left:980px;width:524px;height:96px;top:347px;border-left-color:#D3161D;grid-template-columns:1fr;font-size:0"><b style="font-size:40px">Couraça</b></div><div class="c-leg en" style="--d:1100;left:980px;width:524px;height:96px;top:459px;border-left-color:#C68A4E;grid-template-columns:1fr;font-size:0"><b style="font-size:40px">Palmilha de montagem</b></div><div class="c-leg en" style="--d:1300;left:980px;width:524px;height:96px;top:571px;border-left-color:#1A1A1A;grid-template-columns:1fr;font-size:0"><b style="font-size:40px">Alma</b></div><div class="c-leg en" style="--d:1500;left:980px;width:524px;height:96px;top:683px;border-left-color:#1D5C9E;grid-template-columns:1fr;font-size:0"><b style="font-size:40px">Entressola</b></div>
+<p class="sub cen en" style="--d:900;left:96px;top:700px;width:820px;">Olhando de fora, <b>duas marcas parecem iguais.</b></p>
+</section>
+<section class="slide" id="contraforte" data-nome="Contraforte">
+<h2 class="tt en">Contraforte: <em>firma o calcanhar</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:250px;width:760px;height:380px;--cab:#fff;--bico:#fff;--sela:#F5F4F0;--forro:#fff;--rec:0" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/><path class="pz" style="--d:500" d="M72 230 C60 196 60 160 68 130 C104 144 128 184 130 230 Z" fill="#D3161D" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/></svg>
+<div class="nb e-c a en" style="--d:500;left:930px;top:235px;width:574px;height:178px;padding:22px 28px;gap:12px;--fp:32px"><small>FUNÇÃO</small><p>Mantém o traseiro em pé e o calcanhar no lugar.</p></div><div class="nb e-c v" data-s="1" style="--d:500;left:930px;top:430px;width:574px;height:178px;padding:22px 28px;gap:12px;--fp:32px"><small>SEM ELA</small><p>O traseiro amassa e o pé dança.</p></div><div class="nb e-c g" data-s="2" style="--d:500;left:930px;top:625px;width:574px;height:178px;padding:22px 28px;gap:12px;--fp:32px"><small>O PROJETO DECIDE</small><p>Quão rígido: firme no social, macio no casual.</p></div>
+</section>
+<section class="slide" id="couraca" data-nome="Couraca">
+<h2 class="tt en">Couraça: <em>guarda o bico</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:250px;width:760px;height:380px;--cab:#fff;--bico:#fff;--sela:#F5F4F0;--forro:#fff;--rec:0" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/><path class="pz" style="--d:500" d="M434 164 C512 178 562 196 568 230 H454 C438 208 432 184 434 164 Z" fill="#D3161D" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/></svg>
+<div class="nb e-c a en" style="--d:500;left:930px;top:235px;width:574px;height:178px;padding:22px 28px;gap:12px;--fp:32px"><small>FUNÇÃO</small><p>Conserva o formato do bico e o espaço dos dedos.</p></div><div class="nb e-c v" data-s="1" style="--d:500;left:930px;top:430px;width:574px;height:178px;padding:22px 28px;gap:12px;--fp:32px"><small>SEM ELA</small><p>O bico afunda na primeira dobra.</p></div><div class="nb e-c g" data-s="2" style="--d:500;left:930px;top:625px;width:574px;height:178px;padding:22px 28px;gap:12px;--fp:32px"><small>O PROJETO DECIDE</small><p>Bico armado ou bico mole. Os dois existem.</p></div>
+</section>
+<section class="slide" id="alma" data-nome="Alma">
+<h2 class="tt en">Alma: <em>segura o meio</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:250px;width:760px;height:380px;--cab:#fff;--bico:#fff;--sela:#F5F4F0;--forro:#fff;--rec:0" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/><path class="pz" style="--d:500" d="M170 222 C240 208 320 216 392 226 V238 C320 230 240 222 170 236 Z" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/></svg>
+<div class="nb e-c a en" style="--d:500;left:930px;top:235px;width:574px;height:178px;padding:22px 28px;gap:12px;--fp:32px"><small>FUNÇÃO</small><p>Reforça o arco, entre o salto e a frente.</p></div><div class="nb e-c v" data-s="1" style="--d:500;left:930px;top:430px;width:574px;height:178px;padding:22px 28px;gap:12px;--fp:32px"><small>SEM ELA</small><p>Com salto, o meio cede e o calçado torce.</p></div><div class="nb e-c g" data-s="2" style="--d:500;left:930px;top:625px;width:574px;height:178px;padding:22px 28px;gap:12px;--fp:32px"><small>O PROJETO DECIDE</small><p>Quanto mais alto o salto, mais ela importa.</p></div>
+</section>
+<section class="slide" id="palmilhas" data-nome="Duas palmilhas">
+<h2 class="tt en">Duas palmilhas, <em>dois trabalhos</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:270px;width:760px;height:380px;--cab:#fff;--bico:#fff;--sela:#F5F4F0;--forro:#fff;--rec:0" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/><path class="pz" style="--d:500" d="M74 214 H560 C568 218 570 226 568 232 H72 Z" fill="#C68A4E" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><path class="pz" style="--d:750" d="M84 198 H548 C558 202 562 208 560 212 H80 Z" fill="#1D5C9E" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/></svg>
+<div class="nb e-c a en" style="--d:600;left:930px;top:240px;width:574px;height:250px;--fp:33px"><small>EM AZUL</small><h3>Palmilha interna</h3><p>Encosta no pé. Dá conforto.</p></div><div class="nb e-c c" data-s="1" style="left:930px;top:510px;width:574px;height:250px;--fp:33px"><small>EM CARAMELO</small><h3>De montagem</h3><p>É a base onde o cabedal se prende.</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:700px;width:780px;">Uma o cliente sente. <b>A outra, a fábrica usa.</b></p>
+</section>
+<section class="slide" id="camadas" data-nome="Entressola e solado">
+<h2 class="tt en">Amortecer <em>ou aguentar o chão</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:230px;width:760px;height:380px;--cab:#fff;--bico:#fff;--sela:#F5F4F0;--forro:#fff;--rec:0" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/><path class="pz" style="--d:500" d="M58 232 H584 C594 232 596 246 590 258 H56 C52 246 54 238 58 232 Z" fill="#1D5C9E" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><path class="pz" style="--d:750" d="M56 258 H590 C582 276 566 282 540 282 H94 C74 282 60 272 56 258 Z" fill="#8B8F96" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/></svg>
+<div class="nb e-c a en" style="--d:600;left:930px;top:240px;width:574px;height:250px;--fp:33px"><h3>Entressola</h3><p>Fica no meio. Absorve o impacto.</p></div><div class="nb e-c" data-s="1" style="left:930px;top:510px;width:574px;height:250px;--fp:33px;background:#D5D8DC"><h3>Solado</h3><p>Toca o chão. Precisa de atrito e resistência.</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:690px;width:780px;">Dani passa 8 horas em pé: <b>qual das duas ela sente primeiro?</b></p>
+</section>
+<section class="slide" id="economia" data-nome="Economia escondida">
+<h2 class="tt en">“Ninguém vê, <em>pode tirar</em>”</h2>
+<div class="nb e-l ec  en" style="--d:200;left:96px;width:1408px;top:235px;height:122px;grid-template-columns:300px 1fr 1fr;column-gap:26px;font-size:34px;font-weight:700"><b>Tirar</b><b>Parece economia</b><b>Volta como</b></div>
+<div class="nb e-l ec " data-s="1" style="left:96px;width:1408px;top:377px;height:122px;grid-template-columns:300px 1fr 1fr;column-gap:26px;font-size:34px;font-weight:700"><span>Contraforte</span><span>Menos uma peça e uma etapa</span><span>Traseiro amassado na vitrine</span></div>
+<div class="nb e-l ec " data-s="2" style="left:96px;width:1408px;top:519px;height:122px;grid-template-columns:300px 1fr 1fr;column-gap:26px;font-size:34px;font-weight:700"><span>Alma</span><span>Poucos centavos</span><span>Troca e reclamação</span></div>
+<div class="nb e-l ec " data-s="3" style="left:96px;width:1408px;top:661px;height:122px;grid-template-columns:300px 1fr 1fr;column-gap:26px;font-size:34px;font-weight:700"><span>Entressola</span><span>Sola mais fina e barata</span><span>Dor no fim do turno</span></div>
+<p class="sub cen" data-s="3" style="left:96px;top:795px;width:1408px;font-size:28px">Cortar pode ser certo. <b>Cortar sem testar, nunca.</b></p>
+</section>
+<section class="slide" id="quiz1" data-nome="Quiz 1">
+<div class="din"><b>V</b>votação</div><h2 class="tt curto en">O traseiro amassa <em>ao calçar</em></h2>
+<div class="nb e-op enx" style="--d:200;top:250px"><b>A</b>Faltou cola na sola.</div>
+<div class="nb e-op certa enx" style="--d:350;top:395px"><b>B</b>O contraforte é fraco ou não existe.</div>
+<div class="nb e-op enx" style="--d:500;top:540px"><b>C</b>O couro é muito grosso.</div>
+<p class="sub" data-s="1" style="top:705px"><b>B.</b> O contraforte dá firmeza ao traseiro. Abrir o forro confirma.</p>
+</section>
+<section class="slide" id="ato2" data-nome="Parte 2">
+<div class="ato-n pop">2</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">De que <em>é feito</em></h2><p class="ato-s en" style="--d:400">O nome do material não basta. A estrutura dele explica como dobra, respira e envelhece.</p></div>
+<div class="ato-f en" style="--d:600"><span>Couro</span><span>Laminado</span><span>Tecido e malha</span><span>Solas</span></div>
+</section>
+<section class="slide" id="couro" data-nome="Couro por dentro">
+<h2 class="tt en">Couro tem <em>camadas</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:210px;width:760px;height:480px;" viewBox="0 30 700 380"><rect x="4" y="60" width="692" height="310" fill="#D9A066" stroke="#1A1A1A" stroke-width="6"/><path d="M20 150 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M73 187 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M126 224 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M179 261 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M232 298 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M285 335 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M338 182 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M391 219 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M444 256 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M497 293 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M550 330 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M603 177 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M36 214 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M89 251 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M142 288 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M195 325 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M248 172 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M301 209 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M354 246 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M407 283 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M460 320 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M513 167 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M566 204 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M619 241 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M52 278 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M105 315 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M158 162 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M211 199 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M264 236 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M317 273 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M370 310 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M423 157 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M476 194 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M529 231 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M582 268 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M635 305 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M68 152 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M121 189 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M174 226 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M227 263 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M280 300 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M333 337 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M386 184 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M439 221 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M492 258 q30 22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><path d="M545 295 q30 -22 62 6" stroke="#8A5527" stroke-width="5" fill="none"/><rect x="4" y="60" width="692" height="64" fill="#7C4A22" stroke="#1A1A1A" stroke-width="6"/><path class="corta" d="M4 230 H696" stroke="#D3161D" stroke-width="8" stroke-dasharray="22 14"/></svg>
+<div class="nb e-c c en" style="--d:500;left:930px;top:240px;width:574px;height:230px;--fp:33px"><h3>Flor</h3><p>A face de cima. Mais lisa e resistente.</p></div><div class="nb e-c" data-s="1" style="left:930px;top:490px;width:574px;height:230px;--fp:33px"><h3>Raspa</h3><p>A camada de baixo, separada por corte. Mais fibrosa.</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:750px;width:1408px;">As duas são couro. <b>O preço e o uso mudam.</b></p>
+</section>
+<section class="slide" id="laminado" data-nome="Laminado sintético">
+<h2 class="tt en">Laminado: <em>filme sobre base</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:230px;width:760px;height:400px;" viewBox="0 40 700 290"><rect x="4" y="60" width="692" height="70" fill="#2D3138" stroke="#1A1A1A" stroke-width="6"/><rect x="4" y="130" width="692" height="90" fill="#8B8F96" stroke="#1A1A1A" stroke-width="6"/><circle cx="40" cy="169" r="11" fill="#C9CCD1"/><circle cx="102" cy="183" r="11" fill="#C9CCD1"/><circle cx="164" cy="169" r="11" fill="#C9CCD1"/><circle cx="226" cy="183" r="11" fill="#C9CCD1"/><circle cx="288" cy="169" r="11" fill="#C9CCD1"/><circle cx="350" cy="183" r="11" fill="#C9CCD1"/><circle cx="412" cy="169" r="11" fill="#C9CCD1"/><circle cx="474" cy="183" r="11" fill="#C9CCD1"/><circle cx="536" cy="169" r="11" fill="#C9CCD1"/><circle cx="598" cy="183" r="11" fill="#C9CCD1"/><circle cx="660" cy="169" r="11" fill="#C9CCD1"/><rect x="4" y="220" width="692" height="90" fill="#C9D8E6" stroke="#1A1A1A" stroke-width="6"/><path d="M8 308 L54 224 M54 308 L8 224" stroke="#4F6F8F" stroke-width="4"/><path d="M54 308 L100 224 M100 308 L54 224" stroke="#4F6F8F" stroke-width="4"/><path d="M100 308 L146 224 M146 308 L100 224" stroke="#4F6F8F" stroke-width="4"/><path d="M146 308 L192 224 M192 308 L146 224" stroke="#4F6F8F" stroke-width="4"/><path d="M192 308 L238 224 M238 308 L192 224" stroke="#4F6F8F" stroke-width="4"/><path d="M238 308 L284 224 M284 308 L238 224" stroke="#4F6F8F" stroke-width="4"/><path d="M284 308 L330 224 M330 308 L284 224" stroke="#4F6F8F" stroke-width="4"/><path d="M330 308 L376 224 M376 308 L330 224" stroke="#4F6F8F" stroke-width="4"/><path d="M376 308 L422 224 M422 308 L376 224" stroke="#4F6F8F" stroke-width="4"/><path d="M422 308 L468 224 M468 308 L422 224" stroke="#4F6F8F" stroke-width="4"/><path d="M468 308 L514 224 M514 308 L468 224" stroke="#4F6F8F" stroke-width="4"/><path d="M514 308 L560 224 M560 308 L514 224" stroke="#4F6F8F" stroke-width="4"/><path d="M560 308 L606 224 M606 308 L560 224" stroke="#4F6F8F" stroke-width="4"/><path d="M606 308 L652 224 M652 308 L606 224" stroke="#4F6F8F" stroke-width="4"/><path d="M652 308 L698 224 M698 308 L652 224" stroke="#4F6F8F" stroke-width="4"/></svg>
+<div class="c-leg en" style="--d:500;left:930px;width:574px;height:112px;top:250px;border-left-color:#2D3138"><b>Filme</b>cor e textura</div><div class="c-leg en" style="--d:750;left:930px;width:574px;height:112px;top:378px;border-left-color:#8B8F96"><b>Espuma</b>maciez, quando existe</div><div class="c-leg en" style="--d:1000;left:930px;width:574px;height:112px;top:506px;border-left-color:#4F6F8F"><b>Base</b>tecido que segura</div>
+<p class="sub cen" data-s="1" style="left:96px;top:720px;width:1408px;">Descascou? <b>O filme se soltou da base.</b></p>
+</section>
+<section class="slide" id="tecidos" data-nome="Tecido e malha">
+<h2 class="tt en">Um segura. <em>O outro cede</em></h2>
+<div class="nb e-c a en" style="--d:200;left:96px;top:240px;width:688px;height:450px;--fp:34px"><h3>Tecido plano</h3><svg class="sap" viewBox="0 0 320 300" style="width:260px;height:240px;margin:0 auto"><path d="M20 10 V290" stroke="#4F6F8F" stroke-width="20"/><path d="M60 10 V290" stroke="#4F6F8F" stroke-width="20"/><path d="M100 10 V290" stroke="#4F6F8F" stroke-width="20"/><path d="M140 10 V290" stroke="#4F6F8F" stroke-width="20"/><path d="M180 10 V290" stroke="#4F6F8F" stroke-width="20"/><path d="M220 10 V290" stroke="#4F6F8F" stroke-width="20"/><path d="M260 10 V290" stroke="#4F6F8F" stroke-width="20"/><path d="M300 10 V290" stroke="#4F6F8F" stroke-width="20"/><path d="M10 30 H310" stroke="#86A2BD" stroke-width="20" stroke-dasharray="40 40" stroke-dashoffset="0"/><path d="M10 70 H310" stroke="#86A2BD" stroke-width="20" stroke-dasharray="40 40" stroke-dashoffset="40"/><path d="M10 110 H310" stroke="#86A2BD" stroke-width="20" stroke-dasharray="40 40" stroke-dashoffset="0"/><path d="M10 150 H310" stroke="#86A2BD" stroke-width="20" stroke-dasharray="40 40" stroke-dashoffset="40"/><path d="M10 190 H310" stroke="#86A2BD" stroke-width="20" stroke-dasharray="40 40" stroke-dashoffset="0"/><path d="M10 230 H310" stroke="#86A2BD" stroke-width="20" stroke-dasharray="40 40" stroke-dashoffset="40"/><path d="M10 270 H310" stroke="#86A2BD" stroke-width="20" stroke-dasharray="40 40" stroke-dashoffset="0"/></svg><p>Fios cruzados. Estica pouco.</p></div>
+<div class="nb e-c g en" style="--d:500;left:816px;top:240px;width:688px;height:450px;--fp:34px"><h3>Malha</h3><svg class="sap estica" viewBox="0 0 290 270" style="width:260px;height:240px;margin:0 auto"><path d="M14 66 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M58 66 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M102 66 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M146 66 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M190 66 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M234 66 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M14 112 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#1B8A4F" stroke-width="11" stroke-linecap="round"/><path d="M58 112 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#1B8A4F" stroke-width="11" stroke-linecap="round"/><path d="M102 112 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#1B8A4F" stroke-width="11" stroke-linecap="round"/><path d="M146 112 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#1B8A4F" stroke-width="11" stroke-linecap="round"/><path d="M190 112 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#1B8A4F" stroke-width="11" stroke-linecap="round"/><path d="M234 112 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#1B8A4F" stroke-width="11" stroke-linecap="round"/><path d="M14 158 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M58 158 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M102 158 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M146 158 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M190 158 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M234 158 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M14 204 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#1B8A4F" stroke-width="11" stroke-linecap="round"/><path d="M58 204 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#1B8A4F" stroke-width="11" stroke-linecap="round"/><path d="M102 204 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#1B8A4F" stroke-width="11" stroke-linecap="round"/><path d="M146 204 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#1B8A4F" stroke-width="11" stroke-linecap="round"/><path d="M190 204 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#1B8A4F" stroke-width="11" stroke-linecap="round"/><path d="M234 204 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#1B8A4F" stroke-width="11" stroke-linecap="round"/><path d="M14 250 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M58 250 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M102 250 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M146 250 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M190 250 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/><path d="M234 250 c0 -30 10 -46 22 -46 s22 16 22 46" fill="none" stroke="#59B585" stroke-width="11" stroke-linecap="round"/></svg><p>Laçadas. Cede e volta.</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:735px;width:1408px;">Trocar um pelo outro <b>muda a modelagem inteira.</b></p>
+</section>
+<section class="slide" id="solas" data-nome="Materiais de sola">
+<h2 class="tt en">Cinco solas <em>comuns</em></h2>
+<div class="nb e-l   en" style="--d:200;left:96px;width:1408px;top:228px;height:102px;grid-template-columns:260px 1fr 1fr;column-gap:26px;font-size:34px;font-weight:700"><b>Borracha</b><span>Segura no piso e dura</span><span>Costuma pesar mais</span></div>
+<div class="nb e-l   en" style="--d:400;left:96px;width:1408px;top:348px;height:102px;grid-template-columns:260px 1fr 1fr;column-gap:26px;font-size:34px;font-weight:700"><b>EVA</b><span>Leve e macio</span><span>Amassa com o tempo</span></div>
+<div class="nb e-l   en" style="--d:600;left:96px;width:1408px;top:468px;height:102px;grid-template-columns:260px 1fr 1fr;column-gap:26px;font-size:34px;font-weight:700"><b>PU</b><span>Leve, amortece bem</span><span>Pode esfarelar depois de anos</span></div>
+<div class="nb e-l   en" style="--d:800;left:96px;width:1408px;top:588px;height:102px;grid-template-columns:260px 1fr 1fr;column-gap:26px;font-size:34px;font-weight:700"><b>TR</b><span>Barato e fácil de moldar</span><span>Sofre com calor forte</span></div>
+<div class="nb e-l   en" style="--d:1000;left:96px;width:1408px;top:708px;height:102px;grid-template-columns:260px 1fr 1fr;column-gap:26px;font-size:34px;font-weight:700"><b>PVC</b><span>Barato e impermeável</span><span>Pesado e pouco macio</span></div>
+</section>
+<section class="slide" id="investiga" data-nome="Como investigar">
+<h2 class="tt en">Quatro testes <em>sem estragar</em></h2>
+<div class="nb e-c  en" style="--d:200;left:96px;top:235px;width:688px;height:245px;--fp:33px;"><small>1</small><h3>Olhar a borda</h3><p>Fibra solta sugere couro. Trama aparente, base de tecido.</p></div>
+<div class="nb e-c  en" style="--d:400;left:816px;top:235px;width:688px;height:245px;--fp:33px;"><small>2</small><h3>Dobrar</h3><p>Rugas finas ou um vinco duro?</p></div>
+<div class="nb e-c a en" style="--d:600;left:96px;top:504px;width:688px;height:245px;--fp:33px;"><small>3</small><h3>Pingar água</h3><p>Absorve, escurece ou escorre?</p></div>
+<div class="nb e-c c en" style="--d:800;left:816px;top:504px;width:688px;height:245px;--fp:33px;"><small>4</small><h3>Tocar</h3><p>Frio, macio, elástico, liso?</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:765px;width:1408px;">Um teste sozinho engana. <b>Três concordando já é argumento.</b></p>
+</section>
+<section class="slide" id="lugar" data-nome="Material no lugar">
+<h2 class="tt en">Cada parte <em>pede uma coisa</em></h2>
+<div class="nb e-l   en" style="--d:200;left:96px;width:1408px;top:240px;height:122px;grid-template-columns:520px 70px 1fr;column-gap:26px;font-size:38px;font-weight:700"><b>Cabedal</b><span>→</span><span>Aguentar dobra, limpar fácil</span></div>
+<div class="nb e-l  " data-s="1" style="left:96px;width:1408px;top:382px;height:122px;grid-template-columns:520px 70px 1fr;column-gap:26px;font-size:38px;font-weight:700"><b>Forro</b><span>→</span><span>Não machucar, secar rápido</span></div>
+<div class="nb e-l  " data-s="2" style="left:96px;width:1408px;top:524px;height:122px;grid-template-columns:520px 70px 1fr;column-gap:26px;font-size:38px;font-weight:700"><b>Palmilha interna</b><span>→</span><span>Amortecer, lavar</span></div>
+<div class="nb e-l  " data-s="3" style="left:96px;width:1408px;top:666px;height:122px;grid-template-columns:520px 70px 1fr;column-gap:26px;font-size:38px;font-weight:700"><b>Solado</b><span>→</span><span>Segurar no piso molhado</span></div>
+</section>
+<section class="slide" id="quiz2" data-nome="Quiz 2">
+<div class="din"><b>V</b>votação</div><h2 class="tt curto en">O cabedal <em>descascou</em></h2>
+<div class="nb e-op enx" style="--d:200;top:250px"><b>A</b>É raspa de couro velha.</div>
+<div class="nb e-op certa enx" style="--d:350;top:395px"><b>B</b>É laminado: o filme soltou da base.</div>
+<div class="nb e-op enx" style="--d:500;top:540px"><b>C</b>É malha que esticou demais.</div>
+<p class="sub" data-s="1" style="top:705px"><b>B.</b> Couro racha ou desbota. Filme que solta em placas indica laminado.</p>
+</section>
+<section class="slide" id="ato3" data-nome="Parte 3">
+<div class="ato-n pop">3</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">Como o par<br>se <em>une</em></h2><p class="ato-s en" style="--d:400">A forma de juntar cabedal e sola decide máquina, custo, peso e conserto.</p></div>
+<div class="ato-f en" style="--d:600"><span>Colado</span><span>Ensacado</span><span>Costura lateral</span><span>Injetado</span><span>Mocassim</span></div>
+</section>
+<section class="slide" id="colado" data-nome="Montado e colado">
+<h2 class="tt en">O mais comum: <em>montado e colado</em></h2>
+<svg class="sap en" style="--d:100;left:120px;top:215px;width:640px;height:540px;" viewBox="40 20 320 290"><path d="M100 220 C90 120 140 50 200 50 C260 50 310 120 300 220 Q300 228 268 228 H236" fill="none" stroke="#1A1A1A" stroke-width="22" stroke-linecap="round"/><path d="M100 220 C90 120 140 50 200 50 C260 50 310 120 300 220 Q300 228 268 228 H236" fill="none" stroke="#C68A4E" stroke-width="14" stroke-linecap="round"/><path d="M100 220 Q100 228 132 228 H164" fill="none" stroke="#1A1A1A" stroke-width="22" stroke-linecap="round"/><path d="M100 220 Q100 228 132 228 H164" fill="none" stroke="#C68A4E" stroke-width="14" stroke-linecap="round"/><rect x="114" y="196" width="172" height="14" fill="#1D5C9E" stroke="#1A1A1A" stroke-width="4"/><path d="M92 244 H308" fill="none" stroke="#D3161D" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 0"/><rect x="76" y="250" width="248" height="42" rx="8" fill="#8B8F96" stroke="#1A1A1A" stroke-width="5"/></svg>
+<div class="c-leg en" style="--d:500;left:850px;width:654px;height:112px;top:250px;border-left-color:#C68A4E;grid-template-columns:260px 1fr"><b>Cabedal</b>dobra para baixo</div><div class="c-leg en" style="--d:750;left:850px;width:654px;height:112px;top:378px;border-left-color:#1D5C9E;grid-template-columns:260px 1fr"><b>Palmilha</b>recebe a dobra</div><div class="c-leg en" style="--d:1000;left:850px;width:654px;height:112px;top:506px;border-left-color:#D3161D;grid-template-columns:260px 1fr"><b>Adesivo</b>une tudo à sola</div><div class="c-leg en" style="--d:1250;left:850px;width:654px;height:112px;top:634px;border-left-color:#8B8F96;grid-template-columns:260px 1fr"><b>Sola</b>vem pronta</div>
+<p class="sub en" style="--d:900;left:96px;top:780px;width:1408px;font-size:26px">Visto de frente, em corte.</p>
+</section>
+<section class="slide" id="outros" data-nome="Outras construções">
+<h2 class="tt en">Quatro <em>jeitos a mais</em></h2>
+<div class="nb e-c  en" style="--d:200;left:96px;top:240px;width:328px;height:490px;"><h3>Ensacado</h3><svg class="sap" viewBox="40 20 320 290" style="width:270px;height:220px;margin:0 auto"><path d="M100 220 C90 120 140 50 200 50 C260 50 310 120 300 220" fill="none" stroke="#1A1A1A" stroke-width="22" stroke-linecap="round"/><path d="M100 220 C90 120 140 50 200 50 C260 50 310 120 300 220" fill="none" stroke="#C68A4E" stroke-width="14" stroke-linecap="round"/><rect x="104" y="214" width="192" height="12" fill="#F1DFC8" stroke="#1A1A1A" stroke-width="4"/><path d="M92 226 L104 212 L112 228 L122 212" fill="none" stroke="#D3161D" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 0"/><path d="M278 228 L288 212 L296 228 L308 212" fill="none" stroke="#D3161D" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 0"/><rect x="76" y="250" width="248" height="42" rx="8" fill="#8B8F96" stroke="#1A1A1A" stroke-width="5"/></svg><p>Costurado a uma palmilha de tecido. Flexível.</p></div>
+<div class="nb e-c " data-s="1" style="left:456px;top:240px;width:328px;height:490px;"><h3>Lateral</h3><svg class="sap" viewBox="40 20 320 290" style="width:270px;height:220px;margin:0 auto"><path d="M100 220 C90 120 140 50 200 50 C260 50 310 120 300 220" fill="none" stroke="#1A1A1A" stroke-width="22" stroke-linecap="round"/><path d="M100 220 C90 120 140 50 200 50 C260 50 310 120 300 220" fill="none" stroke="#C68A4E" stroke-width="14" stroke-linecap="round"/><rect x="114" y="196" width="172" height="14" fill="#1D5C9E" stroke="#1A1A1A" stroke-width="4"/><path d="M62 170 V292 H338 V170 H314 V244 H86 V170 Z" fill="#fff" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/><path d="M56 200 H112" fill="none" stroke="#D3161D" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 0"/><path d="M288 200 H344" fill="none" stroke="#D3161D" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 0"/></svg><p>A costura atravessa a parede da sola.</p></div>
+<div class="nb e-c " data-s="2" style="left:816px;top:240px;width:328px;height:490px;"><h3>Injetado</h3><svg class="sap" viewBox="40 20 320 290" style="width:270px;height:220px;margin:0 auto"><path d="M100 220 C90 120 140 50 200 50 C260 50 310 120 300 220 Q300 228 268 228 H236" fill="none" stroke="#1A1A1A" stroke-width="22" stroke-linecap="round"/><path d="M100 220 C90 120 140 50 200 50 C260 50 310 120 300 220 Q300 228 268 228 H236" fill="none" stroke="#C68A4E" stroke-width="14" stroke-linecap="round"/><path d="M100 220 Q100 228 132 228 H164" fill="none" stroke="#1A1A1A" stroke-width="22" stroke-linecap="round"/><path d="M100 220 Q100 228 132 228 H164" fill="none" stroke="#C68A4E" stroke-width="14" stroke-linecap="round"/><rect x="114" y="196" width="172" height="14" fill="#1D5C9E" stroke="#1A1A1A" stroke-width="4"/><path d="M70 196 C66 270 70 294 96 294 H304 C330 294 334 270 330 196 C322 190 316 200 314 240 H86 C84 200 78 190 70 196 Z" fill="#8B8F96" stroke="#1A1A1A" stroke-width="5"/></svg><p>A sola nasce no molde, já presa.</p></div>
+<div class="nb e-c " data-s="3" style="left:1176px;top:240px;width:328px;height:490px;"><h3>Mocassim</h3><svg class="sap" viewBox="40 20 320 290" style="width:270px;height:220px;margin:0 auto"><path d="M150 70 C108 100 92 170 100 212 Q102 232 130 232 H270 Q298 232 300 212 C308 170 292 100 250 70" fill="none" stroke="#1A1A1A" stroke-width="22" stroke-linecap="round"/><path d="M150 70 C108 100 92 170 100 212 Q102 232 130 232 H270 Q298 232 300 212 C308 170 292 100 250 70" fill="none" stroke="#C68A4E" stroke-width="14" stroke-linecap="round"/><path d="M150 70 C180 40 220 40 250 70" fill="none" stroke="#1A1A1A" stroke-width="22" stroke-linecap="round"/><path d="M150 70 C180 40 220 40 250 70" fill="none" stroke="#C68A4E" stroke-width="14" stroke-linecap="round"/><path d="M138 60 L162 82" fill="none" stroke="#D3161D" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 0"/><path d="M262 60 L238 82" fill="none" stroke="#D3161D" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 0"/><rect x="76" y="250" width="248" height="42" rx="8" fill="#8B8F96" stroke="#1A1A1A" stroke-width="5"/></svg><p>O cabedal passa por baixo do pé.</p></div>
+<p class="sub cen" data-s="3" style="left:96px;top:765px;width:1408px;">Em vermelho, <b>o ponto que segura o par.</b></p>
+</section>
+<section class="slide" id="cobra" data-nome="O que cada uma cobra">
+<h2 class="tt en">Construção <em>também é conta</em></h2>
+<div class="nb e-l   en" style="--d:200;left:96px;width:1408px;top:240px;height:122px;grid-template-columns:300px 1fr 1fr;column-gap:26px;font-size:36px;font-weight:700"><b>Colado</b><span>Aceita quase todo modelo</span><span>Depende de boa colagem</span></div>
+<div class="nb e-l  " data-s="1" style="left:96px;width:1408px;top:382px;height:122px;grid-template-columns:300px 1fr 1fr;column-gap:26px;font-size:36px;font-weight:700"><b>Ensacado</b><span>Leve e flexível</span><span>Pede costura especial</span></div>
+<div class="nb e-l  " data-s="2" style="left:96px;width:1408px;top:524px;height:122px;grid-template-columns:300px 1fr 1fr;column-gap:26px;font-size:36px;font-weight:700"><b>Lateral</b><span>Resiste a descolar</span><span>Só com sola de parede alta</span></div>
+<div class="nb e-l  " data-s="3" style="left:96px;width:1408px;top:666px;height:122px;grid-template-columns:300px 1fr 1fr;column-gap:26px;font-size:36px;font-weight:700"><b>Injetado</b><span>Rápido em volume grande</span><span>Exige máquina e molde</span></div>
+</section>
+<section class="slide" id="turno" data-nome="A escolha da Turno">
+<h2 class="tt en">A Turno fica <em>no colado</em></h2>
+<svg class="sap enx" style="--d:200;left:96px;top:260px;width:640px;height:320px;--rec:0" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/></svg>
+<div class="nb e-l en" style="--d:500;left:800px;width:704px;top:240px;height:115px;font-size:33px;font-weight:700">A sola já existe no fornecedor</div><div class="nb e-l en" style="--d:750;left:800px;width:704px;top:375px;height:115px;font-size:33px;font-weight:700">A fábrica já monta assim</div><div class="nb e-l en" style="--d:1000;left:800px;width:704px;top:510px;height:115px;font-size:33px;font-weight:700">Não paga molde novo</div>
+<p class="sub cen" data-s="1" style="left:96px;top:700px;width:1408px;">Atenção redobrada: <b>testar a colagem antes de liberar.</b></p>
+</section>
+<section class="slide" id="quiz3" data-nome="Quiz 3">
+<div class="din"><b>V</b>votação</div><h2 class="tt curto en">3.000 pares, <em>sem máquina nova</em></h2>
+<div class="nb e-op enx" style="--d:200;top:250px"><b>A</b>Injetado, porque é rápido.</div>
+<div class="nb e-op certa enx" style="--d:350;top:395px"><b>B</b>Colado, com sola pronta.</div>
+<div class="nb e-op enx" style="--d:500;top:540px"><b>C</b>Lateral, porque nunca descola.</div>
+<p class="sub" data-s="1" style="top:705px"><b>B.</b> O injetado pede máquina e molde. A costura lateral pede sola própria para isso.</p>
+</section>
+<section class="slide" id="ato4" data-nome="Parte 4">
+<div class="ato-n pop">4</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">A <em>perícia</em></h2><p class="ato-s en" style="--d:400">Um calçado usado conta como foi projetado, fabricado e gasto.</p></div>
+<div class="ato-f en" style="--d:600"><span>Etiquetar</span><span>Achar o desgaste</span><span>Defender a causa</span></div>
+</section>
+<section class="slide" id="seguranca" data-nome="Segurança">
+<h2 class="tt en">Quem corta é <em>o professor</em></h2>
+<div class="nb e-c g en" style="--d:200;left:96px;top:240px;width:688px;height:320px;--fp:40px;"><small>PODE</small><p>Olhar, dobrar, medir, etiquetar.</p><p>Pedir um corte e dizer onde.</p></div>
+<div class="nb e-c v en" style="--d:400;left:816px;top:240px;width:688px;height:320px;--fp:40px;"><small>NÃO PODE</small><p>Usar lâmina por conta própria.</p><p>Queimar material para testar.</p></div>
+<p class="sub cen en" style="--d:700;left:96px;top:640px;width:1408px;">Calçado usado: <b>luva e mãos lavadas no fim.</b></p>
+</section>
+<section class="slide" id="missao" data-nome="A missão">
+<h2 class="tt en">Leiam <em>o par usado</em></h2>
+<div class="nb a-def en" style="--d:200;top:235px;height:124px"><b>1</b><span>Etiquetem oito partes, com fita e caneta</span></div>
+<div class="nb a-def en" style="--d:400;top:380px;height:124px"><b>2</b><span>Digam o material de três delas, com dois testes</span></div>
+<div class="nb a-def en" style="--d:600;top:525px;height:124px"><b>3</b><span>Marquem onde gastou primeiro</span></div>
+<div class="nb a-def en" style="--d:800;top:670px;height:124px"><b>4</b><span>Escolham uma peça para o professor abrir</span></div>
+</section>
+<section class="slide" id="desgaste" data-nome="Mapa do desgaste">
+<h2 class="tt en">O desgaste <em>dá pistas</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:260px;width:860px;height:430px;" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/><circle class="pz" style="--d:400" cx="100" cy="268" r="30" fill="rgba(211,22,29,.35)" stroke="#D3161D" stroke-width="5"/><circle class="pz" style="--d:650" cx="430" cy="205" r="32" fill="rgba(211,22,29,.35)" stroke="#D3161D" stroke-width="5"/><circle class="pz" style="--d:900" cx="90" cy="130" r="28" fill="rgba(211,22,29,.35)" stroke="#D3161D" stroke-width="5"/><circle class="pz" style="--d:1150" cx="556" cy="262" r="26" fill="rgba(211,22,29,.35)" stroke="#D3161D" stroke-width="5"/></svg>
+<div class="g-n en" style="--d:500;left:1000px;width:504px;height:auto;top:250px;font-size:32px">Salto gasto: apoio e atrito</div><div class="g-n en" style="--d:750;left:1000px;width:504px;height:auto;top:365px;font-size:32px">Vinco: dobra do pé</div><div class="g-n en" style="--d:1000;left:1000px;width:504px;height:auto;top:480px;font-size:32px">Forro furado: calcanhar solto</div><div class="g-n en" style="--d:1250;left:1000px;width:504px;height:auto;top:595px;font-size:32px">Bico aberto: colagem ou batida</div>
+<p class="sub cen" data-s="1" style="left:96px;top:750px;width:1408px;">Pista não é prova. <b>Procurem uma segunda evidência.</b></p>
+</section>
+<section class="slide" id="relogio" data-nome="Tempo">
+<div class="din"><b>T</b>tempo</div><h2 class="tt curto en">Trinta e cinco minutos <em>de perícia</em></h2>
+<div class="e-tempo a enx" style="--d:200;left:96px;width:404px"><b>10 min</b>etiquetar</div>
+<div class="e-tempo c enx" style="--d:500;left:518px;width:565px"><b>15 min</b>testar e abrir</div>
+<div class="e-tempo v enx" style="--d:800;left:1101px;width:404px"><b>10 min</b>fechar o laudo</div>
+<p class="sub en" style="--d:1100;left:96px;top:690px;width:1408px;">Laudo à mão, com desenho. <b>Cada causa precisa de uma evidência que se possa apontar.</b></p>
+</section>
+<section class="slide" id="virada" data-nome="A troca">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">Tirem <em>uma peça</em></h2>
+<div class="nb e-l   en" style="--d:200;left:96px;width:1408px;top:240px;height:108px;grid-template-columns:90px 1fr;column-gap:26px;font-size:36px;font-weight:700"><b>1</b><span>O cliente quer o par mais leve</span></div>
+<div class="nb e-l   en" style="--d:400;left:96px;width:1408px;top:366px;height:108px;grid-template-columns:90px 1fr;column-gap:26px;font-size:36px;font-weight:700"><b>2</b><span>O material do cabedal sumiu do mercado</span></div>
+<div class="nb e-l   en" style="--d:600;left:96px;width:1408px;top:492px;height:108px;grid-template-columns:90px 1fr;column-gap:26px;font-size:36px;font-weight:700"><b>3</b><span>A costura está lotada</span></div>
+<div class="nb e-l   en" style="--d:800;left:96px;width:1408px;top:618px;height:108px;grid-template-columns:90px 1fr;column-gap:26px;font-size:36px;font-weight:700"><b>4</b><span>O preço precisa cair</span></div>
+<p class="sub cen en" style="--d:900;left:96px;top:760px;width:1408px;">Sorteiem um pedido. <b>O que vocês mudam neste par, e o que passam a testar?</b></p>
+</section>
+<section class="slide" id="defesa" data-nome="A defesa">
+<div class="din"><b>G</b>placar</div><h2 class="tt curto en">Dois minutos <em>de laudo</em></h2>
+<div class="nb e-fala enx" style="--d:200;left:96px;top:240px"><p>“Gastou primeiro <u>aqui…</u></p><p>A causa provável é <u>…</u></p><p>A evidência é <u>esta</u></p><p>e no projeto eu mudaria <u>…</u>”</p></div>
+<div class="nb e-pt en" style="--d:500;top:240px"><b>+1</b>Apontou a evidência no par</div>
+<div class="nb e-pt en" style="--d:700;top:410px"><b>+1</b>Usou função, não só nome</div>
+<div class="nb e-pt en" style="--d:900;top:580px"><b>+1</b>Disse o que a mudança cobra</div>
+</section>
+<section class="slide" id="muda" data-nome="O que muda">
+<h2 class="tt en">O que isto <em>muda na linha</em></h2>
+<div class="nb e-c a en" style="--d:200;left:96px;top:235px;width:688px;height:265px;--fp:36px;"><small>MERCADO</small><p>Durabilidade vira argumento ou reclamação.</p></div>
+<div class="nb e-c c en" style="--d:400;left:816px;top:235px;width:688px;height:265px;--fp:36px;"><small>PRODUTO</small><p>Reforço escondido segura a forma.</p></div>
+<div class="nb e-c  en" style="--d:600;left:96px;top:524px;width:688px;height:265px;--fp:36px;"><small>FÁBRICA</small><p>Construção define máquina e sequência.</p></div>
+<div class="nb e-c g en" style="--d:800;left:816px;top:524px;width:688px;height:265px;--fp:36px;"><small>CUSTO</small><p>Peça barata pode sair cara na troca.</p></div>
+</section>
+<section class="slide" id="checagem" data-nome="Checagem">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">Sem olhar <em>o par</em></h2>
+<div class="nb e-q en" style="--d:100;top:225px">Firma o calcanhar?<span data-s="1">Contraforte</span></div>
+<div class="nb e-q en" style="--d:200;top:347px">Guarda o formato do bico?<span data-s="2">Couraça</span></div>
+<div class="nb e-q en" style="--d:300;top:469px">Reforça o arco do calçado?<span data-s="3">Alma</span></div>
+<div class="nb e-q en" style="--d:400;top:591px">Camada de baixo do couro?<span data-s="4">Raspa</span></div>
+<div class="nb e-q en" style="--d:500;top:713px">Construção que pede molde e máquina?<span data-s="5">Injetado</span></div>
+</section>
+<section class="slide" id="saida" data-nome="O que fica">
+<h2 class="tt en">Cada peça <em>é uma decisão</em></h2>
+<div class="e-tri a en" style="--d:200;left:96px">Função</div>
+<div class="e-tri c en" style="--d:450;left:576px">Custo</div>
+<div class="e-tri g en" style="--d:700;left:1056px">Processo</div>
+<div class="nb e-c en" style="--d:1000;left:96px;top:550px;width:1408px;height:170px"><small>PRÓXIMA AULA</small><p style="font-size:38px;color:var(--ink)">O método: da pesquisa à aprovação, com equipes fixas e diário de projeto.</p></div>
+</section>
+<section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+<h2 class="a-capa en" style="top:170px;width:700px">Até a<br><em>próxima</em></h2>
+<svg class="sap zoom" style="--d:200;left:770px;top:250px;width:740px;height:370px;" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/></svg>
+<p class="sub en" style="--d:500;top:640px;width:700px">Tragam retalhos, tesoura sem ponta e um caderno por equipe.</p>
+<p class="sub en" style="--d:700;top:780px;font-size:24px">Motor de apresentação criado por Igor Cacerez.</p>
+</section>
+
+<img class="marca" src="senai.png" alt="SENAI">
+</div>
+<script src="deck.js?v=2"></script>
+<script>
+;(()=>{
+// passo atual no slide, para o CSS reagir
+addEventListener('deck:passo', e => { e.detail.slide.dataset.p = e.detail.passo; });
+// lugar reservado: contorno tracejado dos cartoes que ainda vao entrar, para o slide nao abrir vazio
+document.querySelectorAll('.slide > .nb[data-s]').forEach(e => { const g = e.cloneNode(false); g.removeAttribute('data-s'); g.classList.remove('on'); g.classList.add('a-gh'); g.setAttribute('aria-hidden', 'true'); e.before(g); });
+// explora: botao troca o painel
+document.querySelectorAll('.x-bt').forEach(b => b.addEventListener('click', () => { const s = b.closest('.slide'); s.querySelectorAll('.x-bt,.x-pn').forEach(e => e.classList.toggle('lig', (e.dataset.x ?? e.dataset.y) === b.dataset.x)); b.blur(); }));
+// calcula: controles e resultados
+document.querySelectorAll('.slide').forEach(s => { const ks = [...s.querySelectorAll('.x-ct input')]; if (!ks.length) return; const rs = [...s.querySelectorAll('.x-rs')].map(e => [e, new Function('v', 'return ' + e.dataset.e), e.dataset.ok && new Function('v', 'r', 'return ' + e.dataset.ok)]);
+  const n = (x, d) => x.toLocaleString('pt-BR', { maximumFractionDigits: d }), f = { rs: x => 'R$ ' + x.toLocaleString('pt-BR', Math.abs(x) < 1000 && x % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 }), n: x => n(x, 1), '%': x => n(x, 1) + '%', txt: x => x };
+  const calc = () => { const v = {}; ks.forEach(i => { v[i.dataset.k] = +i.value; i.parentElement.querySelector('b').textContent = i.dataset.a + n(+i.value, 2) + i.dataset.b; }); rs.forEach(([e, g, ok]) => { const r = g(v); e.querySelector('b').textContent = f[e.dataset.t](r); if (ok) { const b = !!ok(v, r); e.classList.toggle('ok', b); e.classList.toggle('ruim', !b); } }); };
+  ks.forEach(i => { i.addEventListener('input', calc); i.addEventListener('change', () => i.blur()); ['pointerdown', 'pointerup'].forEach(t => i.addEventListener(t, e => e.stopPropagation())); }); calc(); });
+})();
+;(()=>{
+
+})();
+</script>
+</body>
+</html>
