@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 14 · Do projeto às tarefas</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="deck.css?v=2">
+<style>
+:root {
+  --papel: #F5F4F0; --acento: #D3161D; --acento2: #FBE3E1; --azul: #1D5C9E; --azul2: #DDE9F4;
+  --couro: #C68A4E; --couro2: #F1DFC8; --verde: #1B8A4F; --verde2: #D3EDDD; --ink: #1A1A1A; --giz: #E9E7E0;
+  --borda: 3px solid var(--ink); --grade: rgba(29, 92, 158, .07);
+}
+.slide > h1, .slide > h2, .slide > h3, .slide > p { margin: 0; }
+.slide p { text-wrap: balance; }
+.marca { position: absolute; right: 96px; top: 26px; width: 122px; z-index: 25; pointer-events: none; }
+.stage.geral .marca { display: none; }
+.hud .d { right: 240px; } .hud .e i, .hud .mk.b { display: none; }
+
+.tt { left: 96px; top: 92px; width: 1408px; font: 400 76px/1.18 var(--tit); text-transform: uppercase; color: var(--ink); }
+.tt.curto { width: 1150px; }
+.tt em, .pg em, .ato-t em { font-style: normal; color: var(--acento); }
+.sub { left: 96px; width: 1408px; font: 600 32px/1.35 var(--txt); color: var(--tinta2); }
+.sub b { color: var(--ink); font-weight: 800; }
+.cen { text-align: center; }
+.nb { background: #fff; border: var(--borda); border-radius: 10px; }
+.pg { left: 96px; top: 250px; width: 1408px; font: 400 116px/1.16 var(--tit); text-transform: uppercase; text-align: center; }
+.din { right: 96px; top: 104px; display: flex; gap: 10px; align-items: center; padding: 10px 16px; background: var(--ink); color: #fff; border-radius: 999px; font: 700 18px/1 var(--mono); letter-spacing: .1em; }
+.din b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #fff; color: var(--ink); }
+.fic { right: 96px; bottom: 58px; font: 600 20px/1 var(--txt); color: #5A5E66; }
+
+.ato-n { left: 96px; top: 170px; font: 400 420px/.95 var(--tit); color: var(--acento); }
+.ato-t { left: 480px; top: 200px; width: 1024px; font: 400 150px/1.2 var(--tit); text-transform: uppercase; }
+.ato-s { left: 486px; top: 570px; width: 1000px; font: 600 34px/1.35 var(--txt); color: var(--tinta2); }
+.ato-f { left: 96px; top: 730px; width: 1408px; display: flex; gap: 14px; flex-wrap: wrap; }
+.ato-f span { padding: 14px 22px; background: #fff; border: 2px solid var(--ink); border-radius: 8px; font: 700 26px/1 var(--txt); }
+
+/* cartao com titulo e texto */
+.e-c { padding: 30px 32px; display: flex; flex-direction: column; gap: 16px; }
+.e-c h3 { margin: 0; font: 400 46px/1.15 var(--tit); text-transform: uppercase; }
+.e-c p { margin: 0; font: 600 30px/1.35 var(--txt); color: var(--tinta2); }
+.e-c small { font: 700 22px/1 var(--mono); color: var(--acento); }
+.v { background: var(--acento2); } .a { background: var(--azul2); } .c { background: var(--couro2); } .g { background: var(--verde2); }
+
+/* linha de tabela */
+.e-l { left: 96px; width: 1408px; display: grid; align-items: center; padding: 0 34px; font: 600 30px/1.3 var(--txt); }
+.e-l b { font: 400 44px/1.15 var(--tit); text-transform: uppercase; }
+
+/* quiz */
+.e-op { left: 96px; width: 1408px; height: 122px; display: flex; align-items: center; gap: 28px; padding: 0 30px; font: 700 34px/1.25 var(--txt); transition: background .4s, opacity .4s; }
+.e-op b { display: grid; place-items: center; width: 70px; height: 70px; flex: none; border-radius: 10px; background: var(--ink); color: #fff; font: 400 42px/1 var(--tit); }
+.slide[data-p="1"] .e-op.certa { background: var(--verde2); } .slide[data-p="1"] .e-op.certa b { background: var(--verde); }
+.slide[data-p="1"] .e-op:not(.certa) { opacity: .4; }
+
+/* pergunta e resposta */
+.e-q { left: 96px; width: 1408px; height: 106px; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 0 30px; font: 700 34px/1.2 var(--txt); }
+.e-q span { flex: none; padding: 14px 22px; background: var(--verde2); border: 2px solid var(--ink); border-radius: 8px; font: 800 30px/1.1 var(--txt); }
+
+/* numero grande */
+.e-n { font: 400 120px/1.1 var(--tit); color: var(--ink); white-space: nowrap; }
+.e-n.r { color: var(--acento); } .e-n.ok { color: var(--verde); }
+.sap { display: block; overflow: visible; }
+
+
+/* Parte A */
+.a-capa { left: 96px; top: 170px; width: 760px; font: 400 142px/1.24 var(--tit); text-transform: uppercase; }
+.a-capa em, .a-def em { font-style: normal; color: var(--acento); }
+.a-dec { width: 260px; height: 60px; display: grid; place-items: center; background: var(--azul2); border: 2px solid var(--azul); border-radius: 8px; font: 700 32px/1 var(--txt); }
+.a-def { left: 96px; width: 1408px; height: 124px; display: flex; align-items: center; gap: 34px; padding: 0 36px; font: 700 42px/1.2 var(--txt); }
+.a-def b { font: 400 72px/1 var(--tit); width: 44px; }
+.a-pares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; height: 200px; }
+.a-pares svg { width: 190px; height: 95px; overflow: visible; }
+.a-lin { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 6px 0; }
+.a-lin svg { width: 176px; height: 84px; overflow: visible; }
+.a-col { display: flex; flex-direction: column; gap: 14px; margin: 24px 0; }
+.a-col i { font: 700 30px/1 var(--txt); background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 19px 24px; }
+.a-fat { top: 230px; width: 448px; height: 590px; padding: 26px; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; gap: 14px; }
+.a-fat h3 { margin: 0 0 8px; font: 400 48px/1.15 var(--tit); text-transform: uppercase; }
+.a-fat i { font: 700 30px/1.15 var(--txt); background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 17px 20px; }
+.a-ped { padding: 16px 40px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.a-ped p { margin: 0; display: grid; grid-template-columns: 220px 1fr; align-items: center; font: 700 34px/1.25 var(--txt); padding: 12px 0; border-bottom: 2px solid var(--giz); }
+.a-ped p:last-child { border: 0; }
+.a-ped small { font: 700 22px/1.2 var(--mono); color: var(--acento); }
+.a-gh { background: none !important; border: 3px dashed rgba(26, 26, 26, .16) !important; }
+
+
+/* Parte B */
+.b-vaga { width: 210px; height: 210px; border-radius: 50%; border: 5px dashed var(--acento); display: grid; place-items: center; text-align: center; font: 800 30px/1.2 var(--txt); color: var(--acento); }
+.b-t { left: 96px; width: 1408px; height: 170px; display: grid; grid-template-columns: 370px 1fr; row-gap: 16px; align-items: center; }
+.b-t b { font: 400 50px/1.1 var(--tit); text-transform: uppercase; }
+.b-t i { width: var(--w); height: 72px; display: flex; align-items: center; padding: 0 24px; border-radius: 8px; color: #fff; font: 800 30px/1 var(--txt); transform-origin: left; animation: b-abre .9s var(--ease) both; animation-delay: calc(var(--d) * 1ms); }
+.b-t span { grid-column: 2; font: 600 30px/1.3 var(--txt); color: var(--tinta2); }
+@keyframes b-abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.b-tr { grid-template-columns: 520px 110px 1fr; height: 118px; font-weight: 700; font-size: 34px; }
+.b-tr b { color: var(--acento); font-family: var(--txt); font-weight: 800; }
+.b-polo { font: 600 30px/1.2 var(--txt); display: grid; grid-template-columns: 170px 1fr; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 12px 20px; }
+.b-polo b { font: 400 38px/1.1 var(--tit); }
+
+
+/* Parte C */
+.c-peca { transition: translate 1s var(--ease); overflow: visible; translate: 0 60px; }
+.slide[data-p="1"] .c-peca { translate: -234px -10px; }
+.slide[data-p="1"] .c-peca.p2 { translate: -234px 110px; }
+.slide[data-p="1"] .c-peca.p3 { translate: -234px 210px; }
+.c-leg { left: 800px; width: 704px; height: 110px; padding: 0 26px; border-left: 8px solid var(--acento); background: #fff; display: grid; grid-template-columns: 220px 1fr; align-items: center; font: 600 30px/1.25 var(--txt); }
+.c-leg b { font: 400 46px/1.1 var(--tit); text-transform: uppercase; }
+.c-mat { grid-template-columns: 420px 440px 1fr; column-gap: 24px; height: 140px; }
+.c-mat b { display: flex; align-items: center; gap: 22px; font-size: 38px; line-height: 1.3; }
+.c-mat span, .c-leg { text-wrap: balance; }
+.c-mat i { width: 84px; height: 84px; flex: none; border: 3px solid var(--ink); border-radius: 8px; }
+.c-mat i.tec { background: repeating-linear-gradient(0deg, #4F6F8F 0 6px, transparent 6px 12px), repeating-linear-gradient(90deg, #86A2BD 0 6px, #C9D8E6 6px 12px); }
+.c-amo { width: 400px; height: 510px; background: #fff; border: var(--borda); padding: 26px; display: flex; flex-direction: column; gap: 20px; rotate: -2deg; }
+.c-amo i { flex: 1; background: radial-gradient(circle at 30% 30%, #D9A066, #A96E37); border: 3px solid var(--ink); clip-path: polygon(0 3%, 4% 0, 8% 3%, 12% 0, 16% 3%, 20% 0, 24% 3%, 28% 0, 32% 3%, 36% 0, 40% 3%, 44% 0, 48% 3%, 52% 0, 56% 3%, 60% 0, 64% 3%, 68% 0, 72% 3%, 76% 0, 80% 3%, 84% 0, 88% 3%, 92% 0, 96% 3%, 100% 0, 100% 100%, 0 100%); }
+.c-amo b { font: 700 28px/1 var(--mono); text-align: center; }
+.c-for { left: 550px; width: 954px; height: 116px; grid-template-columns: 330px 1fr; }
+.c-et { width: 316px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; font: 800 34px/1.1 var(--txt); }
+.c-et small { font: 600 22px/1.1 var(--txt); color: var(--tinta2); }
+.c-fab { top: 240px; width: 328px; height: 490px; padding: 26px; }
+.c-fab svg { width: 270px; height: 180px; }
+.c-ino { width: 688px; height: 235px; justify-content: center; }
+
+
+/* Parte D */
+.d-conta { left: 96px; width: 1408px; height: 220px; display: flex; align-items: center; justify-content: space-between; }
+.d-conta div { flex: 0 1 auto; min-width: 190px; max-width: 460px; padding: 0 24px; text-align: center; text-wrap: balance; height: 210px; background: #fff; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 700 30px/1.12 var(--txt); }
+.d-conta b { white-space: nowrap; font: 400 var(--n, 110px)/1.1 var(--tit); }
+.d-conta i { font: 800 60px/1 var(--txt); }
+.d-conta .a { background: var(--azul2); } .d-conta .c { background: var(--couro2); } .d-conta .g { background: var(--verde2); } .d-conta .v { background: var(--acento2); }
+.d-conta .r { background: var(--acento2); } .d-conta .r b { color: var(--acento); } .d-conta .ok { background: var(--verde2); } .d-conta .ok b { color: var(--verde); }
+.d-bar { left: 96px; width: 1408px; height: 104px; display: flex; align-items: center; gap: 24px; }
+.d-bar span { width: 220px; font: 800 38px/1 var(--txt); }
+.d-bar i { width: var(--w); height: 90px; background: var(--azul); border-radius: 8px; animation: d-abre .9s var(--ease) both; animation-delay: calc(var(--d) * 1ms); }
+.d-bar.r i { background: var(--acento); }
+.d-bar b { font: 800 30px/1.15 var(--txt); white-space: nowrap; }
+@keyframes d-abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.d-lin { grid-template-columns: 1fr 320px; height: 108px; font-weight: 700; font-size: 36px; }
+.d-lin > b { font-size: 68px; line-height: 1; text-align: right; white-space: nowrap; }
+.d-pilha { width: 390px; }
+.d-pilha div { border: var(--borda); display: grid; align-items: center; padding-left: 44px; font: 400 60px/1 var(--tit); margin-top: -3px; }
+.d-meta { height: 0; border-top: 6px dashed var(--verde); }
+.d-mt { font: 800 34px/1.3 var(--txt); color: var(--verde); }
+.d-cus { left: 760px; width: 744px; height: 106px; grid-template-columns: 170px 1fr; padding: 0 26px; font-size: 28px; }
+.d-mat { left: 730px; width: 774px; height: 150px; grid-template-columns: 1fr 380px; font-weight: 700; font-size: 32px; }
+.d-mat b { text-align: right; font-size: 54px; } .d-mat b.r { color: var(--acento); }
+.d-etq { width: 430px; height: 480px; padding: 34px; background: #fff; border: var(--borda); border-radius: 24px 24px 6px 6px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.d-etq b { font: 700 32px/1 var(--mono); text-align: center; }
+.d-etq p { margin: 0; display: flex; justify-content: space-between; font: 700 32px/1 var(--txt); border-top: 2px solid var(--ink); padding-top: 24px; }
+.d-etq span { color: var(--acento); }
+.d-op { left: 96px; width: 700px; height: 138px; display: flex; align-items: center; gap: 24px; padding: 0 26px; text-align: left; cursor: pointer; font: 700 34px/1.2 var(--txt); transition: background .3s; }
+.d-op b { display: grid; place-items: center; width: 68px; height: 68px; flex: none; border-radius: 10px; background: var(--ink); color: #fff; font: 400 40px/1 var(--tit); }
+.d-op small { display: block; margin-top: 8px; font: 600 25px/1.2 var(--txt); color: var(--tinta2); }
+.d-op.lig { background: var(--azul2); } .d-op.lig b { background: var(--azul); }
+.d-med { left: 830px; width: 674px; height: 108px; display: grid; grid-template-columns: 1fr 200px; align-items: center; padding: 8px 26px; font: 700 30px/1.15 var(--txt); transition: background .4s; background: var(--acento2); }
+.d-med b { grid-row: 1 / 3; grid-column: 2; text-align: right; font: 400 60px/1 var(--tit); color: var(--acento); }
+.d-med small { font: 600 24px/1.1 var(--txt); color: var(--tinta2); }
+.d-med.ok { background: var(--verde2); } .d-med.ok b { color: var(--verde); }
+.d-res { left: 790px; width: 714px; height: 160px; display: grid; grid-template-columns: 290px 1fr; gap: 20px; align-items: center; padding: 0 32px; font: 700 30px/1.3 var(--txt); }
+.d-res b { font: 400 76px/1.1 var(--tit); white-space: nowrap; } .d-cus span, .d-res span { text-wrap: balance; }
+.d-res:last-child b { font-size: 46px; }
+.d-no { width: 400px; height: 120px; display: grid; place-items: center; font: 800 38px/1 var(--txt); }
+.d-no.r { background: var(--acento); color: #fff; border-radius: 10px; }
+
+
+/* Parte E */
+.e-tempo { top: 260px; height: 370px; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font: 700 34px/1.2 var(--txt); }
+.e-tempo b { font: 400 100px/1.1 var(--tit); }
+.e-vir { grid-template-columns: 90px 1fr; height: 104px; font-weight: 700; font-size: 36px; }
+.e-vir b { font-size: 62px; color: var(--acento); }
+.e-fala { width: 800px; height: 510px; padding: 0 44px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.e-fala p { margin: 0; font: 700 40px/1.25 var(--txt); }
+.e-fala u { text-decoration: none; background: var(--acento2); padding: 4px 14px; border-radius: 6px; }
+.e-pt { left: 930px; width: 574px; height: 150px; display: flex; align-items: center; gap: 28px; padding: 0 28px; font: 700 32px/1.25 var(--txt); }
+.e-pt b { font: 400 80px/1 var(--tit); color: var(--acento); }
+.e-tri { top: 250px; width: 448px; height: 250px; border: var(--borda); border-radius: 10px; display: grid; place-items: center; font: 400 64px/1.15 var(--tit); text-transform: uppercase; }
+
+/* ajustes do kit */
+.e-c p { font-size: var(--fp, 30px); }
+.e-c p b { color: var(--ink); font-weight: 800; }
+.e-l span { text-wrap: balance; }
+.d-bar i { min-width: 6px; }
+.x-g text, .sap text { font-family: var(--txt); font-weight: 700; fill: var(--ink); }
+
+/* cenas prontas, 2a leva */
+.x-bt { left: 96px; width: 480px; display: flex; align-items: center; gap: 22px; padding: 0 24px; text-align: left; cursor: pointer; font: 700 32px/1.15 var(--txt); color: var(--ink); transition: background .3s, translate .3s; }
+.x-bt b { font: 400 44px/1 var(--tit); color: var(--acento); width: 34px; flex: none; } .x-bt.lig { background: var(--ink); color: #fff; translate: 14px 0; } .x-bt.lig b { color: #fff; }
+.x-pn { left: 640px; top: 235px; width: 864px; height: 560px; padding: 44px 48px; justify-content: center; gap: 24px; --fp: 38px; opacity: 0; translate: 30px 0; transition: opacity .35s, translate .45s var(--ease); pointer-events: none; } .x-pn.lig { opacity: 1; translate: 0; }
+.x-pn h3 { font-size: 64px; } .x-pn:not(.lig) { visibility: hidden; }
+.x-ct { left: 96px; width: 760px; padding: 14px 30px; display: flex; flex-direction: column; justify-content: space-evenly; font: 700 30px/1.2 var(--txt); } .x-ct span { display: flex; justify-content: space-between; align-items: center; } .x-ct b { font: 400 50px/1 var(--tit); color: var(--azul); white-space: nowrap; }
+.x-ct input { width: 100%; height: 34px; accent-color: var(--acento); cursor: pointer; margin: 0; }
+.x-rs { left: 890px; width: 614px; padding: 10px 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px; font: 700 30px/1.2 var(--txt); transition: background .3s; } .x-rs b { font: 400 58px/1 var(--tit); white-space: nowrap; } .x-rs.ok { background: var(--verde2); } .x-rs.ruim { background: var(--acento2); } .x-rs.ruim b { color: var(--acento); }
+.x-br { left: 96px; width: 1408px; display: flex; align-items: center; gap: 24px; } .x-br span { width: 300px; flex: none; font: 700 32px/1.15 var(--txt); } .x-br i { height: 100%; border-radius: 8px; flex: none; animation: d-abre .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); } .x-br b { font: 800 30px/1.15 var(--txt); white-space: nowrap; }
+.x-sq { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 14px; padding: 12px; font: 600 27px/1.25 var(--txt); color: var(--tinta2); text-wrap: balance; } .x-sq b { font: 400 42px/1.1 var(--tit); text-transform: uppercase; color: var(--ink); }
+.x-dc { background: #fff; border: var(--borda); border-top: 18px solid var(--cd); padding: 24px 40px; display: flex; flex-direction: column; justify-content: space-evenly; } .x-dc h3 { margin: 0; font: 400 42px/1.15 var(--tit); text-transform: uppercase; } .x-dc p { margin: 0; font: 700 30px/1.3 var(--txt); border-bottom: 2px solid var(--giz); padding-bottom: 10px; } .x-dc small { display: block; font: 700 20px/1.3 var(--mono); color: var(--acento); }
+.x-bl { padding: 30px 38px; font-weight: 700; line-height: 1.3; font-family: var(--txt); text-wrap: balance; } .x-bl.e { border-radius: 30px 30px 30px 0; } .x-bl.d { border-radius: 30px 30px 0 30px; } .x-bl em { font-style: normal; color: var(--acento); }
+.x-ex { background: #fff; border: var(--borda); border-radius: 10px; } .x-ex i, .x-ex u { position: absolute; background: var(--ink); } .x-ex i { left: 0; right: 0; top: 50%; height: 3px; } .x-ex u { top: 0; bottom: 0; left: 50%; width: 3px; } .x-ex span { position: absolute; font: 700 26px/1.1 var(--txt); color: var(--tinta2); }
+.x-pt { width: 180px; display: flex; flex-direction: column; align-items: center; gap: 6px; font: 700 26px/1.1 var(--txt); text-align: center; } .x-pt i { width: 34px; height: 34px; border: 3px solid var(--ink); border-radius: 50%; }
+.x-gr { background-image: linear-gradient(90deg, #cfcdc6 2px, transparent 2px); border-right: 2px solid #cfcdc6; } .x-gl { left: 96px; display: flex; align-items: center; font: 700 30px/1.1 var(--txt); } .x-gb { display: grid; place-items: center; border: var(--borda); border-radius: 8px; font: 800 26px/1 var(--txt); color: #fff; white-space: nowrap; } .x-gt { text-align: center; font: 700 22px/1 var(--mono); }
+.ato-w { left: 480px; top: 200px; width: 1024px; display: flex; flex-direction: column; gap: 34px; } .ato-w > * { position: static !important; margin: 0; width: auto; } .ato-w .ato-s { padding-left: 6px; max-width: 1000px; text-wrap: balance; }
+.a-def b { font-size: 62px; }
+
+
+/* Aula 14 · arvore de tarefas */
+.esc b { opacity: 0; transition: opacity .5s; text-align: right; color: var(--acento); } #entrega[data-p="1"] .esc b { opacity: 1; }
+.tr2 { animation: t-in .5s var(--ease) both; animation-delay: calc(var(--d) * 1ms); } @keyframes t-in { from { opacity: 0; } }
+
+</style>
+</head>
+<body data-titulo="Projetos · Aula 14" data-tema="papel">
+<div id="stage">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cabedal" viewBox="0 0 640 320" overflow="visible">
+    <path d="M244 100 L286 62 L304 78 L276 126 Z" fill="var(--forro,#F1DFC8)" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M70 232 C56 190 58 138 76 104 C84 90 104 88 116 100 C142 126 194 128 226 112 L268 84 C306 126 366 148 430 160 C512 174 566 192 572 232 Z" fill="var(--cab,#C68A4E)" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M430 160 C512 174 566 192 572 232 H452 C436 208 428 184 430 160 Z" fill="var(--bico,#A96E37)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M70 232 C58 196 58 160 66 128 C104 142 130 184 132 232 Z" fill="var(--bico,#A96E37)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+    <g style="opacity:var(--rec,1)"><path d="M238 106 L268 84 C284 102 304 116 326 126 L338 232 H226 Z" fill="var(--sela,#7C4A22)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><path d="M248 114 L268 98 C282 112 298 124 316 132 L326 222 H238 Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/></g>
+    <path d="M442 172 C442 190 448 208 460 224 M78 140 C106 156 120 190 122 224" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <path d="M262 124 L306 92 M288 144 L334 112 M320 158 L364 130" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M262 124 L306 92 M288 144 L334 112 M320 158 L364 130" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0" opacity=".85"/>
+  </symbol>
+  <symbol id="sola" viewBox="0 0 640 320" overflow="visible">
+    <path d="M58 232 H584 C594 232 596 246 590 258 C582 276 566 282 540 282 H94 C66 282 50 262 58 232 Z" fill="#fff" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M56 258 H590 C582 276 566 282 540 282 H94 C74 282 60 272 56 258 Z" fill="#8B8F96" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="par" viewBox="0 0 640 320" overflow="visible"><use href="#cabedal" width="640" height="320"/><use href="#sola" width="640" height="320"/></symbol>
+</svg>
+
+<section class="slide" id="capa" data-nome="Capa" data-sem-hud>
+<h1 class="a-capa en">Do projeto<br><em>às tarefas</em></h1>
+<p class="sub en" style="--d:300;top:610px;width:640px"><b>O plano de desenvolvimento da linha</b><br>Projetos · Aula 14<br>Técnico em Design de Calçados</p>
+<svg class="sap en" style="--d:100;left:770px;top:240px;width:750px;height:430px;" viewBox="0 0 750 430"><path class="tr2" style="--d:200" d="M370 80 V130 H100 V180" fill="none" stroke="#1A1A1A" stroke-width="4"/><path class="tr2" style="--d:260" d="M370 80 V130 H370 V180" fill="none" stroke="#1A1A1A" stroke-width="4"/><path class="tr2" style="--d:320" d="M370 80 V130 H640 V180" fill="none" stroke="#1A1A1A" stroke-width="4"/><path class="tr2" style="--d:380" d="M100 260 V305 H45 V350" fill="none" stroke="#1A1A1A" stroke-width="4"/><path class="tr2" style="--d:440" d="M100 260 V305 H155 V350" fill="none" stroke="#1A1A1A" stroke-width="4"/><path class="tr2" style="--d:500" d="M370 260 V305 H315 V350" fill="none" stroke="#1A1A1A" stroke-width="4"/><path class="tr2" style="--d:560" d="M370 260 V305 H425 V350" fill="none" stroke="#1A1A1A" stroke-width="4"/><path class="tr2" style="--d:620" d="M640 260 V305 H585 V350" fill="none" stroke="#1A1A1A" stroke-width="4"/><path class="tr2" style="--d:680" d="M640 260 V305 H695 V350" fill="none" stroke="#1A1A1A" stroke-width="4"/><g class="tr2" style="--d:200"><rect x="270" y="0" width="200" height="80" rx="10" fill="#D3161D" stroke="#1A1A1A" stroke-width="4"/><text x="370.0" y="51.9" text-anchor="middle" font-size="34" style=fill:#fff>Linha</text></g><g class="tr2" style="--d:290"><rect x="0" y="180" width="200" height="80" rx="10" fill="#DDE9F4" stroke="#1A1A1A" stroke-width="4"/><text x="100.0" y="231.9" text-anchor="middle" font-size="34">Desenho</text></g><g class="tr2" style="--d:380"><rect x="270" y="180" width="200" height="80" rx="10" fill="#F1DFC8" stroke="#1A1A1A" stroke-width="4"/><text x="370.0" y="231.9" text-anchor="middle" font-size="34">Par</text></g><g class="tr2" style="--d:470"><rect x="540" y="180" width="200" height="80" rx="10" fill="#D3EDDD" stroke="#1A1A1A" stroke-width="4"/><text x="640.0" y="231.9" text-anchor="middle" font-size="34">Papéis</text></g><g class="tr2" style="--d:560"><rect x="0" y="350" width="90" height="60" rx="10" fill="#fff" stroke="#1A1A1A" stroke-width="4"/><text x="45.0" y="391.9" text-anchor="middle" font-size="34"></text></g><g class="tr2" style="--d:650"><rect x="110" y="350" width="90" height="60" rx="10" fill="#fff" stroke="#1A1A1A" stroke-width="4"/><text x="155.0" y="391.9" text-anchor="middle" font-size="34"></text></g><g class="tr2" style="--d:740"><rect x="270" y="350" width="90" height="60" rx="10" fill="#fff" stroke="#1A1A1A" stroke-width="4"/><text x="315.0" y="391.9" text-anchor="middle" font-size="34"></text></g><g class="tr2" style="--d:830"><rect x="380" y="350" width="90" height="60" rx="10" fill="#fff" stroke="#1A1A1A" stroke-width="4"/><text x="425.0" y="391.9" text-anchor="middle" font-size="34"></text></g><g class="tr2" style="--d:920"><rect x="540" y="350" width="90" height="60" rx="10" fill="#fff" stroke="#1A1A1A" stroke-width="4"/><text x="585.0" y="391.9" text-anchor="middle" font-size="34"></text></g><g class="tr2" style="--d:1010"><rect x="650" y="350" width="90" height="60" rx="10" fill="#fff" stroke="#1A1A1A" stroke-width="4"/><text x="695.0" y="391.9" text-anchor="middle" font-size="34"></text></g></svg>
+</section>
+<section class="slide" id="dividas" data-nome="As ressalvas">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">Primeiro, <em>as dívidas</em></h2>
+<div class="nb e-l   en" style="--d:200;left:96px;width:1408px;top:250px;height:150px;grid-template-columns:360px 1fr;column-gap:26px;font-size:40px;font-weight:700"><b>Com ressalva</b><span>Mostrem a prova que faltou, em um minuto</span></div>
+<div class="nb e-l   en" style="--d:400;left:96px;width:1408px;top:428px;height:150px;grid-template-columns:360px 1fr;column-gap:26px;font-size:40px;font-weight:700"><b>Devolvido</b><span>Três minutos: só o que foi refeito</span></div>
+<div class="nb e-l   en" style="--d:600;left:96px;width:1408px;top:606px;height:150px;grid-template-columns:360px 1fr;column-gap:26px;font-size:40px;font-weight:700"><b>Aprovado</b><span>Façam uma pergunta a quem apresenta</span></div>
+</section>
+<section class="slide" id="grande" data-nome="Tarefa impossível">
+<h2 class="tt en">“Fazer o protótipo”. <em>Quem começa?</em></h2>
+<div class="nb x-bl e  en" style="--d:300;left:96px;top:260px;width:640px;font-size:42px"><span>“Eu achei que você ia pedir o material.”</span></div>
+<div class="nb x-bl d a en" style="--d:800;left:864px;top:420px;width:640px;font-size:42px"><span>“Eu achei que era depois do molde.”</span></div>
+<p class="sub cen en" style="--d:1400;left:96px;top:680px;width:1408px;">Quando a tarefa é grande demais, <b>todo mundo espera por todo mundo.</b></p>
+</section>
+<section class="slide" id="ato1" data-nome="Parte 1">
+<div class="ato-n pop">1</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">O que vai<br><em>existir</em></h2><p class="ato-s en" style="--d:400">Antes de listar o que fazer, listem o que tem de ficar pronto.</p></div>
+<div class="ato-f en" style="--d:600"><span>Entrega</span><span>Árvore</span><span>Nada de fora</span></div>
+</section>
+<section class="slide" id="entrega" data-nome="Entrega">
+<h2 class="tt en">Entrega é <em>coisa. Tarefa é ação</em></h2>
+<div class="nb e-l esc  en" style="--d:200;left:96px;width:1408px;top:235px;height:122px;grid-template-columns:1fr 260px;column-gap:26px;font-size:40px;font-weight:700"><span>Molde conferido</span><b>Entrega</b></div>
+<div class="nb e-l esc  en" style="--d:400;left:96px;width:1408px;top:377px;height:122px;grid-template-columns:1fr 260px;column-gap:26px;font-size:40px;font-weight:700"><span>Riscar o molde</span><b>Tarefa</b></div>
+<div class="nb e-l esc  en" style="--d:600;left:96px;width:1408px;top:519px;height:122px;grid-template-columns:1fr 260px;column-gap:26px;font-size:40px;font-weight:700"><span>Comprar o couro</span><b>Tarefa</b></div>
+<div class="nb e-l esc  en" style="--d:800;left:96px;width:1408px;top:661px;height:122px;grid-template-columns:1fr 260px;column-gap:26px;font-size:40px;font-weight:700"><span>Ficha técnica preenchida</span><b>Entrega</b></div>
+<p class="sub cen" data-s="1" style="left:96px;top:800px;width:1408px;font-size:28px"><b>Entrega:</b> dá para pegar, abrir ou conferir. <b>Tarefa:</b> começa com verbo.</p>
+</section>
+<section class="slide" id="arvore" data-nome="A árvore da Turno">
+<h2 class="tt en">A linha inteira <em>em uma árvore</em></h2>
+<svg class="sap en" style="--d:100;left:96px;top:230px;width:1408px;height:560px;" viewBox="0 0 1408 560"><path data-s="1" d="M704 90 V125 H220 V160" fill="none" stroke="#1A1A1A" stroke-width="4"/><path data-s="2" d="M220 244 V267 H220 V290" fill="none" stroke="#1A1A1A" stroke-width="4"/><path data-s="1" d="M704 90 V125 H700 V160" fill="none" stroke="#1A1A1A" stroke-width="4"/><path data-s="2" d="M700 244 V267 H700 V290" fill="none" stroke="#1A1A1A" stroke-width="4"/><path data-s="1" d="M704 90 V125 H1180 V160" fill="none" stroke="#1A1A1A" stroke-width="4"/><path data-s="2" d="M1180 244 V267 H1180 V290" fill="none" stroke="#1A1A1A" stroke-width="4"/><g class="tr2" style="--d:200"><rect x="504" y="6" width="400" height="84" rx="10" fill="#D3161D" stroke="#1A1A1A" stroke-width="4"/><text x="704.0" y="58.5" text-anchor="middle" font-size="30" style=fill:#fff>Linha Turno aprovada</text></g><g data-s="1"><rect x="20" y="160" width="400" height="84" rx="10" fill="#DDE9F4" stroke="#1A1A1A" stroke-width="4"/><text x="220.0" y="212.5" text-anchor="middle" font-size="30">Desenho</text></g><g data-s="2"><rect x="60" y="290" width="320" height="70" rx="10" fill="#fff" stroke="#1A1A1A" stroke-width="4"/><text x="220.0" y="335.5" text-anchor="middle" font-size="30">Croqui escolhido</text></g><g data-s="2"><rect x="60" y="380" width="320" height="70" rx="10" fill="#fff" stroke="#1A1A1A" stroke-width="4"/><text x="220.0" y="425.5" text-anchor="middle" font-size="30">Molde conferido</text></g><g data-s="1"><rect x="500" y="160" width="400" height="84" rx="10" fill="#F1DFC8" stroke="#1A1A1A" stroke-width="4"/><text x="700.0" y="212.5" text-anchor="middle" font-size="30">Par de teste</text></g><g data-s="2"><rect x="540" y="290" width="320" height="70" rx="10" fill="#fff" stroke="#1A1A1A" stroke-width="4"/><text x="700.0" y="335.5" text-anchor="middle" font-size="30">Material na mão</text></g><g data-s="2"><rect x="540" y="380" width="320" height="70" rx="10" fill="#fff" stroke="#1A1A1A" stroke-width="4"/><text x="700.0" y="425.5" text-anchor="middle" font-size="30">Protótipo</text></g><g data-s="2"><rect x="540" y="470" width="320" height="70" rx="10" fill="#fff" stroke="#1A1A1A" stroke-width="4"/><text x="700.0" y="515.5" text-anchor="middle" font-size="30">Teste e ajuste</text></g><g data-s="1"><rect x="980" y="160" width="400" height="84" rx="10" fill="#D3EDDD" stroke="#1A1A1A" stroke-width="4"/><text x="1180.0" y="212.5" text-anchor="middle" font-size="30">Papéis</text></g><g data-s="2"><rect x="1020" y="290" width="320" height="70" rx="10" fill="#fff" stroke="#1A1A1A" stroke-width="4"/><text x="1180.0" y="335.5" text-anchor="middle" font-size="30">Ficha técnica</text></g><g data-s="2"><rect x="1020" y="380" width="320" height="70" rx="10" fill="#fff" stroke="#1A1A1A" stroke-width="4"/><text x="1180.0" y="425.5" text-anchor="middle" font-size="30">Custo do par</text></g><g data-s="2"><rect x="1020" y="470" width="320" height="70" rx="10" fill="#fff" stroke="#1A1A1A" stroke-width="4"/><text x="1180.0" y="515.5" text-anchor="middle" font-size="30">Catálogo</text></g></svg>
+</section>
+<section class="slide" id="cem" data-nome="Nada de fora">
+<h2 class="tt en">Se não está na árvore, <em>não será feito</em></h2>
+<div class="nb e-c v en" style="--d:200;left:96px;top:240px;width:448px;height:330px;--fp:38px;"><small>ESQUECIDO</small><h3>Etiqueta</h3><p>A lei exige. Ninguém pôs na árvore.</p></div>
+<div class="nb e-c v" data-s="1" style="left:576px;top:240px;width:448px;height:330px;--fp:38px;"><small>ESQUECIDO</small><h3>Devolver as formas</h3><p>Emprestadas. Ninguém é dono.</p></div>
+<div class="nb e-c a" data-s="2" style="left:1056px;top:240px;width:448px;height:330px;--fp:38px;"><small>DEMAIS</small><h3>Desfile</h3><p>Não estava no escopo. Sai.</p></div>
+<p class="sub cen" data-s="2" style="left:96px;top:640px;width:1408px;">A soma dos galhos tem de dar <b>o projeto todo, e só ele.</b></p>
+</section>
+<section class="slide" id="quiz1" data-nome="Quiz 1">
+<div class="din"><b>V</b>votação</div><h2 class="tt curto en">Qual é <em>uma entrega?</em></h2>
+<div class="nb e-op enx" style="--d:200;top:250px"><b>A</b>Pensar no solado.</div>
+<div class="nb e-op certa enx" style="--d:350;top:395px"><b>B</b>Solado escolhido, com amostra e preço.</div>
+<div class="nb e-op enx" style="--d:500;top:540px"><b>C</b>Pesquisar solados na internet.</div>
+<p class="sub" data-s="1" style="top:705px"><b>B.</b> Dá para mostrar e dizer se está pronta. As outras são ações.</p>
+</section>
+<section class="slide" id="ato2" data-nome="Parte 2">
+<div class="ato-n pop">2</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">Do galho à<br><em>tarefa</em></h2><p class="ato-s en" style="--d:400">Partir até caber em uma pessoa e em uma aula.</p></div>
+<div class="ato-f en" style="--d:600"><span>Verbo</span><span>Um responsável</span><span>Pronto</span></div>
+</section>
+<section class="slide" id="partir" data-nome="Partir o protótipo">
+<h2 class="tt en">Uma entrega, <em>sete tarefas</em></h2>
+<div class="nb e-l en" style="--d:200;left:96px;width:688px;top:240px;height:108px;font-size:36px;font-weight:700;grid-template-columns:60px 1fr"><b>1</b>Separar material e forma</div><div class="nb e-l en" style="--d:350;left:96px;width:688px;top:370px;height:108px;font-size:36px;font-weight:700;grid-template-columns:60px 1fr"><b>2</b>Cortar as peças</div><div class="nb e-l en" style="--d:500;left:96px;width:688px;top:500px;height:108px;font-size:36px;font-weight:700;grid-template-columns:60px 1fr"><b>3</b>Chanfrar e colar as bordas</div><div class="nb e-l en" style="--d:650;left:96px;width:688px;top:630px;height:108px;font-size:36px;font-weight:700;grid-template-columns:60px 1fr"><b>4</b>Costurar o cabedal</div><div class="nb e-l en" style="--d:800;left:816px;width:688px;top:240px;height:108px;font-size:36px;font-weight:700;grid-template-columns:60px 1fr"><b>5</b>Montar na forma</div><div class="nb e-l en" style="--d:950;left:816px;width:688px;top:370px;height:108px;font-size:36px;font-weight:700;grid-template-columns:60px 1fr"><b>6</b>Colar a sola</div><div class="nb e-l en" style="--d:1100;left:816px;width:688px;top:500px;height:108px;font-size:36px;font-weight:700;grid-template-columns:60px 1fr"><b>7</b>Limpar e fotografar</div>
+<p class="sub cen en" style="--d:1500;left:96px;top:785px;width:1408px;font-size:30px">Agora dá para saber <b>quem começa amanhã.</b></p>
+</section>
+<section class="slide" id="tamanho" data-nome="Tamanho certo">
+<h2 class="tt en">O tamanho <em>de uma tarefa</em></h2>
+<div class="nb e-c v en" style="--d:200;left:96px;top:240px;width:448px;height:370px;--fp:36px;"><small>GRANDE</small><h3>“Fazer o par”</h3><p>Ninguém sabe a quanto está.</p></div>
+<div class="nb e-c g" data-s="1" style="left:576px;top:240px;width:448px;height:370px;--fp:36px;"><small>NA MEDIDA</small><h3>“Cortar as peças do pé direito”</h3><p>Uma pessoa, uma aula.</p></div>
+<div class="nb e-c a" data-s="2" style="left:1056px;top:240px;width:448px;height:370px;--fp:36px;"><small>MIÚDA</small><h3>“Pegar a faca”</h3><p>Controlar dá mais trabalho que fazer.</p></div>
+<p class="sub cen" data-s="2" style="left:96px;top:680px;width:1408px;">Regra: <b>cabe em uma aula e termina com algo para mostrar.</b></p>
+</section>
+<section class="slide" id="dono" data-nome="Responsável">
+<h2 class="tt en">Dois donos <em>é nenhum</em></h2>
+<div class="nb e-c v en" style="--d:200;left:96px;top:240px;width:688px;height:330px;--fp:40px;"><small>SEM DONO</small><h3>“A equipe faz.”</h3><p>Na sexta, ninguém fez.</p></div>
+<div class="nb e-c g" data-s="1" style="left:816px;top:240px;width:688px;height:330px;--fp:40px;"><small>COM DONO</small><h3>“Responsável: papel Produto.”</h3><p>Pode pedir ajuda. Mas é quem responde.</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:660px;width:1408px;"><b>Responsável:</b> quem garante que a tarefa termina, mesmo com ajuda.</p>
+</section>
+<section class="slide" id="pronto" data-nome="Definição de pronto">
+<h2 class="tt en">Pronto, <em>segundo quem?</em></h2>
+<div class="nb e-l   en" style="--d:200;left:96px;width:1408px;top:240px;height:130px;grid-template-columns:1fr .8fr 1.6fr;column-gap:26px;font-size:36px;font-weight:700"><b>Tarefa</b><b>“Está pronto”</b><b>Pronto combinado</b></div>
+<div class="nb e-l  " data-s="1" style="left:96px;width:1408px;top:390px;height:130px;grid-template-columns:1fr .8fr 1.6fr;column-gap:26px;font-size:36px;font-weight:700"><span>Cortar as peças</span><span>“Cortei”</span><span>Doze peças, marcadas, sem rebarba</span></div>
+<div class="nb e-l  " data-s="2" style="left:96px;width:1408px;top:540px;height:130px;grid-template-columns:1fr .8fr 1.6fr;column-gap:26px;font-size:36px;font-weight:700"><span>Fazer o molde</span><span>“Desenhei”</span><span>Recortado, testado na forma, com margem</span></div>
+<div class="nb e-l  " data-s="3" style="left:96px;width:1408px;top:690px;height:130px;grid-template-columns:1fr .8fr 1.6fr;column-gap:26px;font-size:36px;font-weight:700"><span>Calcular o custo</span><span>“Quase”</span><span>Todas as linhas com preço e origem</span></div>
+</section>
+<section class="slide" id="ficha" data-nome="Ficha da tarefa">
+<h2 class="tt en">Seis campos <em>em cada papel</em></h2>
+<button class="nb x-bt lig" data-x="0" style="top:235px;height:81px"><b>1</b>O quê</button><button class="nb x-bt" data-x="1" style="top:330px;height:81px"><b>2</b>Quem</button><button class="nb x-bt" data-x="2" style="top:425px;height:81px"><b>3</b>Depende de</button><button class="nb x-bt" data-x="3" style="top:520px;height:81px"><b>4</b>Precisa de</button><button class="nb x-bt" data-x="4" style="top:615px;height:81px"><b>5</b>Quanto tempo</button><button class="nb x-bt" data-x="5" style="top:710px;height:81px"><b>6</b>Pronto quando</button>
+<div class="nb e-c x-pn a lig" data-y="0"><h3>Costurar o cabedal</h3><p>Verbo na frente. Uma ação só.</p></div><div class="nb e-c x-pn c" data-y="1"><h3>Papel Produto</h3><p>Uma pessoa. Ajuda pode ter várias.</p></div><div class="nb e-c x-pn v" data-y="2"><h3>Peças cortadas e coladas</h3><p>O que precisa estar pronto antes.</p></div><div class="nb e-c x-pn " data-y="3"><h3>Máquina, linha, agulha</h3><p>E alguém autorizado a usar a máquina.</p></div><div class="nb e-c x-pn a" data-y="4"><h3>Uma aula</h3><p>Por enquanto é palpite. Na próxima, vamos medir.</p></div><div class="nb e-c x-pn g" data-y="5"><h3>Costura fechada, sem ponto falho</h3><p>Outra pessoa olha e concorda.</p></div>
+<p class="sub en" style="--d:900;top:805px;font-size:26px">Clique em cada campo. Uma tarefa por papel.</p>
+</section>
+<section class="slide" id="quiz2" data-nome="Quiz 2">
+<div class="din"><b>V</b>votação</div><h2 class="tt curto en">A tarefa está <em>90% pronta</em></h2>
+<div class="nb e-op enx" style="--d:200;top:250px"><b>A</b>Ótimo: quase lá.</div>
+<div class="nb e-op certa enx" style="--d:350;top:395px"><b>B</b>Não está pronta. O que falta?</div>
+<div class="nb e-op enx" style="--d:500;top:540px"><b>C</b>Marcar como feita e seguir.</div>
+<p class="sub" data-s="1" style="top:705px"><b>B.</b> Quase pronto não libera a próxima. Digam o que falta e quando termina.</p>
+</section>
+<section class="slide" id="ato3" data-nome="Parte 3">
+<div class="ato-n pop">3</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">A árvore<br>da <em>equipe</em></h2><p class="ato-s en" style="--d:400">O projeto de vocês, até o comitê final.</p></div>
+<div class="ato-f en" style="--d:600"><span>Entregas</span><span>Tarefas</span><span>O que faltou</span></div>
+</section>
+<section class="slide" id="curso" data-nome="O que vem pela frente">
+<h2 class="tt en">O caminho <em>até o par</em></h2>
+<div class="nb x-sq a en" style="--d:200;left:96px;top:300px;width:246px;height:230px"><b>Plano</b>aulas 14 a 20</div><div class="nb x-sq c en" style="--d:400;left:386px;top:300px;width:246px;height:230px"><b>Conceito</b>aulas 21 a 30</div><svg class="sap en" style="--d:400;left:348px;top:399px;width:32px;height:32px" viewBox="0 0 32 32"><path d="M2 16 H28 M18 6 L28 16 L18 26" fill="none" stroke="#1A1A1A" stroke-width="5"/></svg><div class="nb x-sq  en" style="--d:600;left:676px;top:300px;width:246px;height:230px"><b>Projeto técnico</b>aulas 31 a 40</div><svg class="sap en" style="--d:600;left:638px;top:399px;width:32px;height:32px" viewBox="0 0 32 32"><path d="M2 16 H28 M18 6 L28 16 L18 26" fill="none" stroke="#1A1A1A" stroke-width="5"/></svg><div class="nb x-sq v en" style="--d:800;left:966px;top:300px;width:246px;height:230px"><b>Protótipo</b>aulas 41 a 51</div><svg class="sap en" style="--d:800;left:928px;top:399px;width:32px;height:32px" viewBox="0 0 32 32"><path d="M2 16 H28 M18 6 L28 16 L18 26" fill="none" stroke="#1A1A1A" stroke-width="5"/></svg><div class="nb x-sq g en" style="--d:1000;left:1256px;top:300px;width:246px;height:230px"><b>Defesa</b>aulas 52 a 55</div><svg class="sap en" style="--d:1000;left:1218px;top:399px;width:32px;height:32px" viewBox="0 0 32 32"><path d="M2 16 H28 M18 6 L28 16 L18 26" fill="none" stroke="#1A1A1A" stroke-width="5"/></svg>
+<p class="sub cen en" style="--d:1400;left:96px;top:620px;width:1408px;">As entregas da equipe precisam <b>caber nessas cinco partes.</b></p>
+</section>
+<section class="slide" id="missao" data-nome="A missão">
+<div class="din"><b>T</b>tempo</div><h2 class="tt curto en">Construam <em>de cima para baixo</em></h2>
+<div class="nb a-def en" style="--d:200;top:235px;height:124px"><b>1</b><span>No topo, a linha de vocês em uma frase</span></div>
+<div class="nb a-def en" style="--d:400;top:380px;height:124px"><b>2</b><span>Três a cinco entregas grandes</span></div>
+<div class="nb a-def en" style="--d:600;top:525px;height:124px"><b>3</b><span>Partam até ter pelo menos vinte tarefas</span></div>
+<div class="nb a-def en" style="--d:800;top:670px;height:124px"><b>4</b><span>Em dez delas, completem os seis campos</span></div>
+</section>
+<section class="slide" id="relogio" data-nome="Tempo">
+<div class="din"><b>T</b>tempo</div><h2 class="tt curto en">Cinquenta minutos <em>de árvore</em></h2>
+<div class="e-tempo a enx" style="--d:200;left:96px;width:396px"><b>10 min</b>entregas</div>
+<div class="e-tempo c enx" style="--d:500;left:510px;width:488px"><b>20 min</b>partir em tarefas</div>
+<div class="e-tempo v enx" style="--d:800;left:1016px;width:488px"><b>20 min</b>completar dez papéis</div>
+<p class="sub en" style="--d:1100;left:96px;top:690px;width:1408px;">Papel, caneta e mesa. <b>Uma tarefa por papel, para poder mudar de lugar.</b></p>
+</section>
+<section class="slide" id="virada" data-nome="Caça ao que falta">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">Outra equipe <em>procura o buraco</em></h2>
+<div class="nb e-c c en" style="--d:200;left:96px;top:240px;width:688px;height:400px;--fp:38px"><h3>Quem visita</h3><p>Tem cinco minutos para achar três tarefas que faltam.</p><p>Dicas: comprar, conferir, guardar, pedir licença, limpar.</p></div><div class="nb e-c en" style="--d:600;left:816px;top:240px;width:688px;height:400px;--fp:38px"><h3>Quem recebe</h3><p>Aceita, ou explica por que está fora do escopo.</p><p>Não vale “a gente ia pôr”.</p></div>
+<p class="sub cen en" style="--d:1000;left:96px;top:710px;width:1408px;">Cada falta achada hoje <b>é um atraso a menos no mês que vem.</b></p>
+</section>
+<section class="slide" id="defesa" data-nome="A defesa">
+<div class="din"><b>G</b>placar</div><h2 class="tt curto en">Um galho <em>até a ponta</em></h2>
+<div class="nb e-fala enx" style="--d:200;left:96px;top:240px"><p>“Para entregar <u>…</u></p><p>vamos <u>três tarefas</u></p><p>A primeira é de <u>papel</u></p><p>e estará pronta quando <u>…</u>”</p></div>
+<div class="nb e-pt en" style="--d:500;top:240px"><b>+1</b>Tarefas começam com verbo</div>
+<div class="nb e-pt en" style="--d:700;top:410px"><b>+1</b>Um responsável em cada</div>
+<div class="nb e-pt en" style="--d:900;top:580px"><b>+1</b>Pronto que dá para conferir</div>
+</section>
+<section class="slide" id="muda" data-nome="O que muda">
+<h2 class="tt en">O que isto <em>muda na linha</em></h2>
+<div class="nb e-c a en" style="--d:200;left:96px;top:235px;width:688px;height:265px;--fp:36px;"><small>MERCADO</small><p>A loja só recebe se nada foi esquecido.</p></div>
+<div class="nb e-c c en" style="--d:400;left:816px;top:235px;width:688px;height:265px;--fp:36px;"><small>PRODUTO</small><p>Cada peça do par tem uma tarefa e um dono.</p></div>
+<div class="nb e-c  en" style="--d:600;left:96px;top:524px;width:688px;height:265px;--fp:36px;"><small>FÁBRICA</small><p>Ninguém para esperando ordem.</p></div>
+<div class="nb e-c g en" style="--d:800;left:816px;top:524px;width:688px;height:265px;--fp:36px;"><small>CUSTO</small><p>Tarefa esquecida aparece como gasto extra.</p></div>
+</section>
+<section class="slide" id="checagem" data-nome="Checagem">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">De <em>cabeça</em></h2>
+<div class="nb e-q en" style="--d:100;top:225px">Coisa pronta que dá para conferir?<span data-s="1">Entrega</span></div>
+<div class="nb e-q en" style="--d:200;top:347px">Ação que começa com verbo?<span data-s="2">Tarefa</span></div>
+<div class="nb e-q en" style="--d:300;top:469px">Quem garante que termina?<span data-s="3">Responsável</span></div>
+<div class="nb e-q en" style="--d:400;top:591px">Tarefa boa cabe em quanto?<span data-s="4">Uma aula</span></div>
+<div class="nb e-q en" style="--d:500;top:713px">Noventa por cento pronta é…?<span data-s="5">Não pronta</span></div>
+</section>
+<section class="slide" id="saida" data-nome="O que fica">
+<h2 class="tt en">Grande vira <em>possível</em></h2>
+<div class="e-tri a en" style="--d:200;left:96px">Entrega</div>
+<div class="e-tri c en" style="--d:450;left:576px">Tarefa</div>
+<div class="e-tri g en" style="--d:700;left:1056px">Dono</div>
+<div class="nb e-c en" style="--d:1000;left:96px;top:550px;width:1408px;height:210px"><small>PRÓXIMA AULA</small><p style="font-size:38px;color:var(--ink)">Cronograma: quanto tempo cada tarefa leva de verdade. Tragam os papéis e um relógio.</p></div>
+</section>
+<section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+<h2 class="a-capa en" style="top:170px;width:700px">Até a<br><em>próxima</em></h2>
+<svg class="sap zoom" style="--d:200;left:770px;top:250px;width:740px;height:370px;" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/></svg>
+<p class="sub en" style="--d:500;top:640px;width:700px">Guardem as tarefas em um envelope. Vamos espalhar tudo no calendário.</p>
+<p class="sub en" style="--d:700;top:780px;font-size:24px">Motor de apresentação criado por Igor Cacerez.</p>
+</section>
+
+<img class="marca" src="senai.png" alt="SENAI">
+</div>
+<script src="deck.js?v=2"></script>
+<script>
+;(()=>{
+// passo atual no slide, para o CSS reagir
+addEventListener('deck:passo', e => { e.detail.slide.dataset.p = e.detail.passo; });
+// lugar reservado: contorno tracejado dos cartoes que ainda vao entrar, para o slide nao abrir vazio
+document.querySelectorAll('.slide > .nb[data-s]').forEach(e => { const g = e.cloneNode(false); g.removeAttribute('data-s'); g.classList.remove('on'); g.classList.add('a-gh'); g.setAttribute('aria-hidden', 'true'); e.before(g); });
+// explora: botao troca o painel
+document.querySelectorAll('.x-bt').forEach(b => b.addEventListener('click', () => { const s = b.closest('.slide'); s.querySelectorAll('.x-bt,.x-pn').forEach(e => e.classList.toggle('lig', (e.dataset.x ?? e.dataset.y) === b.dataset.x)); b.blur(); }));
+// calcula: controles e resultados
+document.querySelectorAll('.slide').forEach(s => { const ks = [...s.querySelectorAll('.x-ct input')]; if (!ks.length) return; const rs = [...s.querySelectorAll('.x-rs')].map(e => [e, new Function('v', 'return ' + e.dataset.e), e.dataset.ok && new Function('v', 'r', 'return ' + e.dataset.ok)]);
+  const n = (x, d) => x.toLocaleString('pt-BR', { maximumFractionDigits: d }), f = { rs: x => 'R$ ' + x.toLocaleString('pt-BR', Math.abs(x) < 1000 && x % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 }), n: x => n(x, 1), '%': x => n(x, 1) + '%', txt: x => x };
+  const calc = () => { const v = {}; ks.forEach(i => { v[i.dataset.k] = +i.value; i.parentElement.querySelector('b').textContent = i.dataset.a + n(+i.value, 2) + i.dataset.b; }); rs.forEach(([e, g, ok]) => { const r = g(v); e.querySelector('b').textContent = f[e.dataset.t](r); if (ok) { const b = !!ok(v, r); e.classList.toggle('ok', b); e.classList.toggle('ruim', !b); } }); };
+  ks.forEach(i => { i.addEventListener('input', calc); i.addEventListener('change', () => i.blur()); ['pointerdown', 'pointerup'].forEach(t => i.addEventListener(t, e => e.stopPropagation())); }); calc(); });
+})();
+;(()=>{
+
+})();
+</script>
+</body>
+</html>

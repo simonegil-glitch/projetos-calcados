@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 18 · Custo-alvo e investimento</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="deck.css?v=2">
+<style>
+:root {
+  --papel: #F5F4F0; --acento: #D3161D; --acento2: #FBE3E1; --azul: #1D5C9E; --azul2: #DDE9F4;
+  --couro: #C68A4E; --couro2: #F1DFC8; --verde: #1B8A4F; --verde2: #D3EDDD; --ink: #1A1A1A; --giz: #E9E7E0;
+  --borda: 3px solid var(--ink); --grade: rgba(29, 92, 158, .07);
+}
+.slide > h1, .slide > h2, .slide > h3, .slide > p { margin: 0; }
+.slide p { text-wrap: balance; }
+.marca { position: absolute; right: 96px; top: 26px; width: 122px; z-index: 25; pointer-events: none; }
+.stage.geral .marca { display: none; }
+.hud .d { right: 240px; } .hud .e i, .hud .mk.b { display: none; }
+
+.tt { left: 96px; top: 92px; width: 1408px; font: 400 76px/1.18 var(--tit); text-transform: uppercase; color: var(--ink); }
+.tt.curto { width: 1150px; }
+.tt em, .pg em, .ato-t em { font-style: normal; color: var(--acento); }
+.sub { left: 96px; width: 1408px; font: 600 32px/1.35 var(--txt); color: var(--tinta2); }
+.sub b { color: var(--ink); font-weight: 800; }
+.cen { text-align: center; }
+.nb { background: #fff; border: var(--borda); border-radius: 10px; }
+.pg { left: 96px; top: 250px; width: 1408px; font: 400 116px/1.16 var(--tit); text-transform: uppercase; text-align: center; }
+.din { right: 96px; top: 104px; display: flex; gap: 10px; align-items: center; padding: 10px 16px; background: var(--ink); color: #fff; border-radius: 999px; font: 700 18px/1 var(--mono); letter-spacing: .1em; }
+.din b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #fff; color: var(--ink); }
+.fic { right: 96px; bottom: 58px; font: 600 20px/1 var(--txt); color: #5A5E66; }
+
+.ato-n { left: 96px; top: 170px; font: 400 420px/.95 var(--tit); color: var(--acento); }
+.ato-t { left: 480px; top: 200px; width: 1024px; font: 400 150px/1.2 var(--tit); text-transform: uppercase; }
+.ato-s { left: 486px; top: 570px; width: 1000px; font: 600 34px/1.35 var(--txt); color: var(--tinta2); }
+.ato-f { left: 96px; top: 730px; width: 1408px; display: flex; gap: 14px; flex-wrap: wrap; }
+.ato-f span { padding: 14px 22px; background: #fff; border: 2px solid var(--ink); border-radius: 8px; font: 700 26px/1 var(--txt); }
+
+/* cartao com titulo e texto */
+.e-c { padding: 30px 32px; display: flex; flex-direction: column; gap: 16px; }
+.e-c h3 { margin: 0; font: 400 46px/1.15 var(--tit); text-transform: uppercase; }
+.e-c p { margin: 0; font: 600 30px/1.35 var(--txt); color: var(--tinta2); }
+.e-c small { font: 700 22px/1 var(--mono); color: var(--acento); }
+.v { background: var(--acento2); } .a { background: var(--azul2); } .c { background: var(--couro2); } .g { background: var(--verde2); }
+
+/* linha de tabela */
+.e-l { left: 96px; width: 1408px; display: grid; align-items: center; padding: 0 34px; font: 600 30px/1.3 var(--txt); }
+.e-l b { font: 400 44px/1.15 var(--tit); text-transform: uppercase; }
+
+/* quiz */
+.e-op { left: 96px; width: 1408px; height: 122px; display: flex; align-items: center; gap: 28px; padding: 0 30px; font: 700 34px/1.25 var(--txt); transition: background .4s, opacity .4s; }
+.e-op b { display: grid; place-items: center; width: 70px; height: 70px; flex: none; border-radius: 10px; background: var(--ink); color: #fff; font: 400 42px/1 var(--tit); }
+.slide[data-p="1"] .e-op.certa { background: var(--verde2); } .slide[data-p="1"] .e-op.certa b { background: var(--verde); }
+.slide[data-p="1"] .e-op:not(.certa) { opacity: .4; }
+
+/* pergunta e resposta */
+.e-q { left: 96px; width: 1408px; height: 106px; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 0 30px; font: 700 34px/1.2 var(--txt); }
+.e-q span { flex: none; padding: 14px 22px; background: var(--verde2); border: 2px solid var(--ink); border-radius: 8px; font: 800 30px/1.1 var(--txt); }
+
+/* numero grande */
+.e-n { font: 400 120px/1.1 var(--tit); color: var(--ink); white-space: nowrap; }
+.e-n.r { color: var(--acento); } .e-n.ok { color: var(--verde); }
+.sap { display: block; overflow: visible; }
+
+
+/* Parte A */
+.a-capa { left: 96px; top: 170px; width: 760px; font: 400 142px/1.24 var(--tit); text-transform: uppercase; }
+.a-capa em, .a-def em { font-style: normal; color: var(--acento); }
+.a-dec { width: 260px; height: 60px; display: grid; place-items: center; background: var(--azul2); border: 2px solid var(--azul); border-radius: 8px; font: 700 32px/1 var(--txt); }
+.a-def { left: 96px; width: 1408px; height: 124px; display: flex; align-items: center; gap: 34px; padding: 0 36px; font: 700 42px/1.2 var(--txt); }
+.a-def b { font: 400 72px/1 var(--tit); width: 44px; }
+.a-pares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; height: 200px; }
+.a-pares svg { width: 190px; height: 95px; overflow: visible; }
+.a-lin { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 6px 0; }
+.a-lin svg { width: 176px; height: 84px; overflow: visible; }
+.a-col { display: flex; flex-direction: column; gap: 14px; margin: 24px 0; }
+.a-col i { font: 700 30px/1 var(--txt); background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 19px 24px; }
+.a-fat { top: 230px; width: 448px; height: 590px; padding: 26px; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; gap: 14px; }
+.a-fat h3 { margin: 0 0 8px; font: 400 48px/1.15 var(--tit); text-transform: uppercase; }
+.a-fat i { font: 700 30px/1.15 var(--txt); background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 17px 20px; }
+.a-ped { padding: 16px 40px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.a-ped p { margin: 0; display: grid; grid-template-columns: 220px 1fr; align-items: center; font: 700 34px/1.25 var(--txt); padding: 12px 0; border-bottom: 2px solid var(--giz); }
+.a-ped p:last-child { border: 0; }
+.a-ped small { font: 700 22px/1.2 var(--mono); color: var(--acento); }
+.a-gh { background: none !important; border: 3px dashed rgba(26, 26, 26, .16) !important; }
+
+
+/* Parte B */
+.b-vaga { width: 210px; height: 210px; border-radius: 50%; border: 5px dashed var(--acento); display: grid; place-items: center; text-align: center; font: 800 30px/1.2 var(--txt); color: var(--acento); }
+.b-t { left: 96px; width: 1408px; height: 170px; display: grid; grid-template-columns: 370px 1fr; row-gap: 16px; align-items: center; }
+.b-t b { font: 400 50px/1.1 var(--tit); text-transform: uppercase; }
+.b-t i { width: var(--w); height: 72px; display: flex; align-items: center; padding: 0 24px; border-radius: 8px; color: #fff; font: 800 30px/1 var(--txt); transform-origin: left; animation: b-abre .9s var(--ease) both; animation-delay: calc(var(--d) * 1ms); }
+.b-t span { grid-column: 2; font: 600 30px/1.3 var(--txt); color: var(--tinta2); }
+@keyframes b-abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.b-tr { grid-template-columns: 520px 110px 1fr; height: 118px; font-weight: 700; font-size: 34px; }
+.b-tr b { color: var(--acento); font-family: var(--txt); font-weight: 800; }
+.b-polo { font: 600 30px/1.2 var(--txt); display: grid; grid-template-columns: 170px 1fr; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 12px 20px; }
+.b-polo b { font: 400 38px/1.1 var(--tit); }
+
+
+/* Parte C */
+.c-peca { transition: translate 1s var(--ease); overflow: visible; translate: 0 60px; }
+.slide[data-p="1"] .c-peca { translate: -234px -10px; }
+.slide[data-p="1"] .c-peca.p2 { translate: -234px 110px; }
+.slide[data-p="1"] .c-peca.p3 { translate: -234px 210px; }
+.c-leg { left: 800px; width: 704px; height: 110px; padding: 0 26px; border-left: 8px solid var(--acento); background: #fff; display: grid; grid-template-columns: 220px 1fr; align-items: center; font: 600 30px/1.25 var(--txt); }
+.c-leg b { font: 400 46px/1.1 var(--tit); text-transform: uppercase; }
+.c-mat { grid-template-columns: 420px 440px 1fr; column-gap: 24px; height: 140px; }
+.c-mat b { display: flex; align-items: center; gap: 22px; font-size: 38px; line-height: 1.3; }
+.c-mat span, .c-leg { text-wrap: balance; }
+.c-mat i { width: 84px; height: 84px; flex: none; border: 3px solid var(--ink); border-radius: 8px; }
+.c-mat i.tec { background: repeating-linear-gradient(0deg, #4F6F8F 0 6px, transparent 6px 12px), repeating-linear-gradient(90deg, #86A2BD 0 6px, #C9D8E6 6px 12px); }
+.c-amo { width: 400px; height: 510px; background: #fff; border: var(--borda); padding: 26px; display: flex; flex-direction: column; gap: 20px; rotate: -2deg; }
+.c-amo i { flex: 1; background: radial-gradient(circle at 30% 30%, #D9A066, #A96E37); border: 3px solid var(--ink); clip-path: polygon(0 3%, 4% 0, 8% 3%, 12% 0, 16% 3%, 20% 0, 24% 3%, 28% 0, 32% 3%, 36% 0, 40% 3%, 44% 0, 48% 3%, 52% 0, 56% 3%, 60% 0, 64% 3%, 68% 0, 72% 3%, 76% 0, 80% 3%, 84% 0, 88% 3%, 92% 0, 96% 3%, 100% 0, 100% 100%, 0 100%); }
+.c-amo b { font: 700 28px/1 var(--mono); text-align: center; }
+.c-for { left: 550px; width: 954px; height: 116px; grid-template-columns: 330px 1fr; }
+.c-et { width: 316px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; font: 800 34px/1.1 var(--txt); }
+.c-et small { font: 600 22px/1.1 var(--txt); color: var(--tinta2); }
+.c-fab { top: 240px; width: 328px; height: 490px; padding: 26px; }
+.c-fab svg { width: 270px; height: 180px; }
+.c-ino { width: 688px; height: 235px; justify-content: center; }
+
+
+/* Parte D */
+.d-conta { left: 96px; width: 1408px; height: 220px; display: flex; align-items: center; justify-content: space-between; }
+.d-conta div { flex: 0 1 auto; min-width: 190px; max-width: 460px; padding: 0 24px; text-align: center; text-wrap: balance; height: 210px; background: #fff; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 700 30px/1.12 var(--txt); }
+.d-conta b { white-space: nowrap; font: 400 var(--n, 110px)/1.1 var(--tit); }
+.d-conta i { font: 800 60px/1 var(--txt); }
+.d-conta .a { background: var(--azul2); } .d-conta .c { background: var(--couro2); } .d-conta .g { background: var(--verde2); } .d-conta .v { background: var(--acento2); }
+.d-conta .r { background: var(--acento2); } .d-conta .r b { color: var(--acento); } .d-conta .ok { background: var(--verde2); } .d-conta .ok b { color: var(--verde); }
+.d-bar { left: 96px; width: 1408px; height: 104px; display: flex; align-items: center; gap: 24px; }
+.d-bar span { width: 220px; font: 800 38px/1 var(--txt); }
+.d-bar i { width: var(--w); height: 90px; background: var(--azul); border-radius: 8px; animation: d-abre .9s var(--ease) both; animation-delay: calc(var(--d) * 1ms); }
+.d-bar.r i { background: var(--acento); }
+.d-bar b { font: 800 30px/1.15 var(--txt); white-space: nowrap; }
+@keyframes d-abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.d-lin { grid-template-columns: 1fr 320px; height: 108px; font-weight: 700; font-size: 36px; }
+.d-lin > b { font-size: 68px; line-height: 1; text-align: right; white-space: nowrap; }
+.d-pilha { width: 390px; }
+.d-pilha div { border: var(--borda); display: grid; align-items: center; padding-left: 44px; font: 400 60px/1 var(--tit); margin-top: -3px; }
+.d-meta { height: 0; border-top: 6px dashed var(--verde); }
+.d-mt { font: 800 34px/1.3 var(--txt); color: var(--verde); }
+.d-cus { left: 760px; width: 744px; height: 106px; grid-template-columns: 170px 1fr; padding: 0 26px; font-size: 28px; }
+.d-mat { left: 730px; width: 774px; height: 150px; grid-template-columns: 1fr 380px; font-weight: 700; font-size: 32px; }
+.d-mat b { text-align: right; font-size: 54px; } .d-mat b.r { color: var(--acento); }
+.d-etq { width: 430px; height: 480px; padding: 34px; background: #fff; border: var(--borda); border-radius: 24px 24px 6px 6px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.d-etq b { font: 700 32px/1 var(--mono); text-align: center; }
+.d-etq p { margin: 0; display: flex; justify-content: space-between; font: 700 32px/1 var(--txt); border-top: 2px solid var(--ink); padding-top: 24px; }
+.d-etq span { color: var(--acento); }
+.d-op { left: 96px; width: 700px; height: 138px; display: flex; align-items: center; gap: 24px; padding: 0 26px; text-align: left; cursor: pointer; font: 700 34px/1.2 var(--txt); transition: background .3s; }
+.d-op b { display: grid; place-items: center; width: 68px; height: 68px; flex: none; border-radius: 10px; background: var(--ink); color: #fff; font: 400 40px/1 var(--tit); }
+.d-op small { display: block; margin-top: 8px; font: 600 25px/1.2 var(--txt); color: var(--tinta2); }
+.d-op.lig { background: var(--azul2); } .d-op.lig b { background: var(--azul); }
+.d-med { left: 830px; width: 674px; height: 108px; display: grid; grid-template-columns: 1fr 200px; align-items: center; padding: 8px 26px; font: 700 30px/1.15 var(--txt); transition: background .4s; background: var(--acento2); }
+.d-med b { grid-row: 1 / 3; grid-column: 2; text-align: right; font: 400 60px/1 var(--tit); color: var(--acento); }
+.d-med small { font: 600 24px/1.1 var(--txt); color: var(--tinta2); }
+.d-med.ok { background: var(--verde2); } .d-med.ok b { color: var(--verde); }
+.d-res { left: 790px; width: 714px; height: 160px; display: grid; grid-template-columns: 290px 1fr; gap: 20px; align-items: center; padding: 0 32px; font: 700 30px/1.3 var(--txt); }
+.d-res b { font: 400 76px/1.1 var(--tit); white-space: nowrap; } .d-cus span, .d-res span { text-wrap: balance; }
+.d-res:last-child b { font-size: 46px; }
+.d-no { width: 400px; height: 120px; display: grid; place-items: center; font: 800 38px/1 var(--txt); }
+.d-no.r { background: var(--acento); color: #fff; border-radius: 10px; }
+
+
+/* Parte E */
+.e-tempo { top: 260px; height: 370px; border: var(--borda); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font: 700 34px/1.2 var(--txt); }
+.e-tempo b { font: 400 100px/1.1 var(--tit); }
+.e-vir { grid-template-columns: 90px 1fr; height: 104px; font-weight: 700; font-size: 36px; }
+.e-vir b { font-size: 62px; color: var(--acento); }
+.e-fala { width: 800px; height: 510px; padding: 0 44px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.e-fala p { margin: 0; font: 700 40px/1.25 var(--txt); }
+.e-fala u { text-decoration: none; background: var(--acento2); padding: 4px 14px; border-radius: 6px; }
+.e-pt { left: 930px; width: 574px; height: 150px; display: flex; align-items: center; gap: 28px; padding: 0 28px; font: 700 32px/1.25 var(--txt); }
+.e-pt b { font: 400 80px/1 var(--tit); color: var(--acento); }
+.e-tri { top: 250px; width: 448px; height: 250px; border: var(--borda); border-radius: 10px; display: grid; place-items: center; font: 400 64px/1.15 var(--tit); text-transform: uppercase; }
+
+/* ajustes do kit */
+.e-c p { font-size: var(--fp, 30px); }
+.e-c p b { color: var(--ink); font-weight: 800; }
+.e-l span { text-wrap: balance; }
+.d-bar i { min-width: 6px; }
+.x-g text, .sap text { font-family: var(--txt); font-weight: 700; fill: var(--ink); }
+
+/* cenas prontas, 2a leva */
+.x-bt { left: 96px; width: 480px; display: flex; align-items: center; gap: 22px; padding: 0 24px; text-align: left; cursor: pointer; font: 700 32px/1.15 var(--txt); color: var(--ink); transition: background .3s, translate .3s; }
+.x-bt b { font: 400 44px/1 var(--tit); color: var(--acento); width: 34px; flex: none; } .x-bt.lig { background: var(--ink); color: #fff; translate: 14px 0; } .x-bt.lig b { color: #fff; }
+.x-pn { left: 640px; top: 235px; width: 864px; height: 560px; padding: 44px 48px; justify-content: center; gap: 24px; --fp: 38px; opacity: 0; translate: 30px 0; transition: opacity .35s, translate .45s var(--ease); pointer-events: none; } .x-pn.lig { opacity: 1; translate: 0; }
+.x-pn h3 { font-size: 64px; } .x-pn:not(.lig) { visibility: hidden; }
+.x-ct { left: 96px; width: 760px; padding: 14px 30px; display: flex; flex-direction: column; justify-content: space-evenly; font: 700 30px/1.2 var(--txt); } .x-ct span { display: flex; justify-content: space-between; align-items: center; } .x-ct b { font: 400 50px/1 var(--tit); color: var(--azul); white-space: nowrap; }
+.x-ct input { width: 100%; height: 34px; accent-color: var(--acento); cursor: pointer; margin: 0; }
+.x-rs { left: 890px; width: 614px; padding: 10px 30px; display: flex; justify-content: space-between; align-items: center; gap: 20px; font: 700 30px/1.2 var(--txt); transition: background .3s; } .x-rs b { font: 400 58px/1 var(--tit); white-space: nowrap; } .x-rs.ok { background: var(--verde2); } .x-rs.ruim { background: var(--acento2); } .x-rs.ruim b { color: var(--acento); }
+.x-br { left: 96px; width: 1408px; display: flex; align-items: center; gap: 24px; } .x-br span { width: 300px; flex: none; font: 700 32px/1.15 var(--txt); } .x-br i { height: 100%; border-radius: 8px; flex: none; animation: d-abre .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); } .x-br b { font: 800 30px/1.15 var(--txt); white-space: nowrap; }
+.x-sq { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 14px; padding: 12px; font: 600 27px/1.25 var(--txt); color: var(--tinta2); text-wrap: balance; } .x-sq b { font: 400 42px/1.1 var(--tit); text-transform: uppercase; color: var(--ink); }
+.x-dc { background: #fff; border: var(--borda); border-top: 18px solid var(--cd); padding: 24px 40px; display: flex; flex-direction: column; justify-content: space-evenly; } .x-dc h3 { margin: 0; font: 400 42px/1.15 var(--tit); text-transform: uppercase; } .x-dc p { margin: 0; font: 700 30px/1.3 var(--txt); border-bottom: 2px solid var(--giz); padding-bottom: 10px; } .x-dc small { display: block; font: 700 20px/1.3 var(--mono); color: var(--acento); }
+.x-bl { padding: 30px 38px; font-weight: 700; line-height: 1.3; font-family: var(--txt); text-wrap: balance; } .x-bl.e { border-radius: 30px 30px 30px 0; } .x-bl.d { border-radius: 30px 30px 0 30px; } .x-bl em { font-style: normal; color: var(--acento); }
+.x-ex { background: #fff; border: var(--borda); border-radius: 10px; } .x-ex i, .x-ex u { position: absolute; background: var(--ink); } .x-ex i { left: 0; right: 0; top: 50%; height: 3px; } .x-ex u { top: 0; bottom: 0; left: 50%; width: 3px; } .x-ex span { position: absolute; font: 700 26px/1.1 var(--txt); color: var(--tinta2); }
+.x-pt { width: 180px; display: flex; flex-direction: column; align-items: center; gap: 6px; font: 700 26px/1.1 var(--txt); text-align: center; } .x-pt i { width: 34px; height: 34px; border: 3px solid var(--ink); border-radius: 50%; }
+.x-gr { background-image: linear-gradient(90deg, #cfcdc6 2px, transparent 2px); border-right: 2px solid #cfcdc6; } .x-gl { left: 96px; display: flex; align-items: center; font: 700 30px/1.1 var(--txt); } .x-gb { display: grid; place-items: center; border: var(--borda); border-radius: 8px; font: 800 26px/1 var(--txt); color: #fff; white-space: nowrap; } .x-gt { text-align: center; font: 700 22px/1 var(--mono); }
+.ato-w { left: 480px; top: 200px; width: 1024px; display: flex; flex-direction: column; gap: 34px; } .ato-w > * { position: static !important; margin: 0; width: auto; } .ato-w .ato-s { padding-left: 6px; max-width: 1000px; text-wrap: balance; }
+.a-def b { font-size: 62px; }
+
+
+/* Aula 18 · custo */
+.esc b { opacity: 0; transition: opacity .5s; text-align: right; color: var(--acento); } #separa[data-p="1"] .esc b { opacity: 1; } #desce .e-l b { text-align: right; }
+.tr2 { animation: c-in .5s var(--ease) both; animation-delay: calc(var(--d) * 1ms); } @keyframes c-in { from { opacity: 0; transform: translateY(20px); } }
+
+</style>
+</head>
+<body data-titulo="Projetos · Aula 18" data-tema="papel">
+<div id="stage">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cabedal" viewBox="0 0 640 320" overflow="visible">
+    <path d="M244 100 L286 62 L304 78 L276 126 Z" fill="var(--forro,#F1DFC8)" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M70 232 C56 190 58 138 76 104 C84 90 104 88 116 100 C142 126 194 128 226 112 L268 84 C306 126 366 148 430 160 C512 174 566 192 572 232 Z" fill="var(--cab,#C68A4E)" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M430 160 C512 174 566 192 572 232 H452 C436 208 428 184 430 160 Z" fill="var(--bico,#A96E37)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M70 232 C58 196 58 160 66 128 C104 142 130 184 132 232 Z" fill="var(--bico,#A96E37)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+    <g style="opacity:var(--rec,1)"><path d="M238 106 L268 84 C284 102 304 116 326 126 L338 232 H226 Z" fill="var(--sela,#7C4A22)" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/><path d="M248 114 L268 98 C282 112 298 124 316 132 L326 222 H238 Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/></g>
+    <path d="M442 172 C442 190 448 208 460 224 M78 140 C106 156 120 190 122 224" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <path d="M262 124 L306 92 M288 144 L334 112 M320 158 L364 130" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M262 124 L306 92 M288 144 L334 112 M320 158 L364 130" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0" opacity=".85"/>
+  </symbol>
+  <symbol id="sola" viewBox="0 0 640 320" overflow="visible">
+    <path d="M58 232 H584 C594 232 596 246 590 258 C582 276 566 282 540 282 H94 C66 282 50 262 58 232 Z" fill="#fff" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M56 258 H590 C582 276 566 282 540 282 H94 C74 282 60 272 56 258 Z" fill="#8B8F96" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="par" viewBox="0 0 640 320" overflow="visible"><use href="#cabedal" width="640" height="320"/><use href="#sola" width="640" height="320"/></symbol>
+</svg>
+
+<section class="slide" id="capa" data-nome="Capa" data-sem-hud>
+<h1 class="a-capa en">Custo-alvo e<br><em>investimento</em></h1>
+<p class="sub en" style="--d:300;top:610px;width:640px"><b>Quanto o par pode custar</b><br>Projetos · Aula 18<br>Técnico em Design de Calçados</p>
+<svg class="sap en" style="--d:100;left:860px;top:210px;width:620px;height:470px;" viewBox="0 0 620 470"><g class="tr2" style="--d:300" ><rect x="60" y="205" width="220" height="235" fill="#C68A4E" stroke="#1A1A1A" stroke-width="5"/><text x="170.0" y="334.5" text-anchor="middle" font-size="34" style="fill:#1A1A1A">Material</text></g><g class="tr2" style="--d:550" ><rect x="60" y="130" width="220" height="75" fill="#1D5C9E" stroke="#1A1A1A" stroke-width="5"/><text x="170.0" y="179.5" text-anchor="middle" font-size="34" style="fill:#fff">Gente</text></g><g class="tr2" style="--d:800" ><rect x="60" y="50" width="220" height="80" fill="#6E737B" stroke="#1A1A1A" stroke-width="5"/><text x="170.0" y="102.0" text-anchor="middle" font-size="34" style="fill:#fff">Fábrica</text></g><path class="tr2" style="--d:1300" d="M30 46 H600" stroke="#1B8A4F" stroke-width="9" stroke-dasharray="20 12"/><text class="tr2" style="--d:1500" x="330" y="100" font-size="52" font-weight="800">R$ 78</text><text class="tr2" style="--d:1500" x="330" y="142" font-size="30">é o teto</text></svg>
+</section>
+<section class="slide" id="retomada" data-nome="Retomada">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">Da aula <em>passada</em></h2>
+<div class="nb e-q en" style="--d:100;top:225px">Menor quantidade à venda?<span data-s="1">Lote mínimo</span></div>
+<div class="nb e-q en" style="--d:200;top:365px">Sinal para mudar de plano?<span data-s="2">Gatilho</span></div>
+<div class="nb e-q en" style="--d:300;top:505px">O que mais falta para o seu protótipo?<span data-s="3">Está no inventário</span></div>
+</section>
+<section class="slide" id="caminhos" data-nome="Dois caminhos">
+<h2 class="tt en">Dois jeitos <em>de fazer a conta</em></h2>
+<div class="nb e-c v en" style="--d:200;left:96px;top:240px;width:688px;height:350px;--fp:38px;"><small>DO CUSTO AO PREÇO</small><h3>“Custou 110. Vendo por 340.”</h3><p>E Dani paga?</p></div>
+<div class="nb e-c g" data-s="1" style="left:816px;top:240px;width:688px;height:350px;--fp:38px;"><small>DO PREÇO AO CUSTO</small><h3>“Dani paga 240. Tenho 78 para fazer.”</h3><p>Agora o projeto sabe o seu limite.</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:670px;width:1408px;"><b>Custo-alvo:</b> o máximo que o par pode custar para caber no preço.</p>
+</section>
+<section class="slide" id="ato1" data-nome="Parte 1">
+<div class="ato-n pop">1</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">Do preço<br>para <em>trás</em></h2><p class="ato-s en" style="--d:400">A loja, os impostos e o lucro tiram a sua parte antes da fábrica.</p></div>
+<div class="ato-f en" style="--d:600"><span>Preço na loja</span><span>Preço de fábrica</span><span>Custo-alvo</span></div>
+</section>
+<section class="slide" id="desce" data-nome="A escada">
+<h2 class="tt en">De 240 <em>a 78</em></h2>
+<div class="nb e-l   en" style="--d:200;left:96px;width:1408px;top:228px;height:102px;grid-template-columns:1fr 260px;column-gap:26px;font-size:38px;font-weight:700"><span>Dani paga na loja</span><b>R$ 240</b></div>
+<div class="nb e-l  " data-s="1" style="left:96px;width:1408px;top:348px;height:102px;grid-template-columns:1fr 260px;column-gap:26px;font-size:38px;font-weight:700"><span>A loja paga à fábrica</span><b>R$ 120</b></div>
+<div class="nb e-l  " data-s="2" style="left:96px;width:1408px;top:468px;height:102px;grid-template-columns:1fr 260px;column-gap:26px;font-size:38px;font-weight:700"><span>Impostos, comissão e frete: 25% de 120</span><b>− R$ 30</b></div>
+<div class="nb e-l  " data-s="3" style="left:96px;width:1408px;top:588px;height:102px;grid-template-columns:1fr 260px;column-gap:26px;font-size:38px;font-weight:700"><span>Lucro da fábrica: 10% de 120</span><b>− R$ 12</b></div>
+<div class="nb e-l  g" data-s="4" style="left:96px;width:1408px;top:708px;height:102px;grid-template-columns:1fr 260px;column-gap:26px;font-size:38px;font-weight:700"><span>Sobra para fazer o par</span><b>R$ 78</b></div>
+</section>
+<section class="slide" id="alvo" data-nome="Custo-alvo de vocês">
+<h2 class="tt en">E o par <em>de vocês?</em></h2>
+<label class="nb x-ct" style="top:235px;height:122px"><span>Preço na loja<b></b></span><input type="range" data-k="p" min="60" max="800" step="5" value="240" data-a="R$ " data-b=""></label><label class="nb x-ct" style="top:375px;height:122px"><span>A loja multiplica por<b></b></span><input type="range" data-k="l" min="1.6" max="2.6" step="0.1" value="2" data-a="" data-b=""></label><label class="nb x-ct" style="top:515px;height:122px"><span>Impostos, comissão e frete<b></b></span><input type="range" data-k="i" min="10" max="40" step="1" value="25" data-a="" data-b="%"></label><label class="nb x-ct" style="top:655px;height:122px"><span>Lucro da fábrica<b></b></span><input type="range" data-k="g" min="5" max="25" step="1" value="10" data-a="" data-b="%"></label>
+<div class="nb x-rs" data-e="v.p/v.l" data-t="rs" data-ok="" style="top:235px;height:168px"><span>Preço de fábrica</span><b></b></div><div class="nb x-rs" data-e="v.p/v.l*(100-v.i-v.g)/100" data-t="rs" data-ok="" style="top:421px;height:168px"><span>Custo-alvo</span><b></b></div><div class="nb x-rs" data-e="v.p>0?(100-v.i-v.g)/v.l:0" data-t="%" data-ok="" style="top:607px;height:168px"><span>Parte do preço</span><b></b></div>
+<p class="sub en" style="--d:900;top:805px;font-size:26px">Percentuais do nosso exemplo. Na aula 38 vocês calculam os de verdade.</p>
+</section>
+<section class="slide" id="quiz1" data-nome="Quiz 1">
+<div class="din"><b>V</b>votação</div><h2 class="tt curto en">O par custou 86. <em>O alvo era 78</em></h2>
+<div class="nb e-op enx" style="--d:200;top:250px"><b>A</b>Subir o preço para compensar.</div>
+<div class="nb e-op certa enx" style="--d:350;top:395px"><b>B</b>Rever material, peças e processo.</div>
+<div class="nb e-op enx" style="--d:500;top:540px"><b>C</b>Aceitar: são só 8 reais.</div>
+<p class="sub" data-s="1" style="top:705px"><b>B.</b> Oito reais em 6.000 pares são R$ 48 mil. O preço já foi definido por quem compra.</p>
+</section>
+<section class="slide" id="ato2" data-nome="Parte 2">
+<div class="ato-n pop">2</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">Fixo ou<br><em>por par</em></h2><p class="ato-s en" style="--d:400">Alguns gastos crescem a cada par. Outros já foram pagos no primeiro.</p></div>
+<div class="ato-f en" style="--d:600"><span>Variável</span><span>Fixo</span><span>Por par</span></div>
+</section>
+<section class="slide" id="fixovar" data-nome="Fixo e variável">
+<h2 class="tt en">Um cresce. <em>O outro espera</em></h2>
+<div class="nb e-c c en" style="--d:200;left:96px;top:240px;width:688px;height:370px;--fp:38px;"><small>CUSTO VARIÁVEL</small><h3>Cada par gasta de novo</h3><p>Cabedal, sola, cola, caixa.</p><p>100 pares gastam 100 vezes.</p></div>
+<div class="nb e-c a" data-s="1" style="left:816px;top:240px;width:688px;height:370px;--fp:38px;"><small>CUSTO FIXO</small><h3>Gasta com 1 ou com mil</h3><p>Aluguel, molde, matriz.</p><p>Mil pares dividem a mesma conta.</p></div>
+<p class="sub cen" data-s="1" style="left:96px;top:690px;width:1408px;">Pergunta de teste: <b>“se eu fizer mais um par, gasto isto de novo?”</b></p>
+</section>
+<section class="slide" id="separa" data-nome="Separar">
+<div class="din"><b>V</b>votação</div><h2 class="tt curto en">Fixo <em>ou variável?</em></h2>
+<div class="nb e-l esc  en" style="--d:200;left:96px;width:1408px;top:228px;height:102px;grid-template-columns:1fr 260px;column-gap:26px;font-size:38px;font-weight:700"><span>Solado</span><b>Variável</b></div>
+<div class="nb e-l esc  en" style="--d:400;left:96px;width:1408px;top:348px;height:102px;grid-template-columns:1fr 260px;column-gap:26px;font-size:38px;font-weight:700"><span>Navalha para cortar as peças</span><b>Fixo</b></div>
+<div class="nb e-l esc  en" style="--d:600;left:96px;width:1408px;top:468px;height:102px;grid-template-columns:1fr 260px;column-gap:26px;font-size:38px;font-weight:700"><span>Aluguel do galpão</span><b>Fixo</b></div>
+<div class="nb e-l esc  en" style="--d:800;left:96px;width:1408px;top:588px;height:102px;grid-template-columns:1fr 260px;column-gap:26px;font-size:38px;font-weight:700"><span>Caixa e etiqueta</span><b>Variável</b></div>
+<div class="nb e-l esc  en" style="--d:1000;left:96px;width:1408px;top:708px;height:102px;grid-template-columns:1fr 260px;column-gap:26px;font-size:38px;font-weight:700"><span>Foto do catálogo</span><b>Fixo</b></div>
+</section>
+<section class="slide" id="dilui" data-nome="Dividir o fixo">
+<h2 class="tt en">R$ 32 mil, <em>divididos por quantos?</em></h2>
+<div class="x-br en" style="--d:200;top:240px;height:110px"><span>500 pares</span><i style="width:760px;background:var(--acento)"></i><b>R$ 64,00 por par</b></div><div class="x-br" data-s="1" style="top:384px;height:110px"><span>1.500 pares</span><i style="width:253px;background:var(--couro)"></i><b>R$ 21,33 por par</b></div><div class="x-br" data-s="2" style="top:528px;height:110px"><span>6.000 pares</span><i style="width:63px;background:#1B8A4F"></i><b>R$ 5,33 por par</b></div>
+<p class="sub cen" data-s="2" style="left:96px;top:700px;width:1408px;">É o projeto da Turno. <b>O gasto é o mesmo. O peso em cada par, não.</b></p>
+</section>
+<section class="slide" id="matriz" data-nome="A matriz">
+<h2 class="tt en">Sola exclusiva <em>cabe em quem vende muito</em></h2>
+<div class="d-conta en" style="--d:200;--n:110px;top:245px"><div class=""><b>90 mil</b>reais em matrizes</div><i>÷</i><div class=""><b>6.000</b>pares</div><i>=</i><div class="r"><b>R$ 15</b>por par</div></div>
+<div class="d-conta" data-s="1" style="--n:110px;top:495px"><div class=""><b>90 mil</b>reais em matrizes</div><i>÷</i><div class=""><b>60.000</b>pares</div><i>=</i><div class="ok"><b>R$ 1,50</b>por par</div></div>
+<p class="sub cen" data-s="1" style="left:96px;top:755px;width:1408px;">Mesma sola, mesma matriz. <b>O que muda é quantas vezes ela trabalha.</b></p>
+</section>
+<section class="slide" id="quiz2" data-nome="Quiz 2">
+<div class="din"><b>V</b>votação</div><h2 class="tt curto en">O pedido caiu <em>pela metade</em></h2>
+<div class="nb e-op enx" style="--d:200;top:250px"><b>A</b>O custo do par cai pela metade.</div>
+<div class="nb e-op certa enx" style="--d:350;top:395px"><b>B</b>O fixo por par dobra.</div>
+<div class="nb e-op enx" style="--d:500;top:540px"><b>C</b>Nada muda no custo do par.</div>
+<p class="sub" data-s="1" style="top:705px"><b>B.</b> O material de cada par segue igual, mas o fixo é dividido por menos gente.</p>
+</section>
+<section class="slide" id="ato3" data-nome="Parte 3">
+<div class="ato-n pop">3</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">Estimar<br>sem <em>chutar</em></h2><p class="ato-s en" style="--d:400">Antes do projeto pronto, ninguém tem o número exato. Tem uma faixa.</p></div>
+<div class="ato-f en" style="--d:600"><span>Estimativa</span><span>Faixa</span><span>Origem</span></div>
+</section>
+<section class="slide" id="estima" data-nome="Estimativa">
+<h2 class="tt en">Estimativa é <em>uma faixa com motivo</em></h2>
+<div class="nb e-l   en" style="--d:200;left:96px;width:1408px;top:250px;height:150px;grid-template-columns:320px 1fr;column-gap:26px;font-size:40px;font-weight:700"><b>Chute</b><span>“Uns 70 reais.”</span></div>
+<div class="nb e-l  " data-s="1" style="left:96px;width:1408px;top:428px;height:150px;grid-template-columns:320px 1fr;column-gap:26px;font-size:40px;font-weight:700"><b>Estimativa</b><span>“Entre 72 e 84.”</span></div>
+<div class="nb e-l  " data-s="2" style="left:96px;width:1408px;top:606px;height:150px;grid-template-columns:320px 1fr;column-gap:26px;font-size:40px;font-weight:700"><b>Porque</b><span>“Cabedal 24 a 30, sola 14 a 16, o resto 34 a 38.”</span></div>
+<p class="sub cen" data-s="2" style="left:96px;top:780px;width:1408px;">A faixa fica menor <b>a cada amostra comprada e a cada tarefa medida.</b></p>
+</section>
+<section class="slide" id="tresc" data-nome="Três cenários">
+<h2 class="tt en">Três cenários, <em>uma decisão</em></h2>
+<div class="nb e-l   en" style="--d:200;left:96px;width:1408px;top:228px;height:102px;grid-template-columns:1.2fr 1fr 1fr 1fr;column-gap:26px;font-size:36px;font-weight:700"><span></span><b>Bom</b><b>Provável</b><b>Ruim</b></div>
+<div class="nb e-l  " data-s="1" style="left:96px;width:1408px;top:348px;height:102px;grid-template-columns:1.2fr 1fr 1fr 1fr;column-gap:26px;font-size:36px;font-weight:700"><span>Pares vendidos</span><span>6.000</span><span>4.500</span><span>3.000</span></div>
+<div class="nb e-l  " data-s="2" style="left:96px;width:1408px;top:468px;height:102px;grid-template-columns:1.2fr 1fr 1fr 1fr;column-gap:26px;font-size:36px;font-weight:700"><span>Variável por par</span><span>R$ 62,00</span><span>R$ 62,00</span><span>R$ 65,00</span></div>
+<div class="nb e-l  " data-s="3" style="left:96px;width:1408px;top:588px;height:102px;grid-template-columns:1.2fr 1fr 1fr 1fr;column-gap:26px;font-size:36px;font-weight:700"><span>Fixo por par</span><span>R$ 16,00</span><span>R$ 21,33</span><span>R$ 32,00</span></div>
+<div class="nb e-l  " data-s="4" style="left:96px;width:1408px;top:708px;height:102px;grid-template-columns:1.2fr 1fr 1fr 1fr;column-gap:26px;font-size:36px;font-weight:700"><span>Custo do par</span><b>R$ 78,00</b><b>R$ 83,33</b><b>R$ 97,00</b></div>
+</section>
+<section class="slide" id="leitura" data-nome="Ler o cenário">
+<h2 class="tt en">O que o <em>provável</em> diz</h2>
+<svg class="sap en" style="--d:100;left:130px;top:230px;width:1340px;height:430px;" viewBox="0 0 1340 440"><path d="M40 390 H1300" stroke="#1A1A1A" stroke-width="6"/><rect class="tr2" style="--d:300" x="120" y="194" width="220" height="196" fill="#1B8A4F" stroke="#1A1A1A" stroke-width="5"/><text x="230" y="176" text-anchor="middle" font-size="40">R$ 78</text><text x="230" y="426" text-anchor="middle" font-size="30">Bom</text><rect class="tr2" style="--d:600" x="560" y="157" width="220" height="233" fill="#C68A4E" stroke="#1A1A1A" stroke-width="5"/><text x="670" y="139" text-anchor="middle" font-size="40">R$ 83</text><text x="670" y="426" text-anchor="middle" font-size="30">Provável</text><rect class="tr2" style="--d:900" x="1000" y="61" width="220" height="329" fill="#D3161D" stroke="#1A1A1A" stroke-width="5"/><text x="1110" y="43" text-anchor="middle" font-size="40">R$ 97</text><text x="1110" y="426" text-anchor="middle" font-size="30">Ruim</text><path data-s="1" d="M40 194 H1300" stroke="#1D5C9E" stroke-width="7" stroke-dasharray="18 12"/><text data-s="1" x="960" y="178" text-anchor="end" font-size="30">Alvo: 78</text></svg>
+<p class="sub cen" data-s="1" style="left:96px;top:720px;width:1408px;">Se só o cenário bom fecha, <b>o projeto depende de sorte. Cortem custo fixo antes.</b></p>
+</section>
+<section class="slide" id="quiz3" data-nome="Quiz 3">
+<div class="din"><b>V</b>votação</div><h2 class="tt curto en">Qual fala é <em>estimativa?</em></h2>
+<div class="nb e-op enx" style="--d:200;top:250px"><b>A</b>“Deve dar uns 80.”</div>
+<div class="nb e-op certa enx" style="--d:350;top:395px"><b>B</b>“De 74 a 82: temos preço da sola e do cabedal.”</div>
+<div class="nb e-op enx" style="--d:500;top:540px"><b>C</b>“R$ 78,43, com certeza.”</div>
+<p class="sub" data-s="1" style="top:705px"><b>B.</b> Faixa com origem. Centavo exato antes do protótipo é falsa certeza.</p>
+</section>
+<section class="slide" id="ato4" data-nome="Parte 4">
+<div class="ato-n pop">4</div><div class="ato-w"><h2 class="ato-t en" style="--d:200">A conta<br>da <em>equipe</em></h2><p class="ato-s en" style="--d:400">Primeiro o alvo. Depois o fixo, o variável e três cenários.</p></div>
+<div class="ato-f en" style="--d:600"><span>Alvo</span><span>Cenários</span><span>Quantidade</span></div>
+</section>
+<section class="slide" id="missao" data-nome="A missão">
+<div class="din"><b>T</b>tempo</div><h2 class="tt curto en">Quatro linhas <em>com origem</em></h2>
+<div class="nb a-def en" style="--d:200;top:235px;height:124px"><b>1</b><span>Custo-alvo a partir do preço da aula 10</span></div>
+<div class="nb a-def en" style="--d:400;top:380px;height:124px"><b>2</b><span>Investimento: moldes, amostras, fotos, testes</span></div>
+<div class="nb a-def en" style="--d:600;top:525px;height:124px"><b>3</b><span>Variável por par: faixa com preço de verdade</span></div>
+<div class="nb a-def en" style="--d:800;top:670px;height:124px"><b>4</b><span>Três cenários de quantidade</span></div>
+</section>
+<section class="slide" id="relogio" data-nome="Tempo">
+<div class="din"><b>T</b>tempo</div><h2 class="tt curto en">Quarenta e cinco minutos <em>de conta</em></h2>
+<div class="e-tempo a enx" style="--d:200;left:96px;width:415px"><b>10 min</b>custo-alvo</div>
+<div class="e-tempo c enx" style="--d:500;left:529px;width:511px"><b>20 min</b>fixo e variável</div>
+<div class="e-tempo v enx" style="--d:800;left:1058px;width:447px"><b>15 min</b>três cenários</div>
+<p class="sub en" style="--d:1100;left:96px;top:690px;width:1408px;">Todo preço leva origem e data. <b>Sem origem, escrevam “palpite” ao lado.</b></p>
+</section>
+<section class="slide" id="virada" data-nome="Mudou o pedido">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">O lojista <em>mudou o pedido</em></h2>
+<div class="nb e-l   en" style="--d:200;left:96px;width:1408px;top:235px;height:112px;grid-template-columns:70px 1fr;column-gap:26px;font-size:38px;font-weight:700"><b>1</b><span>Quer só um terço dos pares</span></div>
+<div class="nb e-l   en" style="--d:400;left:96px;width:1408px;top:367px;height:112px;grid-template-columns:70px 1fr;column-gap:26px;font-size:38px;font-weight:700"><b>2</b><span>Quer o dobro, com 10% de desconto</span></div>
+<div class="nb e-l   en" style="--d:600;left:96px;width:1408px;top:499px;height:112px;grid-template-columns:70px 1fr;column-gap:26px;font-size:38px;font-weight:700"><b>3</b><span>Quer a mesma quantidade em quatro cores</span></div>
+<div class="nb e-l   en" style="--d:800;left:96px;width:1408px;top:631px;height:112px;grid-template-columns:70px 1fr;column-gap:26px;font-size:38px;font-weight:700"><b>4</b><span>Quer 300 pares para testar</span></div>
+<p class="sub cen en" style="--d:1100;left:96px;top:790px;width:1408px;font-size:30px">Refaçam em cinco minutos: <b>o par ainda cabe no alvo?</b></p>
+</section>
+<section class="slide" id="defesa" data-nome="A defesa">
+<div class="din"><b>G</b>placar</div><h2 class="tt curto en">Cabe ou <em>não cabe?</em></h2>
+<div class="nb e-fala enx" style="--d:200;left:96px;top:240px"><p>“O nosso alvo é <u>…</u></p><p>Hoje o par está entre <u>… e …</u></p><p>Com o pedido novo, <u>…</u></p><p>então vamos mudar <u>…</u>”</p></div>
+<div class="nb e-pt en" style="--d:500;top:240px"><b>+1</b>Preço com origem</div>
+<div class="nb e-pt en" style="--d:700;top:410px"><b>+1</b>Separou fixo de variável</div>
+<div class="nb e-pt en" style="--d:900;top:580px"><b>+1</b>Explicou o que a quantidade fez</div>
+</section>
+<section class="slide" id="muda" data-nome="O que muda">
+<h2 class="tt en">O que isto <em>muda na linha</em></h2>
+<div class="nb e-c a en" style="--d:200;left:96px;top:235px;width:688px;height:265px;--fp:36px;"><small>MERCADO</small><p>O preço nasce em quem compra.</p></div>
+<div class="nb e-c c en" style="--d:400;left:816px;top:235px;width:688px;height:265px;--fp:36px;"><small>PRODUTO</small><p>Cada peça disputa um lugar nos R$ 78.</p></div>
+<div class="nb e-c  en" style="--d:600;left:96px;top:524px;width:688px;height:265px;--fp:36px;"><small>FÁBRICA</small><p>Quantidade decide se vale abrir matriz.</p></div>
+<div class="nb e-c g en" style="--d:800;left:816px;top:524px;width:688px;height:265px;--fp:36px;"><small>CUSTO</small><p>O fixo assusta em pedido pequeno.</p></div>
+</section>
+<section class="slide" id="checagem" data-nome="Checagem">
+<div class="din"><b>R</b>roleta</div><h2 class="tt curto en">De <em>cabeça</em></h2>
+<div class="nb e-q en" style="--d:100;top:225px">O máximo que o par pode custar?<span data-s="1">Custo-alvo</span></div>
+<div class="nb e-q en" style="--d:200;top:347px">Cada par gasta de novo?<span data-s="2">Custo variável</span></div>
+<div class="nb e-q en" style="--d:300;top:469px">Mil pares dividem?<span data-s="3">Custo fixo</span></div>
+<div class="nb e-q en" style="--d:400;top:591px">Faixa com motivo?<span data-s="4">Estimativa</span></div>
+<div class="nb e-q en" style="--d:500;top:713px">Pedido menor: fixo por par…?<span data-s="5">Sobe</span></div>
+</section>
+<section class="slide" id="saida" data-nome="O que fica">
+<h2 class="tt en">O preço vem <em>primeiro</em></h2>
+<div class="e-tri a en" style="--d:200;left:96px">Alvo</div>
+<div class="e-tri c en" style="--d:450;left:576px">Fixo</div>
+<div class="e-tri g en" style="--d:700;left:1056px">Variável</div>
+<div class="nb e-c en" style="--d:1000;left:96px;top:550px;width:1408px;height:210px"><small>PRÓXIMA AULA</small><p style="font-size:38px;color:var(--ink)">Critérios de avaliação: como dar nota a um calçado sem ser só gosto.</p></div>
+</section>
+<section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+<h2 class="a-capa en" style="top:170px;width:700px">Até a<br><em>próxima</em></h2>
+<svg class="sap zoom" style="--d:200;left:770px;top:250px;width:740px;height:370px;" viewBox="0 0 640 320"><use href="#par" width="640" height="320"/></svg>
+<p class="sub en" style="--d:500;top:640px;width:700px">Tragam três calçados diferentes por equipe na próxima aula.</p>
+<p class="sub en" style="--d:700;top:780px;font-size:24px">Motor de apresentação criado por Igor Cacerez.</p>
+</section>
+
+<img class="marca" src="senai.png" alt="SENAI">
+</div>
+<script src="deck.js?v=2"></script>
+<script>
+;(()=>{
+// passo atual no slide, para o CSS reagir
+addEventListener('deck:passo', e => { e.detail.slide.dataset.p = e.detail.passo; });
+// lugar reservado: contorno tracejado dos cartoes que ainda vao entrar, para o slide nao abrir vazio
+document.querySelectorAll('.slide > .nb[data-s]').forEach(e => { const g = e.cloneNode(false); g.removeAttribute('data-s'); g.classList.remove('on'); g.classList.add('a-gh'); g.setAttribute('aria-hidden', 'true'); e.before(g); });
+// explora: botao troca o painel
+document.querySelectorAll('.x-bt').forEach(b => b.addEventListener('click', () => { const s = b.closest('.slide'); s.querySelectorAll('.x-bt,.x-pn').forEach(e => e.classList.toggle('lig', (e.dataset.x ?? e.dataset.y) === b.dataset.x)); b.blur(); }));
+// calcula: controles e resultados
+document.querySelectorAll('.slide').forEach(s => { const ks = [...s.querySelectorAll('.x-ct input')]; if (!ks.length) return; const rs = [...s.querySelectorAll('.x-rs')].map(e => [e, new Function('v', 'return ' + e.dataset.e), e.dataset.ok && new Function('v', 'r', 'return ' + e.dataset.ok)]);
+  const n = (x, d) => x.toLocaleString('pt-BR', { maximumFractionDigits: d }), f = { rs: x => 'R$ ' + x.toLocaleString('pt-BR', Math.abs(x) < 1000 && x % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 }), n: x => n(x, 1), '%': x => n(x, 1) + '%', txt: x => x };
+  const calc = () => { const v = {}; ks.forEach(i => { v[i.dataset.k] = +i.value; i.parentElement.querySelector('b').textContent = i.dataset.a + n(+i.value, 2) + i.dataset.b; }); rs.forEach(([e, g, ok]) => { const r = g(v); e.querySelector('b').textContent = f[e.dataset.t](r); if (ok) { const b = !!ok(v, r); e.classList.toggle('ok', b); e.classList.toggle('ruim', !b); } }); };
+  ks.forEach(i => { i.addEventListener('input', calc); i.addEventListener('change', () => i.blur()); ['pointerdown', 'pointerup'].forEach(t => i.addEventListener(t, e => e.stopPropagation())); }); calc(); });
+})();
+;(()=>{
+
+})();
+</script>
+</body>
+</html>
